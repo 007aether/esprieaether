@@ -76,9 +76,11 @@
 - الجسر المؤقت توقف، والمحرك الحقيقي شغّال بـ`./serve --no-webui --port 8080` داخل WSL.
 - `GET /health` → `{"status":"ok"}`، `GET /v1/models` → `openset-llm`،
   و`POST /v1/chat/completions` → `PONG`.
-- أتوليا تربّع على :8501 بـ`ATULYA_MODEL_BASE_URL=http://127.0.0.1:8080/v1`
-  و`ATULYA_MODEL_NAME=openset-llm`. `keep_alive.ps1` و`START_ATULYA_TANTRA.cmd`
-  تعدّلا حتى ما يرجعش supervisor للبديل القديم :31416.
+- الـfinalizer تحقق من المحرك (`CHAT=PONG`) ولكن فشل فحفظ الحالة وربط أتوليا؛
+  كملنا هادشي يدوياً: `keep_alive.ps1` و`START_ATULYA_TANTRA.cmd` تعدّلا،
+  والـsupervisor وأتوليا تعادو، وتحققنا من متغيرات البيئة لعملية أتوليا بـpsutil:
+  `ATULYA_MODEL_BASE_URL=http://127.0.0.1:8080/v1`،
+  `ATULYA_MODEL_NAME=openset-llm`، `ATULYA_FREELLM_PRIMARY=1`.
 - الدليل فـ`esprieaether/state/openset_llm_install.json` (`endpointLive=true`).
 
 هذه أول حالة `live_verified` للمحرك الحقيقي، بلا جسر مؤقت.
