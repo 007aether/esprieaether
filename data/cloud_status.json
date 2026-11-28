@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T00:44:31.846091+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-11-28T14:36:48.905482+00:00",
+  "cloud_last_run": "2026-11-28T23:00:33.397687+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "WLFI ETH Sale: Did World Liberty Dump Ethereum? Why I&#8217;m Long From $1,670",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Why Does a Stablecoin Depeg? A Beginner&#8217;s Guide With Real Examples",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Who Is GCR? The Contrarian Who Bet Against LUNA and Won",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitcoin Thanksgiving: Down 34%, Tether&#8217;s 20% Fee and Airdrop Updates",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "1Password Breach: What Crypto Users Should Do Before the Phishing Emails Land",
       "source": "https://airdropalert.com/feed"
     },
     {
