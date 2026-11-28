@@ -69,3 +69,17 @@
 - HUD `:3860` كيعرض الآن مؤشر `openset-llm` داخل «حالة النظام» من حقل جديد `openset` فـ`/api/system/status`، مقروء من ملف الحالة المحلي + حجم الملف على القرص، بلا شبكة وبلا `POST`/`onclick`.
 - الاختبارات: `test_openset_llm.py` 7 passed + 3 subtests، وHUD/API Node 10/10. الجولة الكاملة Node: 1113 test، 991 pass، 122 fail (كانت 125 قبل التحسين؛ الإخفاقات فملفات install/maintenance خارج هاد التغيير).
 
+## التحقق الحي النهائي (J204 — 2026-11-28T17:07:29+00:00)
+
+- الموديل اكتمل فـ`/root/.openset-llm/models/model.gguf`: `5946648928` بايت، والـSHA256
+  `53107f530aa52eb00912263ab1ee29bd199261c87cd7b4ad4ca1318c1fe33ee3` مطابق تماماً.
+- الجسر المؤقت توقف، والمحرك الحقيقي شغّال بـ`./serve --no-webui --port 8080` داخل WSL.
+- `GET /health` → `{"status":"ok"}`، `GET /v1/models` → `openset-llm`،
+  و`POST /v1/chat/completions` → `PONG`.
+- أتوليا تربّع على :8501 بـ`ATULYA_MODEL_BASE_URL=http://127.0.0.1:8080/v1`
+  و`ATULYA_MODEL_NAME=openset-llm`. `keep_alive.ps1` و`START_ATULYA_TANTRA.cmd`
+  تعدّلا حتى ما يرجعش supervisor للبديل القديم :31416.
+- الدليل فـ`esprieaether/state/openset_llm_install.json` (`endpointLive=true`).
+
+هذه أول حالة `live_verified` للمحرك الحقيقي، بلا جسر مؤقت.
+

@@ -1,7 +1,8 @@
-"""J184 — معرفة محلية بمحرك openset-llm، بلا شبكة وبلا ادّعاء حالة حية.
+"""J184/J204 — معرفة محلية بمحرك openset-llm، بلا شبكة.
 
-المعلومات من ملف JSON محلي مخزّن بعد قراءة GitHub وREADME/install.sh.
-الإجابات حتمية (بلا نموذج) وتقول بوضوح إن الموديل ما تثبّتش عندنا.
+المعلومات من ملفات JSON محلية مخزّنة بعد قراءة GitHub وREADME/install.sh
+ومن التحقق الحي للمحرك والموديل فـWSL. الإجابات حتمية (بلا نموذج) وتقول
+الحالة كما هي: «مُتحقق منه حياً» إلا بEvidence محفوظة فملف الحالة.
 """
 from __future__ import annotations
 
@@ -157,10 +158,19 @@ def execute_intent(intent: OpenSetIntent) -> str:
         model = _scrub(str(endpoint.get("model") or "openset-llm"))
         claims = data.get("claimsFromRepo") or []
         requirements = "؛ ".join(_scrub(str(item)) for item in claims[:3]) or "-"
+        installed = bool(data.get("installed"))
+        prefix = (
+            "الطريقة المُفعّلة والمُتحقق منها"
+            if installed else "الطريقة المقترحة (مازال ما فعّلتها)"
+        )
+        suffix = (
+            "المحرك والموديل مثبتان ومربوط بهما أتوليا؛ "
+            if installed else "ما نزّلتش الموديل ولا بدّلت إعدادات النموذج الحي؛ "
+        )
         return (
-            "الطريقة المقترحة (مازال ما فعّلتها): "
+            prefix + ": "
             "Linux/WSL2 → clone → install.sh → serve، والـAPI يولي فـ" + base + " بـmodel=" + model + ".\n"
             "المتطلبات من التوثيق: " + requirements + ".\n"
-            "ما نزّلتش الموديل ولا بدّلت إعدادات النموذج الحي؛ " + note
+            + suffix + note
         )
     return note or "ما فهمتش السؤال على openset-llm."

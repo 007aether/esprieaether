@@ -6,7 +6,7 @@
   "collectedAt": "2026-11-28T06:34:11+00:00",
   "source": "GitHub REST API + README/install.sh (lecture seule)",
   "localClone": "GITHUB_IMPORT/openset-llm",
-  "installed": false,
+  "installed": true,
   "wslDistro": "Ubuntu2404",
   "engineInstalled": true,
   "engineVersion": "v0.3.4",
@@ -31,7 +31,7 @@
     "baseUrl": "http://127.0.0.1:8080/v1",
     "model": "openset-llm",
     "apiKey": "unused",
-    "enabled": false
+    "enabled": true
   },
-  "note": "المحرك مثبّت محلياً فـWSL، الموديل كيتحمّل، ولا تحقق حي ليه حتى كيجي الـSHA. أتوليا مازال على البديل 31416."
+  "note": "المحرك والموديل مثبتان ومُتحقق منهما حياً على :8080؛ أتوليا مربوط بالمحرك الحقيقي بـmodel=openset-llm. الرابط:https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf."
 }

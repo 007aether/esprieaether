@@ -13,8 +13,8 @@ class AtulyaLocalBrainLauncherTest(unittest.TestCase):
     def test_launcher_forces_local_brain(self) -> None:
         cmd = LAUNCHER.read_text(encoding="utf-8")
         self.assertIn('set "ATULYA_MODEL_PROVIDER=openai-compatible"', cmd)
-        self.assertIn('set "ATULYA_MODEL_BASE_URL=http://127.0.0.1:31416/v1"', cmd)
-        self.assertIn('set "ATULYA_MODEL_NAME=dolphin3"', cmd)
+        self.assertIn('set "ATULYA_MODEL_BASE_URL=http://127.0.0.1:8080/v1"', cmd)
+        self.assertIn('set "ATULYA_MODEL_NAME=openset-llm"', cmd)
         self.assertIn('set "ATULYA_MODEL_TIMEOUT=120"', cmd)
         self.assertIn('set "ATULYA_FORCE_DARIJA=1"', cmd)
 

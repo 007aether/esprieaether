@@ -345,4 +345,5 @@
 | تحضير Termux/GSM (J199) | Python 55/55 + 8 subtests، خطة 12 جهاز `pending` بلا تنفيذ | `esprieaether/scripts/gsm_termux_prepare.py` → `state/gsm_termux_plan/`؛ `touping.exe` ممنوع صراحة، كل جهاز كيحتاج `approved_once` + SIM READY. |
 | إعادة تشغيل الخدمات (J201) | self_heal 9/9 خدمة متاحة + ollama `unavailable` بصدق، 5 tests Python | `curl -C -` و`:8080` و`jarvis:8000` وADB `:5038` رجعو شغّالين؛ مسارات `ESPRIEAETHER` تبدّلت بمسارات محلية، رابط التحميل تحقق من HF API بالـSHA. |
 | مواصفة ربط الروبوت (J202) | `parse_errors=0`، keep-alive `PASS up=17 down=0` | `docs/PANDA_ROBOT_CONNECTOR_SPEC.md` بلا تنفيذ، `touping.exe` ممنوع، jarvis:8000 وADB:5038 زيدو للمراقبة. |
+| openset-llm حي (J204) | SHA مطابق + 5946648928 بايت + `CHAT=PONG` + `FINALIZE DONE` | المحرك الحقيقي على :8080 بلا جسر، وأتوليا مربوط بـ`model=openset-llm`؛ الدليل فـ`openset_llm_install.json`. |
 
