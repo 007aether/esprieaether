@@ -45,6 +45,15 @@
 2. إعادة المحاولة من Hermes؛ المتوقع: `X-Aether-Brain` إمّا `freellmapi` وأمّا `freellmapi-router`، بلا `all brains failed`.
 3. إلا بعات Hermes صورة/ vision فالطلب، كيجي `400` من الـprovider؛ هادشي حد معروف وماشي قابل للإصلاح بلا موديل يدعم vision. قولّي إلا بغيت نضيف عقل vision محلي.
 
-## 6) الحدود
+## 6) ملاحظة مهمة: واجهة Hermes كتعيد كتابة الإعداد
+
+بعد ما ضبطنا `config.yaml` بالأوامر الرسمية (`aether-hermes`، `:11435/v1`، بلا `api_key`)، لقيناه رجع لـ`auto` + `:31415/v1` + المفتاح القديم على `04:16:54Z`. يعني أي تفاعل مع واجهة Hermes ولا إعادة إقلاع كيرجّع الإعداد القديم. أعدنا تطبيق الأوامر على `04:32:25Z` وتحقّقنا من `config get model`.
+
+الحلول المتاحة (بلا فعل تلقائي منّي):
+1. أعد تطبيق الأوامر ديالك بعد كل إقلاع ديال Hermes:
+   `hermes config set model.default aether-hermes`، `hermes config set model.base_url http://127.0.0.1:11435/v1`، `hermes config unset model.api_key`، `hermes config set providers.custom.model aether-hermes`.
+2. ولا تعطيني موافقة صريحة باش نحط حارس محلي صغير (بلا مؤقت مخفي) كيمنع الرجوع للإعداد القديم.
+
+## 7) الحدود
 
 ما كاين مفتاح فـHermes configs ولا logs ولا `/stats`، ولا فعل جهاز، ولا مؤقت، ولا تعديل اختبار بالضعف.
