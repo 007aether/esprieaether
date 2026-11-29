@@ -45,6 +45,15 @@
 - **الحد الملزم:** الطلب العام ما كيلغيش بوابات D3c/D3d: ما كاين APK/root/SMS/call/أمر جهاز بلا serial + مستلم + محتوى + `approved_once` جديد وSIM `READY` مؤكّدة. الأفعال المرفوضة نهائياً ما كترجعش. ما كاين تنفيذ جماعي آلي فـ20 جهاز.
 - **الخطوة المأذونة دابا:** بحث قراءة فقط فـGitHub وHuggingFace، وتقرير صادق باللي كاين واللي ما كاينش؛ ما كاين تثبيت من repo مجهول فالـvenv الحي.
 
+## D6 — OpenAI كعقل إضافي، الحارس، Obsidian، والعقل الجماعي
+
+- **التوقيت:** 2026-11-29T01:41:00Z
+- **كلام المالك حرفياً:** `ET ZID OPEN-AI M3AHOM OK ET KHADAM KOLECHI DABA NAFAD` (وزيادة الرسالة اللي سبقته: `ZID DAKHAL OPEN AI KA 3KAL IDAFI L ESPRIEATEHER WIWALI IBAN WIKHEDAM F الحارس · نشاط محلي (SSE 1 ثانية) BETAWAZI ME3A LI 3ANDENA ET KHEDAM KOLECHI L3KOLA LI 3ANDENA HENAYA ET REBATEHOM B الحارس · نشاط محلي (SSE 1 ثانية) ET B OBSIDIAN BACH IWALI ESPRIEAETHER AKETAR DAKAEE ET HETA NETAYA ET APRES TEKAD HADECHI KHALI HAD L3KAL HOWA 3AKLAK LI JAMA3 KOLECHI 3AKLAK ET 3KAL ESPRIEAETHER`)
+- **المعنى اللي فهمتو (تأويل، ماشي دليل):** نزيد OpenAI كعقل إضافي جنب العقول الحالية فـEsprieAether؛ يبان ويخدم فـ«الحارس · نشاط محلي (SSE 1 ثانية)» بالتوازي؛ نربط كل الوكلاء والروبوتات بالحارس؛ ندخل Obsidian باش يولي أذكى؛ وبعد التحقق نسمّي هادشي العقل الجماعي ديال EsprieAether. التنفيذ دابا.
+- **التصنيف:** `decision` — أمر المالك صريح، ومعاه «OK FHAMETI LKHOUTA».
+- **القيود الملزمة:** ما كاين مفتاح OpenAI إلا من مصدر آمن يوفره المالك؛ ما كنكتبش مفتاح فـ`.env` ولا فسجل؛ ما كاين installing من repo مجهول؛ ما كاين فعل جهاز ولا SMS/call ولا تجاوز عضوية؛ ما كاين مؤقت/automation بلا موافقة جديدة. أي `'عقل شغال'` كيحتاج دليل حديث، وإلا كيبقى `implemented_unverified`/`needs_user_data`.
+- **التنفيذ:** كيجري فالجلسة دابا؛ كل نقطة كتسجّل فالسجل هذا بـID جديد.
+
 ## حدود السجل
 
 - هاد السجل ما كيمنحش صلاحية فعل جهاز، ولا تجاوز حاجز العضوية `10001`، ولا اتصال بالسحابة.
