@@ -216,6 +216,14 @@
 - **المعنى:** نطبّق دورة `aether-evolve` على مشكلة محلية حقيقية، ونكتب اختبار يثبّت التحسين، ونتحقق منه حيّاً.
 - **القرار:** كيتطبّق داخل الحدود: لا فعل جهاز، لا مفتاح، لا تعديل اختبارات بالضعف، لا مؤقت، ولا نشر لملفات auto-dev غير المراجعة. المرشّح: سلاسل الوكلاء كتبدأ بـ`colibri-local` الميت، ونضيف `openset-local` الحيّ أولاً مع تحديث التوقع بصدق.
 
+## D27 — إصلاح مزوّد Hermes (G0DM0D3 + FreeLLM كعقول)
+
+- **التوقيت:** 2026-11-29T03:40:00Z
+- **كلام المالك:** `HADA PROBLEME DYAL HERMES ... BERIT NEKHALI G0DM0D3 ET FREELLM LI 3NDENA HOMA 3KAL DYALO BACH NESETARSALO TOKEN WIKHEDAM MZYAN KAD HAD CHI F HERMES AGENT OK`
+- **الخطأ المرصود:** `provider=custom`, `model=auto` → `empty stream with no finish_reason` بعد 3 محاولات. الإعداد كيشير لـ`:31415/v1` بـ`model=auto` (غير موديل محدّد متاح).
+- **القرار:** تشخيص قراءة فقط، ثم ضبط `C:\Users\aether\AppData\Local\hermes\config.yaml` بحيت كيستعمل موديلاً متاحاً فعلاً، مع G0DM0D3 كبديل، بلا كتابة مفتاح فـ`.env`/logs/الواجهة وبلا فعل جهاز ولا مؤقت. أي مفتاح كيبقى فـ`esprieaether/state/freellmapi.key` (gitignored).
+- **شرط:** ما كن print أي مفتاح، وما كنغيّرش الخطوط الحمرا.
+
 ## حدود السجل
 
 - هاد السجل ما كيمنحش صلاحية فعل جهاز، ولا تجاوز حاجز العضوية `10001`، ولا اتصال بالسحابة.
