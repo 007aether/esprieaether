@@ -19,6 +19,7 @@
 | F11 | الحل المقترح "كلون مقيّد" كيخدم محلياً بلا عضوية، كيعطي حالة القراءة فقط | decision/proposal | طلب المالك؛ ماشي سلوك أصلي مرصود |
 | F12 | الـcompanion `v1.3.56` مثبّت و`status=verified`؛ فحص التحديث `disabled` | observed | `node install.mjs --check` و`scripts/update.mjs check` اليوم |
 | F13 | وثائق قديمة (`docs/V2_RELEASE.md`) كتذكر 12 جهاز وSIM جاهزة؛ الحالة الحالية كتقول 20 جهاز و`simReady=0` | observed conflict | `docs/V2_RELEASE.md` مقابل `esprieaether/state/gsm_status.json`؛ الدليل الحالي هو الملزم، القديم أرشيف |
+| F14 | S2: `GET /api/rest/panda/status` كيرجّع `executed=false`, `readOnly=true`، ويرفض `live_verified` والدليل القديم؛ الواجهتان `:5100`/`:3860` كيعرضوها بـGET بلا `POST`/`onclick` | observed (tests) | `tests/rest_phase2.test.mjs` (10 ناجح)، `test_panda_readonly_cli.py` (9)، `pytest` 490 ناجح |
 
 ## غير معروف (كيغيّر التصميم متى ما بان)
 
