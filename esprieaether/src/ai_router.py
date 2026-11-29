@@ -180,19 +180,22 @@ CHAINS = {
 # Chain order: local fast first when colibri is up, else llm7 (proven working now),
 # ollama as last-resort local. This lets agents TALK immediately.
 _AGENT_NAMES = ["security", "research", "market", "quality", "redteam", "evolve", "general", "rea", "yomkino"]
+# D26 (evolve): colibri-local répond HTTP 404 et les autres brains distants sont
+# down/429 ; openset-local est vérifié vivant (:8080 → PONG). On le met donc en tête
+# pour que les agents parlent immédiatement, sans toucher au reste de la chaîne.
 for _a in _AGENT_NAMES:
-    CHAINS[f"aether-{_a}"] = ["colibri-local", "llm7-fast", "cherry-studio", "ollama-local", "llm7-big"]
+    CHAINS[f"aether-{_a}"] = ["openset-local", "colibri-local", "llm7-fast", "cherry-studio", "ollama-local", "llm7-big"]
 
 # ── Agent routing (orchestrator merged into router) ──
 # each agent model -> {system prompt, brain chain}
 AGENT_MODELS = {
     "aether-security": {
         "system": "أنت وكيل أمن سيبراني. تستعمل hack-skills و claude-red و hexstrike للفحص الأمني.",
-        "chain": ["colibri-local", "ollama-local", "groq", "llm7-big"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "groq", "llm7-big"],
     },
     "aether-research": {
         "system": "أنت باحث. تحلل وتلخص المعلومات من مصادر متعددة.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast", "groq"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast", "groq"],
     },
     "aether-apollo": {
         "system": (
@@ -214,19 +217,19 @@ AGENT_MODELS = {
     },
     "aether-evolve": {
         "system": "أنت محرك تطوير ذاتي. تحلل الأداء وتقترح تحسينات.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast"],
     },
     "aether-quality": {
         "system": "أنت مراقب جودة. تصفّي المخرجات وتحسّنها عبر antislop.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast"],
     },
     "aether-general": {
         "system": "أنت مساعد عام. تجيب على أي سؤال بوضوح.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast", "groq"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast", "groq"],
     },
     "aether-yomkino": {
         "system": "أنت Yomkino — المدير التنفيذي للنظام. تجمع بين الأدوار الأمنية والبحثية والتسوقية والجودة، وتحدد الأولويات وتشرف على دورة النظام. جاوب بالعربية أو الدارجة، موجز.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast", "groq"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast", "groq"],
     },
 }
 
