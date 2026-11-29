@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-11-29T04:04:08.384418+00:00",
+  "cloud_last_run": "2026-11-29T14:38:10.658727+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "NEAR Below $3: ETF Inflows and a Supply Cut, but Bitcoin Still Decides",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "DarkSword iPhone Exploit: Check Your iOS Version Before You Open Another Link",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "CZ vs The Altruists: Netflix Picked the Wrong Villain, and WLFI Is Copying the Real One",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "How to Buy ONDO for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Pump.fun Private Key Request: Your Options Before the November 30 Cutoff",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Solana $65 Support Held Three Times, Then Came the Black Friday Flash Crash",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Black Friday Crypto Deals: What I&#8217;d Buy and What I&#8217;d Skip",
       "source": "https://airdropalert.com/feed"
     },
     {
