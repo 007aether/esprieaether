@@ -1,35 +1,5 @@
 [
   {
-    "id": "task-1792615963541",
-    "agent": "evolve",
-    "title": "تنفيذ مهمة معالجة معرفة جديدة من الشأنقان (18 قسم) في نظام EsprieAether. تحديث واجهة المستخدم للاشار",
-    "description": "تنفيذ مهمة معالجة معرفة جديدة من الشأنقان (18 قسم) في نظام EsprieAether. تحديث واجهة المستخدم للاشارة الى تكرار المهمات نفسها.",
-    "status": "done",
-    "ts": "2026-10-21T20:52:43.541290+00:00",
-    "executed_ts": "2026-10-21T20:59:46.313102+00:00",
-    "result": "acknowledged"
-  },
-  {
-    "id": "task-1792616426578",
-    "agent": "evolve",
-    "title": "مهام تغيير واجهة المستخدم وتحديث تطبيقها وجعلها تعرف من التكرارات، تحسين كشف الهجمات الداخلية وال ex",
-    "description": "مهام تغيير واجهة المستخدم وتحديث تطبيقها وجعلها تعرف من التكرارات، تحسين كشف الهجمات الداخلية وال externe، وفحوصTLS من الاعتبارات الأولى.",
-    "status": "done",
-    "ts": "2026-10-21T21:00:26.578570+00:00",
-    "executed_ts": "2026-10-21T21:08:48.719859+00:00",
-    "result": "acknowledged"
-  },
-  {
-    "id": "task-1792617578956",
-    "agent": "test_agent",
-    "title": "Test task",
-    "description": "Test description",
-    "status": "done",
-    "ts": "2026-10-21T21:19:38.956232+00:00",
-    "executed_ts": "2026-10-21T21:26:09.379782+00:00",
-    "result": "acknowledged"
-  },
-  {
     "id": "task-1792619317397",
     "agent": "test_agent",
     "title": "Test task",
@@ -478,5 +448,29 @@
     "description": "Test description",
     "status": "proposed",
     "ts": "2026-11-29T03:10:40.467837+00:00"
+  },
+  {
+    "id": "task-1795925164617",
+    "agent": "test_agent",
+    "title": "Test task",
+    "description": "Test description",
+    "status": "proposed",
+    "ts": "2026-11-29T04:06:04.617250+00:00"
+  },
+  {
+    "id": "task-1795925276585",
+    "agent": "test_agent",
+    "title": "Test task",
+    "description": "Test description",
+    "status": "proposed",
+    "ts": "2026-11-29T04:07:56.585354+00:00"
+  },
+  {
+    "id": "task-1795926202963",
+    "agent": "test_agent",
+    "title": "Test task",
+    "description": "Test description",
+    "status": "proposed",
+    "ts": "2026-11-29T04:23:22.963540+00:00"
   }
 ]
