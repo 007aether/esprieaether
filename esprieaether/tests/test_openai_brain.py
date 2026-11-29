@@ -19,7 +19,14 @@ class OpenAIBrainTest(unittest.TestCase):
         self.assertEqual(brain["url"], "https://api.openai.com/v1/chat/completions")
         self.assertIn("aether-openai", ai_router.VIRTUAL_MODELS)
         self.assertEqual(ai_router.CHAINS["aether-openai"][0], "openai")
-        self.assertNotIn("openai", ai_router.CHAINS["aether-auto"])
+        self.assertEqual(ai_router.CHAINS["aether-auto"][-1], "openai")
+
+    def test_openai_is_appended_to_every_agent_chain(self):
+        for name, chain in ai_router.CHAINS.items():
+            self.assertIn("openai", chain, name)
+            self.assertNotEqual(chain[0], "openai", name)
+        for name, agent in ai_router.AGENT_MODELS.items():
+            self.assertIn("openai", agent["chain"], name)
 
     def test_key_is_read_from_gitignored_state_file(self):
         self.assertEqual(ai_router._OPENAI_KEY_FILE.name, "openai.key")

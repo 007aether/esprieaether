@@ -84,6 +84,8 @@ class CollectiveMindTest(unittest.TestCase):
         self.assertEqual(out["robots"]["count"], sum(out["robots"]["bySystem"].values()))
         self.assertTrue(out["agents"]["connectedToGuardian"])
         self.assertTrue(out["robots"]["connectedToGuardian"])
+        self.assertTrue(out["guardian"]["allAgentsVisible"])
+        self.assertTrue(out["guardian"]["openaiWiredIntoAllAgents"])
 
     def test_obsidian_notes_are_counted_without_reading_content(self):
         with tempfile.TemporaryDirectory() as tmp:

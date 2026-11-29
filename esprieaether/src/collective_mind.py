@@ -108,6 +108,15 @@ def _openai_evidence() -> str:
     return "fresh_local_evidence_unreviewed"
 
 
+def _router_openai_wired() -> bool:
+    """D8 : تأكيد قراءة فقط أن OpenAI مُضافة لكل سلاسل الوكلاء."""
+    try:
+        source = (SRC / "ai_router.py").read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return "wire_openai_everywhere()" in source and '"openai"' in source
+
+
 def _obsidian() -> dict[str, Any]:
     vault = Path(os.getenv(
         "OBSIDIAN_VAULT_DIR", str(Path.home() / "ObsidianVault" / "EsprieAether")
@@ -158,6 +167,9 @@ def snapshot() -> dict[str, Any]:
             "panel": "الحارس · نشاط محلي (SSE 1 ثانية)",
             "transport": "local_sse",
             "readOnly": True,
+            "allAgentsVisible": bool(agents),
+            "allRobotsVisible": bool(robots),
+            "openaiWiredIntoAllAgents": _router_openai_wired(),
         },
         "agents": {
             "count": len(agents),

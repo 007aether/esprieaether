@@ -755,11 +755,14 @@
     var agents = mind.agents || {};
     var robots = mind.robots || {};
     var obsidian = mind.obsidian || {};
+    var guardian = mind.guardian || {};
     box.textContent = "العقل الجماعي · OpenAI: " +
       (openai.configured ? "مُهيّأ، قيد التحقق" : "بلا مفتاح") +
       " · وكلاء: " + (agents.count || 0) +
       " · روبوتات: " + (robots.count || 0) +
-      " · Obsidian: " + (obsidian.noteCount || 0) + " ملاحظة";
+      " · Obsidian: " + (obsidian.noteCount || 0) + " ملاحظة" +
+      (guardian.openaiWiredIntoAllAgents ? " · النشر: كامل" : "");
+    box.title = (agents.names || []).join(", ");
     box.className = mind.status === "implemented_unverified" ? "ok" : "dim";
   }
 

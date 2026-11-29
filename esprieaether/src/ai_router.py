@@ -309,6 +309,21 @@ AGENT_ROUTES = {
     "aether-yomkino": ["يوم", "كينو", "تنظيم", "تطوير", "توجيه", "استراتيجية", "yomkino", "supervision", "coordination", "إشراف", "رئيسي"],
 }
 
+# D8 — نشر OpenAI فكل الوكلاء كخيار إضافي في آخر السلسلة، بلا إزاحة ولا تغيير
+# الترتيب الحالي. بلا مفتاح كيبقى brain_available("openai") False، يعني ما كيأثرش
+# على الخدمة دابا.
+def wire_openai_everywhere() -> None:
+    for chain in CHAINS.values():
+        if "openai" not in chain:
+            chain.append("openai")
+    for agent in AGENT_MODELS.values():
+        chain = agent["chain"]
+        if "openai" not in chain:
+            chain.append("openai")
+
+
+wire_openai_everywhere()
+
 VIRTUAL_MODELS = ["aether-auto", "aether-local", "aether-cloud", "aether-groq", "aether-openai", "qwen2.5:3b", "aether-decide"] + list(AGENT_MODELS.keys())
 
 
