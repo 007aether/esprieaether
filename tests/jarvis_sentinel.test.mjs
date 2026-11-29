@@ -53,6 +53,7 @@ test('J111: lanceur Claude Code local sans secret ecrit dans un fichier', async 
   assert.ok(src.includes('Get-Content $keyFile -Raw'));
   assert.ok(src.includes('ANTHROPIC_AUTH_TOKEN = $key'));
   assert.ok(src.includes('http://127.0.0.1:3860/freellm'));
+  assert.ok(src.includes("'--model', 'gemini-flash-lite'"));
   assert.ok(src.includes('--no-session-persistence'));
   assert.ok(src.includes('DISABLE_TELEMETRY'));
   assert.ok(!/free[A-Za-z0-9]{20,}/i.test(src));

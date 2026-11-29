@@ -32,7 +32,7 @@ $env:DISABLE_TELEMETRY = '1'
 $env:DO_NOT_TRACK = '1'
 
 if (-not $ClaudeArgs -or $ClaudeArgs.Count -eq 0) {
-    $ClaudeArgs = @('-p', '--model', 'claude-sonnet-4-5', '--max-turns', '1', '--no-session-persistence')
+    $ClaudeArgs = @('-p', '--model', 'gemini-flash-lite', '--max-turns', '1', '--no-session-persistence')
 }
 
 & $cli @ClaudeArgs
