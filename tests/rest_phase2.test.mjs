@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   withTtlCache, readGsmSnapshot, readIntegrationCatalog, readHomedockWidgets,
+  readPandaSnapshot,
 } from '../api/rest_services.mjs';
 import { createDashboardServer } from '../api/server.mjs';
 
@@ -15,6 +16,7 @@ let base;
 let gsmStatusPath;
 let gsmWorkersPath;
 let gsmModelTrialPath;
+let pandaLocalPath;
 let integrationsDir;
 let reportsDir;
 let kanbanPath;
@@ -41,11 +43,26 @@ function gsmFixture(checkedAt = now) {
   };
 }
 
+function pandaFixture(status = 'needs_user_data', checkedAt = now) {
+  return {
+    status,
+    ok: false,
+    executed: false,
+    checkedAt,
+    reason: 'aucune SIM READY prouvée localement',
+    fleet: {
+      evidenceFresh: true, checkedAt, adbOnline: 20, simReady: 0, readySerials: [],
+    },
+    endpoint: { transport: 'local_adb_loopback', adbPort: '5038', readOnly: true },
+  };
+}
+
 before(async () => {
   dir = await mkdtemp(join(tmpdir(), 'sunnavok-rest2-'));
   gsmStatusPath = join(dir, 'gsm_status.json');
   gsmWorkersPath = join(dir, 'gsm_workers.json');
   gsmModelTrialPath = join(dir, 'gsm_model_trial.json');
+  pandaLocalPath = join(dir, 'panda_local_connector.json');
   integrationsDir = join(dir, 'integrations');
   reportsDir = join(dir, 'reports');
   kanbanPath = join(dir, 'kanban.md');
@@ -56,13 +73,15 @@ before(async () => {
   await writeFile(gsmModelTrialPath, JSON.stringify({
     status: 'needs_user_data', ready: false, reason: 'fichiers absents', maxModelMb: 600,
   }), 'utf8');
+  await writeFile(pandaLocalPath, JSON.stringify(pandaFixture()), 'utf8');
   await mkdir(join(integrationsDir, 'alpha'), { recursive: true });
   await writeFile(join(integrationsDir, 'alpha', 'package.json'), '{}\n', 'utf8');
   await writeFile(join(integrationsDir, 'beta'), 'x', 'utf8');
   await writeFile(join(reportsDir, 'one.json'), '{}', 'utf8');
   await writeFile(kanbanPath, '# board\n\n## todo\n- [ ] tâche\n\n## doing\n\n## done\n', 'utf8');
   server = createDashboardServer({
-    gsmStatusPath, gsmWorkersPath, gsmModelTrialPath, integrationsDir, reportsDir, kanbanPath,
+    gsmStatusPath, gsmWorkersPath, gsmModelTrialPath, pandaLocalPath,
+    integrationsDir, reportsDir, kanbanPath,
     log: () => {},
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -160,4 +179,59 @@ test('J155: le HUD :3860 affiche aussi l’état GSM en lecture seule', async ()
   assert.match(hud, /id="gsm"/);
   assert.match(hud, /\/jarvis\/api\/rest\/gsm\/status/);
   assert.match(hud, /function renderGsm\(/);
+});
+
+test('S2: readPandaSnapshot refuse live_verified et ne prétend jamais à une action', async () => {
+  const ok = await readPandaSnapshot({ pandaLocalPath });
+  assert.equal(ok.status, 'needs_user_data');
+  assert.equal(ok.ok, false);
+  assert.equal(ok.executed, false);
+  assert.equal(ok.fleet.adbOnline, 20);
+  assert.equal(ok.fleet.simReady, 0);
+  assert.equal(ok.endpoint.cloudContacted, false);
+  assert.equal(ok.endpoint.deviceActionExecuted, false);
+
+  await writeFile(pandaLocalPath, JSON.stringify(pandaFixture('live_verified')), 'utf8');
+  const forbidden = await readPandaSnapshot({ pandaLocalPath });
+  assert.equal(forbidden.status, 'needs_user_data');
+  assert.equal(forbidden.reason, 'live_verified_not_allowed_here');
+
+  await writeFile(pandaLocalPath, JSON.stringify(pandaFixture('needs_user_data', stale)), 'utf8');
+  const old = await readPandaSnapshot({ pandaLocalPath });
+  assert.equal(old.status, 'needs_user_data');
+  assert.equal(old.reason, 'expired');
+
+  await rm(pandaLocalPath);
+  const none = await readPandaSnapshot({ pandaLocalPath });
+  assert.equal(none.status, 'needs_user_data');
+  assert.equal(none.reason, 'no_local_panda_evidence');
+  await writeFile(pandaLocalPath, JSON.stringify(pandaFixture()), 'utf8');
+});
+
+test('S2: la passerelle sert Panda uniquement en GET', async () => {
+  const response = await fetch(`${base}/api/rest/panda/status`);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.executed, false);
+  assert.equal(body.endpoint.readOnly, true);
+  assert.equal(typeof body.requestId, 'string');
+  const denied = await fetch(`${base}/api/rest/panda/status`, { method: 'POST' });
+  assert.notEqual(denied.status, 200);
+});
+
+test('S2: les deux interfaces affichent Panda sans POST ni onclick', async () => {
+  const root = dirname(dirname(fileURLToPath(import.meta.url)));
+  const html = await readFile(join(root, 'dashboard', 'index.html'), 'utf8');
+  const script = await readFile(join(root, 'dashboard', 'app.js'), 'utf8');
+  const hud = await readFile(join(root, 'esprieaether', 'G0DM0D3', 'out', 'jarvis.html'), 'utf8');
+  assert.match(html, /id="panda-status"/);
+  assert.match(script, /\/api\/rest\/panda\/status/);
+  assert.match(script, /refreshPandaStatus/);
+  assert.match(hud, /id="panda"/);
+  assert.match(hud, /\/jarvis\/api\/rest\/panda\/status/);
+  assert.match(hud, /function renderPanda\(/);
+  for (const source of [script, hud]) {
+    assert.doesNotMatch(source, /onclick/);
+    assert.doesNotMatch(source, /method:\s*['"]POST['"]/);
+  }
 });

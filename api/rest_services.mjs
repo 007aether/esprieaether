@@ -204,6 +204,49 @@ export async function readGsmSnapshot({ gsmStatusPath, gsmWorkersPath, gsmModelT
   };
 }
 
+const PANDA_ALLOWED_STATUSES = new Set([
+  'implemented_unverified', 'not_available', 'needs_user_data',
+]);
+
+/**
+ * S2 : vue Panda locale en lecture seule. Aucun calcul, aucune écriture, aucun
+ * appareil sollicité. `live_verified` est refusé ici : ce rapport ne certifie
+ * aucune action sur un téléphone.
+ */
+export async function readPandaSnapshot({ pandaLocalPath }) {
+  const row = await readJson(pandaLocalPath);
+  const fresh = Boolean(row && isFreshEvidence(row));
+  const rawStatus = row?.status;
+  const invalid = !row || rawStatus === 'live_verified'
+    || !PANDA_ALLOWED_STATUSES.has(rawStatus);
+  const status = invalid || !fresh ? 'needs_user_data' : rawStatus;
+  const fleet = row?.fleet && typeof row.fleet === 'object' ? row.fleet : {};
+  return {
+    status,
+    ok: false,
+    executed: false,
+    checkedAt: fresh ? (row.checkedAt || null) : null,
+    reason: !row ? 'no_local_panda_evidence'
+      : rawStatus === 'live_verified' ? 'live_verified_not_allowed_here'
+        : !PANDA_ALLOWED_STATUSES.has(rawStatus) ? 'invalid_local_status'
+          : !fresh ? 'expired' : (row.reason || 'local_report_read_only'),
+    fleet: {
+      evidenceFresh: Boolean(fleet.evidenceFresh),
+      checkedAt: fleet.checkedAt || null,
+      adbOnline: Number.isFinite(fleet.adbOnline) ? fleet.adbOnline : 0,
+      simReady: Number.isFinite(fleet.simReady) ? fleet.simReady : 0,
+      readySerials: Array.isArray(fleet.readySerials) ? fleet.readySerials : [],
+    },
+    endpoint: {
+      transport: row?.endpoint?.transport || 'local_adb_loopback',
+      adbPort: row?.endpoint?.adbPort || null,
+      readOnly: true,
+      cloudContacted: false,
+      deviceActionExecuted: false,
+    },
+  };
+}
+
 /** Inventaire des projets importés : aucune commande n'est lancée. */
 export async function readIntegrationCatalog(integrationsDir) {
   let entries = [];

@@ -1,6 +1,6 @@
 # مواصفة الكلون المقيّد — Panda local read-only clone
 
-الحالة: `implemented_unverified` للجزء الموجود، و`needs_user_data` للتكافؤ مع بروتوكول Panda. هادشي **مواصفة only**، ما كيأذنش بتنفيذ جديد.
+الحالة: `implemented_unverified` للجزء الموجود و لـS2 اللي تنفّذ بطلب صريح من المالك، و`needs_user_data` للتكافؤ مع بروتوكول Panda. ما كيأذنش بأي فعل جهاز.
 
 ## 1) أول slice مفيد
 
@@ -22,7 +22,7 @@
 | R5 | بوابة الفعل | Given طلب بلا `approved_once` أو بـ`simReady=0` أو بمستلم/محتوى غائبين，When نستدعي `prepare()`，Then `blocked` و`sent=false` و`executed=false` | F7, decision | implemented |
 | R6 | رفض نهائي | Given `act-d41a4ce941` أو `act-462def74e6`，When نغلق الطلب，Then `denied` بلا إعادة محاولة | decision | implemented |
 | R7 | موافقة واحدة صالحة مرة واحدة | Given أكتر من طلب معلّق بلا `approvalId`，When نحلّ،Then رفض بالغموض؛ و`approved_once` كيتستهلك مرة واحدة | decision | implemented |
-| R8 | HUD للقراءة فقط | Given عرض الحالة，When نحدّث الواجهة，Then GET محلي بلا `POST` ولا `onclick`；النطق بـGET `/local-voice/say?text=…&language=auto` | BRIEF | proposed |
+| R8 | HUD للقراءة فقط | Given عرض الحالة，When نحدّث الواجهة，Then GET محلي بلا `POST` ولا `onclick`；النطق بـGET `/local-voice/say?text=…&language=auto` | F14, BRIEF | implemented |
 | R9 | تدقيق بلا أسرار | Given أي طلب/رفض，When نسجّلو，Then `action_audit.jsonl` فيهActor والوقت والنتيجة بلا مفاتيح ولا بيانات خاصة | decision | implemented partially |
 | R10 | تكافؤ WebSocket مع Panda | Given إطار JSON على `:22222`，When نرسلو，Then نعرف المخطط الصحيح... متوقف على تفعيل العضوية؛ ما كاين اختبار مقبول دابا | F2,F4,F5 | `needs_user_data` |
 
@@ -42,7 +42,7 @@
 - `EvidenceReader`: يقرأ `state/gsm_status.json`؛ يرفض الدليل القديم؛ ما كيبدأ أي عملية.
 - `ApprovalGate`: يتحقق من `approved_once`، الـserial، المستلم، المحتوى، وSIM `READY`، ويرفض الـIDs المحظورة.
 - `StatusWriter`: يكتب `state/panda_local_connector.json` بالمفردات المغلقة؛ `executed` كيبقى `false`.
-- `HudAdapter` (مقترح): يعرض التقرير بGET محلي فقط؛ ما عندوش صلاحية كتابة ولا تنفيذ.
+- `HudAdapter` (S2 منفّذ): `panda_readonly_cli.py` للقراءة المحلية، `GET /api/rest/panda/status` فـ`api/server.mjs`، وعرض فـ`:5100` و`:3860` بـ`fetch(..., { cache: 'no-store' })`؛ ما عندوش صلاحية كتابة ولا تنفيذ.
 - **الحدود**: ما كاين منفّذ device، ما كاين عميل سحابة، ما كاين تشغيل للمشغّل التجاري.
 
 معمارية Panda الأصلية (استنتاج F10) كتبقى منفصلة: Rust/Tauri + WebSocket محلي + سحابة. ما كنستعملش هاد الاستنتاج كمتطلب تصميم.
@@ -66,7 +66,7 @@
 
 ## 6) خطة التحقق
 
-- المجموعة الحالية: `esprieaether/tests/test_panda_local_connector.py` (9 اختبارات)، و`pytest esprieaether/tests -q` → 481 ناجح، و`unittest` → 404 OK، و`node scripts/run-checks.mjs` → 1114 ناجح.
+- المجموعة الحالية: `esprieaether/tests/test_panda_local_connector.py` (9)، `test_panda_readonly_cli.py` (9)، `pytest esprieaether/tests -q` → 490 ناجح، `tests/rest_phase2.test.mjs` (10) و3 ملفات HUD/Node (16) ناجحين.
 - المرجع المستقل للنتائج (`oracle`): القراءة المباشرة لـ`state/gsm_status.json`؛ ما كنقبلش اختبار كيحدّد توقّعو بنفسو.
 - الحالات الإلزامية: دليل قديم، `simReady=0`، طلبات متعددة بلا `approvalId`، ID مرفوض، محتوى/مستلم ناقص، محاولة تشغيل منفّذ.
 - ما كاين أي اختبار كيسمّي المشغّل التجاري كمنفّذ، ولا كيتصل بالسحابة، ولا كينفّذ على جهاز.
@@ -77,7 +77,7 @@
 |---|---|---|---|---|
 | S0 | رابط محلي + اختبارات + وثيقة | R1-R7 | — | منجز (J205) |
 | S1 | هاد المواصفة وسجل الدليل | كلشي | — | منجز الآن |
-| S2 | غلاف CLI/HUD قراءة فقط + اختبارات | R8,R9 | موافقة صريحة جديدة | مقترح، غير منفّذ |
+| S2 | غلاف CLI/HUD قراءة فقط + اختبارات | R8,R9 | — | منجز الآن (طلب صريح: «دير S2 دابا») |
 | S3 | تكافؤ WebSocket مع Panda | R10 | تفعيل العضوية أو مواصفة رسمية | `needs_user_data` |
 | S4 | أي فعل حقيقي على جهاز | R5-R7 | serial + مستلم + محتوى + `approved_once` + SIM `READY` | ممنوع دابا |
 
@@ -88,6 +88,6 @@
 
 ## 9) نقطة الاستئناف
 
-- الوضع: `understand/specify`، الموضوع=Panda local read-only subsystem، الدليل=محلي فقط، companion `verified`، الـREA الأساسي غائب.
-- أكبر سؤال مؤثّر: هل المالك بغى S2 (غلاف قراءة فقط) ولا S3 (تكافؤ WebSocket بعد تفعيل العضوية)؟ ما كنختارش من غير إشارة.
-- الخطوة الصغيرة الموالية: مراجعة هاد الملف، ثم بناء S2 بلا فعل جهاز إلا بطلب صريح.
+- الوضع: S2 منفّذ ومُختبر؛ الموضوع Panda local read-only subsystem، الدليل=محلي فقط، companion `verified`، الـREA الأساسي غائب.
+- أكبر سؤال مؤثّر: هل المالك بغى S3 (تكافؤ WebSocket بعد تفعيل العضوية)؟ ما كنختارش من غير إشارة.
+- الخطوة الصغيرة الموالية: مراجعة هاد الملف؛ S3 كيحتاج تفعيل العضوية أو مواصفة رسمية، وS4 كيحتاج serial + مستلم + محتوى + `approved_once` + SIM `READY`.

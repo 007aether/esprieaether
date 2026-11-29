@@ -666,6 +666,26 @@
     }
   }
 
+  async function refreshPandaStatus() {
+    const box = $('#panda-status');
+    if (!box) return;
+    try {
+      const response = await fetch('/api/rest/panda/status', { cache: 'no-store' });
+      if (!response.ok) throw new Error('panda unavailable');
+      const panda = await response.json();
+      const rows = [
+        ['الحالة', panda.status || '—'],
+        ['أجهزة ADB', String(panda.fleet?.adbOnline ?? 0)],
+        ['SIM جاهزة', String(panda.fleet?.simReady ?? 0)],
+        ['نفّذ فعل', panda.executed ? 'نعم' : 'لا'],
+        ['المنفذ', panda.endpoint?.adbPort || '—'],
+      ];
+      box.innerHTML = rows.map(([key, value]) => `<dt>${esc(key)}</dt><dd>${esc(value)}</dd>`).join('');
+    } catch {
+      box.innerHTML = '<dt>الحالة</dt><dd>ما كاينش دليل Panda محلي</dd>';
+    }
+  }
+
   async function refreshAgentAudit() {
     const box = $('#agent-audit-feed');
     if (!box) return;
@@ -714,6 +734,7 @@
   $('#gsm-refresh')?.addEventListener('click', () => {
     refreshGsmStatus();
     refreshGsmCompute();
+    refreshPandaStatus();
   });
   $('#audit-refresh')?.addEventListener('click', refreshAgentAudit);
   $('#report-btn')?.addEventListener('click', async () => {
@@ -774,5 +795,6 @@
   refreshSystemStatus();
   refreshGsmStatus();
   refreshGsmCompute();
+  refreshPandaStatus();
   refreshAgentAudit();
 })();

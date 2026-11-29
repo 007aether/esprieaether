@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { CONDITIONS, OWNERS, errorEnvelope, normalizeState, validateState } from '../shared/contract.mjs';
 import {
   readBoard, addBoardItem, moveBoardItem, withTtlCache,
-  readGsmSnapshot, readIntegrationCatalog, readHomedockWidgets,
+  readGsmSnapshot, readIntegrationCatalog, readHomedockWidgets, readPandaSnapshot,
 } from './rest_services.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,6 +40,7 @@ const DEFAULT_GSM_EVIDENCE = join(ROOT, 'esprieaether', 'state', 'gsm_status.jso
 const DEFAULT_WORKER_PROBE_EVIDENCE = join(ROOT, 'esprieaether', 'state', 'gsm_workers.json');
 const DEFAULT_MODEL_TRIAL_EVIDENCE = join(ROOT, 'esprieaether', 'state', 'gsm_model_trial.json');
 const DEFAULT_GSM_COMPUTE = join(ROOT, 'esprieaether', 'state', 'gsm_compute.json');
+const DEFAULT_PANDA_LOCAL = join(ROOT, 'esprieaether', 'state', 'panda_local_connector.json');
 const DEFAULT_INTEGRATIONS_DIR = join(ROOT, 'esprieaether', 'integrations');
 // L'inventaire Atulya (18k fichiers + stat par fichier) est la cause du HUD lent.
 // On le mémoïse 30 s ; les preuves de capacité, elles, restent recalculées à chaque appel.
@@ -1178,6 +1179,7 @@ export function createDashboardServer({
   gsmWorkersPath = DEFAULT_WORKER_PROBE_EVIDENCE,
   gsmModelTrialPath = DEFAULT_MODEL_TRIAL_EVIDENCE,
   gsmComputePath = DEFAULT_GSM_COMPUTE,
+  pandaLocalPath = DEFAULT_PANDA_LOCAL,
   integrationsDir = DEFAULT_INTEGRATIONS_DIR,
   voice = {},
   log = defaultLog,
@@ -1313,6 +1315,13 @@ export function createDashboardServer({
         send(res, 200, compute
           ? { ...compute, requestId }
           : { status: 'needs_user_data', ok: false, reason: 'no_local_compute_evidence', requestId });
+        return;
+      }
+
+      // S2 : rapport Panda local en lecture seule, jamais d'appel à un device.
+      if (pathname === '/api/rest/panda/status' && req.method === 'GET') {
+        const panda = await readPandaSnapshot({ pandaLocalPath });
+        send(res, 200, { ...panda, requestId });
         return;
       }
 

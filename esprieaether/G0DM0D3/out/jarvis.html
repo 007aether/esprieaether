@@ -179,6 +179,10 @@
       <div id="gsm" class="dim">كيتحمل…</div>
     </section>
     <section class="card">
+      <h2>Panda · قراءة فقط</h2>
+      <div id="panda" class="dim">كيتحمل…</div>
+    </section>
+    <section class="card">
       <h2>أتوليا · وحدة مستوردة</h2>
       <div class="atulya-bar">
         <div id="atulya" class="dim">كيتحمل…</div>
@@ -254,6 +258,7 @@
   var CAP = "/jarvis/api/jarvis/capabilities";
   var ATU = "/jarvis/api/jarvis/atulya";
   var GSM = "/jarvis/api/rest/gsm/status";
+  var PANDA = "/jarvis/api/rest/panda/status";
   var SEN = "/sentinel/events";
   var sentinel = { ts: 0, tools: {} }, wave = [];
   var lastSystem = null, lastAttention = null;
@@ -653,6 +658,27 @@
     box.innerHTML = html;
   }
 
+  function renderPanda(data) {
+    var box = $("panda");
+    if (!box) return;
+    if (!data || data.status === undefined) {
+      box.innerHTML = '<div class="dim">الـ API المحلية غير متاحة</div>';
+      return;
+    }
+    var rows = [
+      ["الحالة", data.status],
+      ["أجهزة ADB", String((data.fleet && data.fleet.adbOnline) || 0)],
+      ["SIM جاهزة", String((data.fleet && data.fleet.simReady) || 0)],
+      ["نفّذ فعل", data.executed ? "نعم" : "لا"],
+      ["المنفذ", (data.endpoint && data.endpoint.adbPort) || "-"]
+    ];
+    box.innerHTML = rows.map(function (row) {
+      return '<div class="row"><span>' + esc(row[0]) + '</span><span class="' +
+        (row[1] === "needs_user_data" || row[1] === "not_available" ? "warn" : "ok") +
+        '">' + esc(tr(row[1])) + '</span></div>';
+    }).join("");
+  }
+
   var APP = "/jarvis/api/jarvis/approvals";
   var APP_DECIDE = "/jarvis/api/jarvis/approvals/"; // décision loopback, jamais un service externe
   function renderApprovals(data) {
@@ -844,6 +870,9 @@
     fetch(GSM, { cache: "no-store" }).then(function (r) { return r.json(); })
       .then(renderGsm)
       .catch(function () { $("gsm").textContent = tr("no_data_source"); });
+    fetch(PANDA, { cache: "no-store" }).then(function (r) { return r.json(); })
+      .then(renderPanda)
+      .catch(function () { $("panda").textContent = tr("no_data_source"); });
     fetch(ATT, { cache: "no-store" }).then(function (r) { return r.json(); })
       .then(function (d) { lastAttention = d; renderAttention(d); renderLedger(d.ledger);
         renderInternet(d.internet); renderVoice(d.voice);
