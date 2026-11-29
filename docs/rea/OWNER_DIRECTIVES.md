@@ -357,6 +357,21 @@
 - **الرسالة المقترحة:** `J248: repair auto-dev regressions and document Claude Code FreeLLM setup`.
 - **الشرط:** `git diff --check` نقي، بلا مفتاح، وبلا تضعيف اختبار. من بعد push إلا كان remote متاح؛ إلا فشل، كنسجّل الخطأ بلا ما ندّعي النجاح.
 
+## D41 — push مرفوض: fetch وفحص قبل أي دمج
+
+- **التوقيت:** 2026-11-29T05:18:00Z (تقديري من سياق الجلسة).
+- **اللي وقع:** `git push origin main` رجع `! [rejected] main -> main (fetch first)`؛ الـremote فيه commits جديدة، وحنا `ahead 1`. ما تدارش force push.
+- **القرار المسجّل قبل التنفيذ:** `git fetch origin` قراءة فقط، نشوف الفرق بين `HEAD` و`origin/main`، ونحاول rebase ديال commit واحد فوق `origin/main` إلا ما كانش conflict؛ إلا بان conflict أو تغيير خطير، كنوقف ونبلّغ. ما كاين `--force`، وما كاين مسّ لملفات auto-dev غير المراجعة.
+- **الشرط:** الـworking tree فيه تغييرات auto-dev كثيرة؛ أي rebase كيتطلب stash أو clean، وهادشي ممنوع بلا موافقة صريحة. إلا كان الحل الآمن هو غير fetch + تقرير، كنختار هادشي.
+
+## D42 — منع دمج remote فيه `.env` بأسرار
+
+- **التوقيت:** 2026-11-29T05:20:00Z (تقديري من سياق الجلسة).
+- **اللي بان بعد `git fetch`:** `origin/main` فيه 5 commits جديدة، منهم `28fa2c13 Restore .env from .env.bak (fill secrets)` اللي كيزيد `.env` بـ38 سطر؛ و`25e794cd` تغييرات ضخمة فـ`robots/` و`src/` و`scripts/`.
+- **القرار:** **ما كنعملش merge ولا rebase ولا pull** لهاد الـremote، وما كنعملش force push. هادشي كيخرق الخط الأحمر ديال الأسرار وكيقدر يبدّل النظام بلا مراجعة. الـcommit المحلي `0ed93ba` كيبقى `ahead 1` بلا push.
+- **التوصية للمالك:** إزالة `.env` من تاريخ الـremote (BFG/filter-repo أو revert)، تدوير أي مفتاح كان فيه، ومراجعة commits الـcloud agent قبل أي دمج.
+- **الحدود:** ما كاين كشف لقيم `.env`، ما كاين دمج، ما كاين force، وما كاين تضعيف اختبار.
+
 ## حدود السجل
 
 - هاد السجل ما كيمنحش صلاحية فعل جهاز، ولا تجاوز حاجز العضوية `10001`، ولا اتصال بالسحابة.
