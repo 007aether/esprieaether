@@ -1,15 +1,5 @@
 [
   {
-    "id": "task-1792614997982",
-    "agent": "test_agent",
-    "title": "Test task",
-    "description": "Test description",
-    "status": "done",
-    "ts": "2026-10-21T20:36:37.982388+00:00",
-    "executed_ts": "2026-10-21T20:41:06.909933+00:00",
-    "result": "acknowledged"
-  },
-  {
     "id": "task-1792615963541",
     "agent": "evolve",
     "title": "تنفيذ مهمة معالجة معرفة جديدة من الشأنقان (18 قسم) في نظام EsprieAether. تحديث واجهة المستخدم للاشار",
@@ -480,5 +470,13 @@
     "description": "Test description",
     "status": "proposed",
     "ts": "2026-11-29T02:46:38.774567+00:00"
+  },
+  {
+    "id": "task-1795921840467",
+    "agent": "test_agent",
+    "title": "Test task",
+    "description": "Test description",
+    "status": "proposed",
+    "ts": "2026-11-29T03:10:40.467837+00:00"
   }
 ]
