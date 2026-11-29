@@ -64,6 +64,17 @@ def _read_openai_key() -> str:
 
 _OPENAI_KEY = os.getenv("OPENAI_API_KEY", "").strip() or _read_openai_key()
 
+# ── D28 : clé FreeLLM lue uniquement depuis state/ (gitignored), jamais journalisée ──
+_FREELLM_KEY_FILE = _STATE_DIR / "freellmapi.key"
+
+
+def _read_freellm_key() -> str:
+    try:
+        return _FREELLM_KEY_FILE.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
 # ── Brains ──
 BRAINS = {
     # J204/D23 — moteur openset-llm déjà vérifié en local sur :8080.
@@ -89,12 +100,25 @@ BRAINS = {
         "label": "Ollama jaahas/qwen3.5-uncensored:27b (heavy AI)",
         "optional": True,
     },
+    # D28 — passerelle locale :31415, clé lue dans state/freellmapi.key uniquement.
+    # gemini-flash-lite accepte de longs prompts (vérifié ~43k tokens en SSE).
     "freellmapi": {
-        "url": "https://freellmapi.com/v1/chat/completions",
-        "key": os.getenv("FREELLMAPI_KEY", ""),
-        "model": "free-auto",
+        "url": "http://127.0.0.1:31415/v1/chat/completions",
+        "key": _read_freellm_key(),  # source unique : state/freellmapi.key (jamais .env)
+        "model": "gemini-flash-lite",
         "min_interval": 0.0,
-        "label": "FreeLLMAPI (34 free providers, 7.4B tokens/month)",
+        "label": "FreeLLMAPI local gateway (large context)",
+        "optional": True,
+    },
+    # D29 — deuxième alias FreeLLM : si gemini-flash-lite prend un 502 upstream,
+    # il passe en cooldown 60s et la chaîne n'aurait plus rien à proposer.
+    # free-router utilise la même clé lue dans state/, jamais exposée.
+    "freellmapi-router": {
+        "url": "http://127.0.0.1:31415/v1/chat/completions",
+        "key": _read_freellm_key(),
+        "model": "free-router",
+        "min_interval": 0.0,
+        "label": "FreeLLMAPI local gateway (free-router fallback)",
         "optional": True,
     },
     "colibri-local": {
@@ -169,6 +193,9 @@ CHAINS = {
     "aether-groq": ["groq", "llm7-big", "minimax"],
     # D6 : route dédiée, sans déplacer les circuits existants.
     "aether-openai": ["openai", "llm7-big", "ollama-local"],
+    # D28/D29 — longue contextuelle (Hermes) : deux alias FreeLLM (502 upstream),
+    # puis le local court. wire_openai_everywhere() ajoute openai en dernier.
+    "aether-hermes": ["freellmapi", "freellmapi-router", "openset-local", "llm7-fast", "ollama-local"],
     # aliases so DSH's own default (qwen2.5:3b) also routes through the chain
     "qwen2.5:3b": ["ollama-local", "ollama-heavy", "llm7-fast"],
 }
@@ -335,7 +362,7 @@ def wire_openai_everywhere() -> None:
 
 wire_openai_everywhere()
 
-VIRTUAL_MODELS = ["aether-auto", "aether-local", "aether-cloud", "aether-groq", "aether-openai", "qwen2.5:3b", "aether-decide"] + list(AGENT_MODELS.keys())
+VIRTUAL_MODELS = ["aether-auto", "aether-local", "aether-cloud", "aether-groq", "aether-openai", "aether-hermes", "qwen2.5:3b", "aether-decide"] + list(AGENT_MODELS.keys())
 
 
 def pick_agent(text: str) -> str:

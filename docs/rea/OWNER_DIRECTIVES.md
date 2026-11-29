@@ -225,6 +225,22 @@
 - **شرط:** ما كن print أي مفتاح، وما كنغيّرش الخطوط الحمرا.
 - **النتيجة:** المفتاح اللي كان فـHermes كان غير صالح (401)؛ `auto` كيرجّع stream فاضي. ضبطنا `config.yaml` على `:11435/v1` بـ`aether-auto` والبديل `aether-local`، وفرّغنا الـapi_key. G0DM0D3 باقي `needs_user_data` بلا `OPENROUTER_API_KEY`. التفاصيل فـ`docs/HERMES_PROVIDER_D27.md`. Hermes كيحتاج إعادة تشغيل من عند المالك باش ياخد الإعداد.
 
+## D28 — صلاحية السياق: FreeLLM كعقل لـHermes عبر الراوتر
+
+- **التوقيت:** 2026-11-29T03:55:00Z
+- **الخطأ الجديد:** بعد ضبط D27، Hermes بعت prompt كبير (≈48974 توكن) فـ`openset-local` رجّع `400 exceeds context size (n_ctx=4096)`، والسلسلة بقات حتى `502 all brains failed`؛ الـfallback `aether-local` رجّع `502 last: ollama-heavy`.
+- **الدليل:** `:31415` بـ`gemini-flash-lite` وstream=true قبل 43502 توكن → `200` مع `finish_reason=stop` و`[DONE]`.
+- **القرار:** نضيف عقل `freellmapi` محلياً فـ`:11435` يقرأ المفتاح من `state/freellmapi.key` (gitignored) بلا إظهار، وموديل `gemini-flash-lite`، وسلسلة `aether-hermes` تبدأ بيه. Hermes كيتحوّل على `aether-hermes` بلا مفتاح فإعداده. G0DM0D3 باقي `needs_user_data` بلا `OPENROUTER_API_KEY`.
+- **الحدود:** ما كاين مفتاح فـ`.env`/logs/`/stats`/Hermes config، ولا فعل جهاز، ولا مؤقت، ولا تضعيف اختبار.
+- **النتيجة:** سلسلة `aether-hermes` شغّالة حيّة: prompt بـ~43k توكن عبر `:11435` رجّع `200`، `X-Aether-Brain=freellmapi`، `finish_reason=stop` و`[DONE]`. ضبطنا Hermes بأوامر الرسمية (`config set/unset`)؛ `fallback list` كيقول `Primary: aether-hermes (via custom)`، و`model.api_key` ما عادش موجود. التحقق: 527 pytest ناجحين؛ و27 فشل فالـNode كانو بسبب manifest قديم قراتو الاختبارات بالتوازي + انحراف `opencode.json` إلى `freellmapi/auto`، ورجّعناه للـ`esprieather/dolphin3` بلا تضعيف اختبار. التفاصيل فـ`docs/HERMES_CONTEXT_D28.md`.
+
+## D29 — 502 `all brains failed. last: None`
+
+- **التوقيت:** 2026-11-29T04:25:00Z
+- **السبب:** 502 عابر من `:31415` خلّى `freellmapi` يدخل cooldown 60s؛ والباقي كانو غير صحيين (سياق openset، vision llm7، ollama مرفوض، openai بلا مفتاح)، فـ`last: None` يعني «كلشي في cooldown» ماشي «الراوتر ميت».
+- **الإصلاح:** عقل تاني `freellmapi-router` بموديل `free-router` ونفس المفتاح من `state/freellmapi.key`، زدناه فـ`aether-hermes` بعد `freellmapi`. التفاصيل والأدلة فـ`docs/HERMES_FALLBACK_D29.md`.
+- **الحدود:** ما كاين تضعيف اختبار، ولا مفتاح فإعداد/log، ولا فعل جهاز، ولا مؤقت.
+
 ## حدود السجل
 
 - هاد السجل ما كيمنحش صلاحية فعل جهاز، ولا تجاوز حاجز العضوية `10001`، ولا اتصال بالسحابة.
