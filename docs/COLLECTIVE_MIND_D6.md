@@ -30,6 +30,10 @@ curl http://127.0.0.1:8766/health                     # mind + tools
 curl -N http://127.0.0.1:8766/events                 # SSE 1s، نفس لوحة الحارس
 ```
 
+## D8/D9 — نشر على كل الوكلاء
+
+`wire_openai_everywhere()` كيضيف `openai` في آخر كل سلسلة فـ`CHAINS` و`AGENT_MODELS`، بلا إزاحة الترتيب الحالي. بلا مفتاح كيبقى معطّل، يعني النشر ما بدّلش السلوك دابا. الحارس كيعرض `openaiWiredIntoAllAgents` وأسماء الوكلاء فـ`title` ديال `sentinelMind`.
+
 ## الاختبارات
 
 - `esprieaether/tests/test_collective_mind.py` — 10 اختبارات: لا مفتاح، مفتاح بلا تحقق، عدم تسريب القيمة، انتهاء الدليل، عدّ الوكلاء/الروبوتات، Obsidian، عدم الكتابة، منع الشبكة.

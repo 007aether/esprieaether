@@ -87,6 +87,8 @@ test('J84: HUD lit le flux en lecture seule, sans POST ni ressource externe', as
   assert.ok(html.includes('t.shareLabel'));
   assert.ok(html.includes('renderCollectiveMind(frame)'));
   assert.ok(html.includes('frame.mind'));
+  assert.ok(html.includes('guardian.openaiWiredIntoAllAgents'));
+  assert.ok(html.includes('box.title = (agents.names'));
   assert.ok(!html.includes('https://'));
   assert.ok(!/<script[^>]+src=/.test(html));
   assert.ok(!/onclick|\bPOST\b/.test(html));

@@ -24,7 +24,8 @@ class OpenAIBrainTest(unittest.TestCase):
     def test_openai_is_appended_to_every_agent_chain(self):
         for name, chain in ai_router.CHAINS.items():
             self.assertIn("openai", chain, name)
-            self.assertNotEqual(chain[0], "openai", name)
+            if name != "aether-openai":
+                self.assertNotEqual(chain[0], "openai", name)
         for name, agent in ai_router.AGENT_MODELS.items():
             self.assertIn("openai", agent["chain"], name)
 
