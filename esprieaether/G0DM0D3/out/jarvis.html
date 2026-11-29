@@ -765,10 +765,8 @@
     var fl = (frame && frame.freellm) || {};
     if (fl.program) {
       var fu = fl.usage || {}, fm = fl.models || {};
-      var tok = typeof fu.tokens === "number"
-        ? (Math.round(fu.tokens / 100000) / 10) + "M" : "—";
-      box.textContent += " · FreeLLM: " + (fm.available || 0) + "/" +
-        (fm.total || 0) + " موديل · " + tok + " توكن";
+      var req = typeof fu.requests === "number" ? fu.requests : "—";
+      box.textContent += " · FreeLLM: " + (fm.available || 0) + "/" + (fm.total || 0) + " موديل · " + req + " طلب";
     }
     box.title = (agents.names || []).join(", ");
     box.className = mind.status === "implemented_unverified" ? "ok" : "dim";

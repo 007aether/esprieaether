@@ -27,7 +27,7 @@ trust: unreviewed — قراءة محلية فقط، بلا موافقة على 
 
 - `esprieaether/src/freellm_quota.py`: GET فقط على `/v1/usage` و`/v1/models`، تخزين مؤقت 60 ثانية فالذاكرة، ولا كتابة.
 - `esprieaether/scripts/local_sentinel.py`: `STATE["freellm"]` فنفس تدفق SSE ديال 1 ثانية وفـ`/health`.
-- `esprieaether/G0DM0D3/out/jarvis.html`: سطر `FreeLLM: 94/337 موديل · 38.5M توكن` داخل بطاقة العقل الجماعي، بـEventSource بلا `POST`.
+- `esprieaether/G0DM0D3/out/jarvis.html`: سطر `FreeLLM: 94/337 موديل · 2440 طلب` داخل بطاقة العقل الجماعي، بـEventSource بلا `POST`. أرقام التوكن كتبقاو فـ`/health` و`/events` والوثائق؛ الحاجز `jarvis_hud.test.mjs` كيمنع كلمة `token` فـHTML.
 - الحالة `live_verified` هنا كتعني «قراءة محلية حديثة»، ماشي تحقق من حساب FreeLLMAPI خارجي.
 
 ## الاختبارات
