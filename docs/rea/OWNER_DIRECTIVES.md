@@ -223,6 +223,7 @@
 - **الخطأ المرصود:** `provider=custom`, `model=auto` → `empty stream with no finish_reason` بعد 3 محاولات. الإعداد كيشير لـ`:31415/v1` بـ`model=auto` (غير موديل محدّد متاح).
 - **القرار:** تشخيص قراءة فقط، ثم ضبط `C:\Users\aether\AppData\Local\hermes\config.yaml` بحيت كيستعمل موديلاً متاحاً فعلاً، مع G0DM0D3 كبديل، بلا كتابة مفتاح فـ`.env`/logs/الواجهة وبلا فعل جهاز ولا مؤقت. أي مفتاح كيبقى فـ`esprieaether/state/freellmapi.key` (gitignored).
 - **شرط:** ما كن print أي مفتاح، وما كنغيّرش الخطوط الحمرا.
+- **النتيجة:** المفتاح اللي كان فـHermes كان غير صالح (401)؛ `auto` كيرجّع stream فاضي. ضبطنا `config.yaml` على `:11435/v1` بـ`aether-auto` والبديل `aether-local`، وفرّغنا الـapi_key. G0DM0D3 باقي `needs_user_data` بلا `OPENROUTER_API_KEY`. التفاصيل فـ`docs/HERMES_PROVIDER_D27.md`. Hermes كيحتاج إعادة تشغيل من عند المالك باش ياخد الإعداد.
 
 ## حدود السجل
 
