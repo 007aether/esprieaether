@@ -63,7 +63,7 @@
 
 <script>
 window.__TOKEN = '{{ token }}';
-const B = 'http://127.0.0.1:5001';
+const B = 'http://127.0.0.1:5002';
 
 async function j(u, opt) { const r = await fetch(u, opt); return r.json(); }
 
@@ -84,8 +84,8 @@ async function refresh() {
       Object.entries(p).map(([k, v]) => row(k, v, v > 0 ? 'ok' : 'err')).join('');
     const t = s.tunnel || {};
     document.getElementById('tunnel').innerHTML = t.pid
-      ? row(dot(true) + 'active', `${t.remote_host}:${t.remote_port}`, 'ok')
-      : row(dot(false) + 'inactive', '—', 'err');
+      ? row(dot(true) + 'active', 'session locale', 'ok')
+      : row(dot(false) + 'inactive', t.configured ? 'identifiants présents — pas de session' : 'non configuré', 'warn');
     const g = await j(B + '/group');
     const m = g.members || [];
     document.getElementById('group').innerHTML = m.length

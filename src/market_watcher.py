@@ -11,6 +11,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from policy_gate import check_url
+
 BASE_DIR = Path.home() / "AETHER_V8"
 load_dotenv(BASE_DIR / ".env")
 
@@ -58,6 +60,10 @@ class MarketWatcher:
     # ─────────────────────────────────────
     def fetch_prices(self) -> dict:
         """جلب أسعار من CoinGecko"""
+        gate = check_url("https://api.coingecko.com/api/v3/simple/price")
+        if not gate.allowed:
+            logger.error(f"egress blocked: {gate.reason}")
+            return {}
         try:
             # استخدم CoinGecko API المجاني
             ids = ",".join([

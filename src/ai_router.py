@@ -50,8 +50,41 @@ def _cors(resp):
     resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     return resp
 
+# ── D6 : clé OpenAI depuis un fichier gitignoré, jamais .env ni journal ──
+_STATE_DIR = Path(__file__).resolve().parent.parent / "state"
+_OPENAI_KEY_FILE = _STATE_DIR / "openai.key"
+
+
+def _read_openai_key() -> str:
+    try:
+        return _OPENAI_KEY_FILE.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
+_OPENAI_KEY = os.getenv("OPENAI_API_KEY", "").strip() or _read_openai_key()
+
+# ── D28 : clé FreeLLM lue uniquement depuis state/ (gitignored), jamais journalisée ──
+_FREELLM_KEY_FILE = _STATE_DIR / "freellmapi.key"
+
+
+def _read_freellm_key() -> str:
+    try:
+        return _FREELLM_KEY_FILE.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
 # ── Brains ──
 BRAINS = {
+    # J204/D23 — moteur openset-llm déjà vérifié en local sur :8080.
+    "openset-local": {
+        "url": "http://127.0.0.1:8080/v1/chat/completions",
+        "key": None,
+        "model": "openset-llm",
+        "min_interval": 0.0,
+        "label": "openset-llm local (WSL loopback)",
+    },
     "ollama-local": {
         "url": "http://127.0.0.1:11434/v1/chat/completions",
         "key": None,
@@ -67,12 +100,25 @@ BRAINS = {
         "label": "Ollama jaahas/qwen3.5-uncensored:27b (heavy AI)",
         "optional": True,
     },
+    # D28 — passerelle locale :31415, clé lue dans state/freellmapi.key uniquement.
+    # gemini-flash-lite accepte de longs prompts (vérifié ~43k tokens en SSE).
     "freellmapi": {
-        "url": "https://freellmapi.com/v1/chat/completions",
-        "key": os.getenv("FREELLMAPI_KEY", ""),
-        "model": "free-auto",
+        "url": "http://127.0.0.1:31415/v1/chat/completions",
+        "key": _read_freellm_key(),  # source unique : state/freellmapi.key (jamais .env)
+        "model": "gemini-flash-lite",
         "min_interval": 0.0,
-        "label": "FreeLLMAPI (34 free providers, 7.4B tokens/month)",
+        "label": "FreeLLMAPI local gateway (large context)",
+        "optional": True,
+    },
+    # D29 — deuxième alias FreeLLM : si gemini-flash-lite prend un 502 upstream,
+    # il passe en cooldown 60s et la chaîne n'aurait plus rien à proposer.
+    # free-router utilise la même clé lue dans state/, jamais exposée.
+    "freellmapi-router": {
+        "url": "http://127.0.0.1:31415/v1/chat/completions",
+        "key": _read_freellm_key(),
+        "model": "free-router",
+        "min_interval": 0.0,
+        "label": "FreeLLMAPI local gateway (free-router fallback)",
         "optional": True,
     },
     "colibri-local": {
@@ -127,13 +173,29 @@ BRAINS = {
         "min_interval": 0.0,
         "label": "JEV System One (typed decisions)",
     },
+    # D6 — OpenAI comme cerveau supplémentaire. Sans clé, il est ignoré par
+    # le routeur et annoncé needs_user_data dans le panneau du sentinel.
+    "openai": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "key": _OPENAI_KEY,
+        "model": os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        "min_interval": 1.0,
+        "label": "OpenAI (cerveau supplémentaire, clé requise)",
+        "optional": True,
+        "requires_key": True,
+    },
 }
 
 CHAINS = {
-    "aether-auto": ["colibri-local", "cherry-studio", "ollama-local", "ollama-heavy", "llm7-fast", "llm7-big", "groq", "minimax"],
-    "aether-local": ["colibri-local", "cherry-studio", "ollama-local", "ollama-heavy"],
+    "aether-auto": ["openset-local", "colibri-local", "cherry-studio", "ollama-local", "ollama-heavy", "llm7-fast", "llm7-big", "groq", "minimax"],
+    "aether-local": ["openset-local", "colibri-local", "cherry-studio", "ollama-local", "ollama-heavy"],
     "aether-cloud": ["llm7-fast", "llm7-big", "groq", "minimax"],
     "aether-groq": ["groq", "llm7-big", "minimax"],
+    # D6 : route dédiée, sans déplacer les circuits existants.
+    "aether-openai": ["openai", "llm7-big", "ollama-local"],
+    # D28/D29 — longue contextuelle (Hermes) : deux alias FreeLLM (502 upstream),
+    # puis le local court. wire_openai_everywhere() ajoute openai en dernier.
+    "aether-hermes": ["freellmapi", "freellmapi-router", "openset-local", "llm7-fast", "ollama-local"],
     # aliases so DSH's own default (qwen2.5:3b) also routes through the chain
     "qwen2.5:3b": ["ollama-local", "ollama-heavy", "llm7-fast"],
 }
@@ -145,19 +207,22 @@ CHAINS = {
 # Chain order: local fast first when colibri is up, else llm7 (proven working now),
 # ollama as last-resort local. This lets agents TALK immediately.
 _AGENT_NAMES = ["security", "research", "market", "quality", "redteam", "evolve", "general", "rea", "yomkino"]
+# D26 (evolve): colibri-local répond HTTP 404 et les autres brains distants sont
+# down/429 ; openset-local est vérifié vivant (:8080 → PONG). On le met donc en tête
+# pour que les agents parlent immédiatement, sans toucher au reste de la chaîne.
 for _a in _AGENT_NAMES:
-    CHAINS[f"aether-{_a}"] = ["colibri-local", "llm7-fast", "cherry-studio", "ollama-local", "llm7-big"]
+    CHAINS[f"aether-{_a}"] = ["openset-local", "colibri-local", "llm7-fast", "cherry-studio", "ollama-local", "llm7-big"]
 
 # ── Agent routing (orchestrator merged into router) ──
 # each agent model -> {system prompt, brain chain}
 AGENT_MODELS = {
     "aether-security": {
         "system": "أنت وكيل أمن سيبراني. تستعمل hack-skills و claude-red و hexstrike للفحص الأمني.",
-        "chain": ["colibri-local", "ollama-local", "groq", "llm7-big"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "groq", "llm7-big"],
     },
     "aether-research": {
         "system": "أنت باحث. تحلل وتلخص المعلومات من مصادر متعددة.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast", "groq"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast", "groq"],
     },
     "aether-apollo": {
         "system": (
@@ -179,19 +244,19 @@ AGENT_MODELS = {
     },
     "aether-evolve": {
         "system": "أنت محرك تطوير ذاتي. تحلل الأداء وتقترح تحسينات.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast"],
     },
     "aether-quality": {
         "system": "أنت مراقب جودة. تصفّي المخرجات وتحسّنها عبر antislop.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast"],
     },
     "aether-general": {
         "system": "أنت مساعد عام. تجيب على أي سؤال بوضوح.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast", "groq"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast", "groq"],
     },
     "aether-yomkino": {
         "system": "أنت Yomkino — المدير التنفيذي للنظام. تجمع بين الأدوار الأمنية والبحثية والتسوقية والجودة، وتحدد الأولويات وتشرف على دورة النظام. جاوب بالعربية أو الدارجة، موجز.",
-        "chain": ["colibri-local", "ollama-local", "llm7-fast", "groq"],
+        "chain": ["openset-local", "colibri-local", "ollama-local", "llm7-fast", "groq"],
     },
 }
 
@@ -282,7 +347,22 @@ AGENT_ROUTES = {
     "aether-yomkino": ["يوم", "كينو", "تنظيم", "تطوير", "توجيه", "استراتيجية", "yomkino", "supervision", "coordination", "إشراف", "رئيسي"],
 }
 
-VIRTUAL_MODELS = ["aether-auto", "aether-local", "aether-cloud", "aether-groq", "qwen2.5:3b", "aether-decide"] + list(AGENT_MODELS.keys())
+# D8 — نشر OpenAI فكل الوكلاء كخيار إضافي في آخر السلسلة، بلا إزاحة ولا تغيير
+# الترتيب الحالي. بلا مفتاح كيبقى brain_available("openai") False، يعني ما كيأثرش
+# على الخدمة دابا.
+def wire_openai_everywhere() -> None:
+    for chain in CHAINS.values():
+        if "openai" not in chain:
+            chain.append("openai")
+    for agent in AGENT_MODELS.values():
+        chain = agent["chain"]
+        if "openai" not in chain:
+            chain.append("openai")
+
+
+wire_openai_everywhere()
+
+VIRTUAL_MODELS = ["aether-auto", "aether-local", "aether-cloud", "aether-groq", "aether-openai", "aether-hermes", "qwen2.5:3b", "aether-decide"] + list(AGENT_MODELS.keys())
 
 
 def pick_agent(text: str) -> str:
@@ -305,6 +385,9 @@ class BrainError(Exception):
 
 
 def brain_available(name: str) -> bool:
+    brain = BRAINS[name]
+    if brain.get("requires_key") and not brain.get("key"):
+        return False
     with _lock:
         st = _state[name]
         if time.time() < st["unhealthy_until"]:
@@ -323,6 +406,19 @@ def mark_result(name: str, ok: bool, error: str = None):
             st["fail"] += 1
             st["last_error"] = error
             st["unhealthy_until"] = time.time() + 60  # auto-recover after 60s
+
+
+def _brain_public_status(name, st) -> dict:
+    """Statut public d'un cerveau : aucune clé, aucune valeur secrète."""
+    brain = BRAINS[name]
+    info = {k: v for k, v in st.items() if k != "unhealthy_until"}
+    info["healthy"] = time.time() >= st["unhealthy_until"]
+    info["label"] = brain["label"]
+    if brain.get("requires_key"):
+        configured = bool(brain.get("key"))
+        info["configured"] = configured
+        info["status"] = "implemented_unverified" if configured else "needs_user_data"
+    return info
 
 
 def _headers(brain) -> dict:
@@ -373,9 +469,7 @@ def stats():
         return jsonify({
             "brains": {
                 name: {
-                    **{k: v for k, v in st.items() if k != "unhealthy_until"},
-                    "healthy": time.time() >= st["unhealthy_until"],
-                    "label": BRAINS[name]["label"],
+                    **_brain_public_status(name, st),
                 }
                 for name, st in _state.items()
             }
@@ -494,15 +588,15 @@ def decide():
 
 if __name__ == "__main__":
     port = int(os.getenv("AETHER_ROUTER_PORT", "11435"))
-    print(f"🧠 Aether AI Router — {len(BRAINS)} brains, {len(AGENT_MODELS)} agents — port {port}")
+    print(f"Aether AI Router - {len(BRAINS)} brains, {len(AGENT_MODELS)} agents - port {port}")
     for m in VIRTUAL_MODELS:
         if m in AGENT_MODELS:
-            print(f"   agent: {m} → {AGENT_MODELS[m]['chain']}")
+            print(f"   agent: {m} -> {AGENT_MODELS[m]['chain']}")
         elif m in CHAINS:
-            print(f"   model: {m} → {CHAINS[m]}")
+            print(f"   model: {m} -> {CHAINS[m]}")
         else:
-            print(f"   model: {m} → (direct brain)")
-    app.run(host="0.0.0.0", port=port, threaded=True)
+            print(f"   model: {m} -> (direct brain)")
+    app.run(host=os.getenv("AETHER_ROUTER_HOST", "127.0.0.1"), port=port, threaded=True)
 
     # ── agenticSeek brain ──
     if "aether-agenticSeek" not in AGENT_MODELS:

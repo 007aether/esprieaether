@@ -9,10 +9,11 @@ Flask Web Interface
 import os
 import json
 import time
+import secrets
 import platform
 import subprocess
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from functools import wraps
 
@@ -27,15 +28,30 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-WEB_HOST = os.getenv("WEB_HOST", "0.0.0.0")
+WEB_HOST = os.getenv("WEB_HOST", "127.0.0.1")
 WEB_PORT = int(os.getenv("WEB_PORT", "5000"))
-SECRET_KEY = os.getenv("WEB_SECRET_KEY", "aether_default_secret")
+SECRET_KEY = os.getenv("WEB_SECRET_KEY") or secrets.token_hex(32)
+REPORT_DIR = Path(os.getenv("ESPRIA_REPORT_DIR", BASE_DIR / "state"))
+AUTONOMOUS_STATE_FILE = BASE_DIR / "autonomous_state.json"
+# Seules les origines locales ont besoin d'appeler ces routes depuis un navigateur.
+MAX_PROMPT_LENGTH = 8000
+CORS_ORIGINS = {
+    "http://127.0.0.1:5000", "http://localhost:5000",
+    "http://127.0.0.1:5100", "http://localhost:5100",
+}
 
 # ─── استيراد الجسر ───
 import sys
 sys.path.insert(0, str(BASE_DIR / "src"))
 sys.path.insert(0, str(BASE_DIR))          # لاستيراد robots/ kanban/ scanners/
 from jarvis_bridge import JarvisBridge
+from local_task_sources import (
+    analytics_snapshot,
+    display_value,
+    guardian_display,
+    guardian_snapshot,
+    semantic_memory_snapshot,
+)
 
 # ─── إعداد Flask ───
 app = Flask(
@@ -50,25 +66,38 @@ app.secret_key = SECRET_KEY
 # needs these headers so the browser doesn't block them.
 @app.after_request
 def _cors(resp):
-    resp.headers["Access-Control-Allow-Origin"] = "*"
-    resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-    resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    origin = request.headers.get("Origin", "")
+    if origin in CORS_ORIGINS:
+        resp.headers["Access-Control-Allow-Origin"] = origin
+        resp.headers["Vary"] = "Origin"
+        resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     return resp
+
+# API de connaissances existante : maintenant réellement exposée sur /api/knowledge/*
+try:
+    from knowledge_interface import api_bp as knowledge_api_bp
+    app.register_blueprint(knowledge_api_bp, url_prefix="/api/knowledge")
+except Exception as exc:  # pragma: no cover - journalise sans secret
+    app.logger.warning("knowledge_api indisponible: %s", type(exc).__name__)
 
 jarvis = JarvisBridge()
 
 # ─── محرك الروبوتات (loop 24/7) ───
 # يخدم ف daemon thread — robots المفعّلين فقط (status='active')
 robot_engine = None
-try:
-    from robots.robot_engine import RobotEngine
-    robot_engine = RobotEngine(interval=60.0)
-    robot_engine.start()
-    logger_init = __import__("logging").getLogger("robot-engine-web")
-    logger_init.info("robot engine loop started (daemon, interval=60s)")
-except Exception as _e:
-    robot_engine = None
-    print(f"⚠️ robot engine failed to start: {_e}")
+# Un seul moteur de robots à la fois : par défaut c'est robot_daemon.py.
+# Activer ce thread uniquement avec ESPRIA_WEB_ROBOT_LOOP=1.
+if os.getenv("ESPRIA_WEB_ROBOT_LOOP", "0") == "1":
+    try:
+        from robots.robot_engine import RobotEngine
+        robot_engine = RobotEngine(interval=60.0)
+        robot_engine.start()
+        logger_init = __import__("logging").getLogger("robot-engine-web")
+        logger_init.info("robot engine loop started (daemon, interval=60s)")
+    except Exception as _e:
+        robot_engine = None
+        print(f"⚠️ robot engine failed to start: {_e}")
 
 # ─── متتبع وقت البدء ───
 START_TIME = time.time()
@@ -147,6 +176,36 @@ def get_ollama_status() -> dict:
     return jarvis.ping()
 
 
+def get_jarvis_status() -> dict:
+    """حالة JARVIS من تقرير العقول المحلية؛ Ollama مجرد fallback عند غيابه."""
+    report = _read_report("local_brain_verification.json") or {}
+    router = report.get("router_health") or {}
+    gateway = report.get("gateway_status") or {}
+    local = gateway.get("local_brain") or {}
+    models = router.get("available") or []
+    if router.get("count", 0) > 0:
+        port = router.get("port", 31416)
+        return {
+            "status": "active",
+            "host": local.get("base_url") or f"http://127.0.0.1:{port}/v1",
+            "current_model": router.get("active"),
+            "model_ready": bool(router.get("active")),
+            "models": models,
+            "provider": gateway.get("provider") or "local-brain",
+            "source": "local_brain_verification.json",
+        }
+    ping = get_ollama_status() or {}
+    return {
+        "status": ping.get("status", "inactive"),
+        "host": ping.get("host", "—"),
+        "current_model": ping.get("current_model"),
+        "model_ready": bool(ping.get("model_ready")),
+        "models": ping.get("models") or [],
+        "provider": "ollama",
+        "source": "ollama ping",
+    }
+
+
 # ═══════════════════════════════════════
 #  Routes
 # ═══════════════════════════════════════
@@ -199,7 +258,7 @@ def index():
         return render_template(
             "index.html",
             metrics=get_system_metrics(),
-            ollama=get_ollama_status(),
+            ollama=get_jarvis_status(),
             wallet=get_wallet_info(),
             aether_id=os.getenv("AETHER_ID", "007aether"),
         )
@@ -241,7 +300,7 @@ def metrics_page():
         return render_template(
             "metrics.html",
             metrics=get_system_metrics(),
-            ollama=get_ollama_status(),
+            ollama=get_jarvis_status(),
         )
     except Exception as e:
         return render_template("metrics.html", metrics={}, ollama={}), 200
@@ -257,6 +316,12 @@ def stats_page():
         return render_template("stats.html", report=report, stats=report)
     except Exception as e:
         return render_template("stats.html", report={}, stats={}), 200
+
+
+@app.route("/knowledge")
+def knowledge_page():
+    """واجهة بحث بسيطة فوق قاعدة المعرفة المحلية الموجودة فعلاً."""
+    return render_template("knowledge.html")
 
 
 @app.route("/robots")
@@ -486,20 +551,25 @@ def api_somnia():
             except Exception:
                 pass
 
-        # الشبكة
-        network = {"connected": False, "block": 0}
-        try:
-            rpc = os.getenv("SOMNIA_RPC", "https://dream-rpc.somnia.network")
-            req = urllib.request.Request(rpc, data=json.dumps({
-                "jsonrpc": "2.0", "method": "eth_blockNumber",
-                "params": [], "id": 1,
-            }).encode(), headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                rdata = json.loads(resp.read())
-            hex_block = rdata.get("result", "0x0")
-            network = {"connected": True, "block": int(hex_block, 16)}
-        except Exception:
-            pass
+        # الشبكة — الاتصال الخارجي اختياري صريحاً (local-first).
+        network = {"connected": False, "block": 0, "reason": "not configured"}
+        rpc = (os.getenv("SOMNIA_RPC") or "").strip()
+        if rpc:
+            try:
+                payload = json.dumps({
+                    "jsonrpc": "2.0", "method": "eth_blockNumber",
+                    "params": [], "id": 1,
+                }).encode()
+                req = urllib.request.Request(rpc, data=payload, headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    rdata = json.loads(resp.read())
+                network = {
+                    "connected": True,
+                    "block": int(rdata.get("result", "0x0"), 16),
+                    "reason": "rpc configured",
+                }
+            except Exception as exc:
+                network = {"connected": False, "block": 0, "reason": type(exc).__name__}
 
         return jsonify({
             "status": "ok",
@@ -511,14 +581,109 @@ def api_somnia():
         return jsonify({"status": "error", "error": str(e)}), 500
 
 
+REPORT_KEYS = {
+    "quality": "quality_guard_report.json",
+    "vault": "vault_guard_report.json",
+    "backlog": "backlog_scout_report.json",
+    "brains": "local_brain_verification.json",
+}
+
+
+def _read_report(filename):
+    path = REPORT_DIR / filename
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except Exception:
+        return None
+
+
+@app.route("/api/local/status")
+def api_local_status():
+    """État agrégé lu dans les rapports des robots — aucune valeur inventée."""
+    raw = {key: _read_report(filename) for key, filename in REPORT_KEYS.items()}
+    quality = raw["quality"] or {}
+    checks = quality.get("checks") or {}
+    vault = (raw["vault"] or {}).get("checks") or {}
+    backlog = raw["backlog"] or {}
+    brains = raw["brains"] or {}
+    router = brains.get("router_health") or {}
+    available = any(value is not None for value in raw.values())
+    return jsonify({
+        "checkedAt": datetime.utcnow().isoformat() + "Z",
+        "available": available,
+        "source": "robot reports",
+        "robots": {
+            "sentinel": {
+                "ok": checks.get("endpoints") is True,
+                "summary": quality.get("endpoints"),
+            },
+            "quality": {
+                "ok": bool(checks) and all(checks.values()),
+                "pythonRan": (quality.get("python") or {}).get("ran"),
+                "dashboardPassed": (quality.get("dashboard") or {}).get("passed"),
+                "envHashMatches": (quality.get("env") or {}).get("hash_matches"),
+            },
+            "vault": {"ok": vault.get("ok"), "nodes": vault.get("nodes"), "edges": vault.get("edges")},
+            "backlog": {
+                "ok": isinstance(backlog.get("items"), list),
+                "open": len(backlog.get("items", [])) if isinstance(backlog.get("items"), list) else None,
+                "missingSources": backlog.get("missing_sources", []),
+            },
+        },
+        "brains": {
+            "count": router.get("count", 0),
+            "active": router.get("active"),
+            "models": router.get("available", []),
+            "provider": (brains.get("gateway_status") or {}).get("provider"),
+            "routedVia": (brains.get("gateway_completion") or {}).get("routed_via"),
+            "checkedAt": brains.get("checked_at"),
+        },
+        "graph": {
+            "nodes": vault.get("nodes"),
+            "edges": vault.get("edges"),
+            "localBrainEdge": vault.get("graph_jarvis_brain_edge"),
+        },
+    })
+
+
+@app.route("/api/brain/status")
+def api_brain_status():
+    """Sonde locale :31416/:31415 côté serveur (même origine pour le navigateur)."""
+    services = []
+    for name, url in (
+        ("local-brain", "http://127.0.0.1:31416/health"),
+        ("freellmapi", "http://127.0.0.1:31415/health"),
+    ):
+        up = False
+        try:
+            with urllib.request.urlopen(url, timeout=3) as response:
+                up = 200 <= getattr(response, "status", 0) < 500
+        except Exception:
+            up = False
+        services.append({"name": name, "up": up})
+    return jsonify({"services": services, "checkedAt": datetime.utcnow().isoformat() + "Z"})
+
+
 @app.route("/api/health")
 def api_health():
     try:
-        # 1. الخدمات
+        # 1. الخدمات — JARVIS ≠ Ollama : الخلفية المحلية هي المصدر الأساسي.
+        ollama_online = get_ollama_status().get("status") == "online"
+        brain_report = _read_report("local_brain_verification.json") or {}
+        brain_available = (brain_report.get("router_health") or {}).get("count", 0) > 0
+        backend = (brain_report.get("gateway_status") or {}).get("provider")
+        if brain_available and not backend:
+            backend = "local-brain"
         services = {
-            "ollama": "active" if get_ollama_status().get("status") == "online" else "inactive",
+            "ollama": "active" if ollama_online else "inactive",
+            "ollama_reason": ("active" if ollama_online else
+                              "احتياطي غير مستعمل : المحرك المحلي أولاً (llama.cpp)"),
             "web": "active",
-            "jarvis": "active" if get_ollama_status().get("status") == "online" else "inactive",
+            "jarvis_backend": "active" if (brain_available or ollama_online) else "inactive",
+            "jarvis_backend_provider": backend or "unknown",
+            "jarvis_backend_status": "active" if (brain_available or ollama_online) else "inactive",
+            "jarvis": "active" if (brain_available or ollama_online) else "inactive",
         }
 
         # 2. Guardian
@@ -544,16 +709,35 @@ def api_health():
         except Exception:
             pass
 
-        # 4. Autonomous loop
-        autonomous = {"cycles": 0, "last_run": {}}
+        # 4. Autonomous loop — نضيف عمر آخر دورة باش ما نقولش «نشط» وهو قديم.
+        autonomous = {
+            "cycles": 0,
+            "last_run": {},
+            "stale": True,
+            "last_run_age_seconds": None,
+        }
         try:
-            state_file = BASE_DIR / "autonomous_state.json"
-            if state_file.exists():
-                with open(state_file, "r", encoding="utf-8") as f:
+            if AUTONOMOUS_STATE_FILE.exists():
+                with open(AUTONOMOUS_STATE_FILE, "r", encoding="utf-8") as f:
                     state = json.load(f)
+                last_run = state.get("last_run", {})
+                stamps = []
+                for value in last_run.values():
+                    try:
+                        stamps.append(datetime.fromisoformat(value))
+                    except (TypeError, ValueError):
+                        continue
+                newest = max(stamps) if stamps else None
+                age = None
+                if newest is not None:
+                    if newest.tzinfo is None:
+                        newest = newest.replace(tzinfo=timezone.utc)
+                    age = max(0, int((datetime.now(timezone.utc) - newest).total_seconds()))
                 autonomous = {
                     "cycles": state.get("cycles", 0),
-                    "last_run": state.get("last_run", {}),
+                    "last_run": last_run,
+                    "last_run_age_seconds": age,
+                    "stale": age is None or age > 3600,
                 }
         except Exception:
             pass
@@ -615,14 +799,9 @@ def earnings_page():
 
 @app.route("/monitoring")
 def monitoring_page():
-    """صفحة المراقبة — تستخدم stats.html"""
-    try:
-        from analytics import Analytics
-        a = Analytics()
-        report = a.report(days=1)
-        return render_template("stats.html", report=report, stats=report)
-    except Exception as e:
-        return render_template("stats.html", report={}, stats={}), 200
+    """صفحة المراقبة — المقاييس الحية من psutil، لا من وحدة analytics الغائبة."""
+    report = get_system_metrics()
+    return render_template("stats.html", report=report, stats=report)
 
 
 @app.route("/notifications")
@@ -636,17 +815,15 @@ def notifications_page():
 
 @app.route("/security")
 def security_page():
-    """صفحة الأمن"""
-    try:
-        from guardian_v2 import Guardian
-        g = Guardian()
-        return render_template(
-            "security.html",
-            guardian_stats=g.stats(),
-            stats=g.stats(),
-        )
-    except Exception as e:
-        return render_template("security.html", guardian_stats={}, stats={}), 200
+    """صفحة الأمن — حالة guardian صريحة بدل ادعاء «نشط» بلا مصدر."""
+    snapshot = guardian_snapshot()
+    stats = guardian_display(snapshot)
+    return render_template(
+        "security.html",
+        guardian_stats=stats,
+        stats=stats,
+        guardian_status=snapshot.get("status"),
+    )
 
 
 @app.route("/somnia")
@@ -672,6 +849,8 @@ def api_jarvis():
         prompt = (data.get("prompt") or "").strip()
         if not prompt:
             return jsonify({"error": "empty prompt"}), 400
+        if len(prompt) > MAX_PROMPT_LENGTH:
+            return jsonify({"error": "prompt too long"}), 413
         from jarvis_bridge import JarvisBridge
         bridge = JarvisBridge()
         response = bridge.ask(prompt)
@@ -688,6 +867,8 @@ def api_hermes():
         prompt = (data.get("prompt") or "").strip()
         if not prompt:
             return jsonify({"error": "empty prompt"}), 400
+        if len(prompt) > MAX_PROMPT_LENGTH:
+            return jsonify({"error": "prompt too long"}), 413
         try:
             from hermes_bridge import HermesBridge
         except ImportError:
@@ -721,24 +902,21 @@ def api_hermes_status():
 
 @app.route("/analytics")
 def analytics_page():
-    """صفحة التحليلات"""
-    try:
-        from analytics import Analytics
-        from semantic_memory_v2 import SemanticMemory
-        from guardian_v2 import Guardian
-        a = Analytics()
-        sm = SemanticMemory()
-        g = Guardian()
-        return render_template(
-            "analytics.html",
-            total_events=len(a.data.get("events", [])),
-            memory_count=sm.stats()["total"],
-            guardian_stats=g.stats(),
-        )
-    except Exception as e:
-        return render_template("analytics.html",
-            total_events=0, memory_count=0,
-            guardian_stats={"blocked": 0, "total_checks": 0}), 200
+    """صفحة التحليلات — الأرقام من مصادر حقيقية، و«غير متاح» عند الغياب."""
+    analytics = analytics_snapshot()
+    memory = semantic_memory_snapshot()
+    guardian = guardian_snapshot()
+    return render_template(
+        "analytics.html",
+        total_events=display_value(analytics, "total_events"),
+        memory_count=display_value(memory, "total"),
+        guardian_stats=guardian_display(guardian),
+        sources={
+            "analytics": analytics.get("status"),
+            "memory": memory.get("status"),
+            "guardian": guardian.get("status"),
+        },
+    )
 
 
 

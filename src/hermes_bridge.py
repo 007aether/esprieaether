@@ -20,11 +20,42 @@ from typing import Optional
 
 from dotenv import load_dotenv
 
+from policy_gate import check_url
+
 logger = logging.getLogger("hermes_bridge")
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s"
 )
+
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+LOCAL_ENV = _PROJECT_ROOT / "state" / "hermes.local.env"
+LOCAL_KEY = _PROJECT_ROOT / "state" / "freellmapi.key"
+
+
+def _load_config() -> None:
+    """Charge .env (intouchable), puis un override local optionnel."""
+    load_dotenv(_PROJECT_ROOT / ".env", override=True)
+    if LOCAL_ENV.exists():
+        load_dotenv(LOCAL_ENV, override=True)
+
+
+def _resolve_key() -> str:
+    key = os.getenv("HERMES_API_KEY", "unused")
+    if key in ("", "unused") and LOCAL_KEY.exists():
+        return LOCAL_KEY.read_text(encoding="utf-8").strip()
+    return key
+
+
+def _local_brain_config() -> tuple[str, str, list[str]]:
+    url = os.getenv("LOCAL_BRAIN_URL", "http://127.0.0.1:31416/v1").rstrip("/")
+    model = os.getenv("LOCAL_BRAIN_MODEL", "dolphin3")
+    fallbacks = [
+        item.strip() for item in os.getenv(
+            "LOCAL_BRAIN_FALLBACK_MODELS", "hermes3,llama32uncensored"
+        ).split(",") if item.strip()
+    ]
+    return url, model, fallbacks
 
 
 class HermesBridge:
@@ -32,19 +63,23 @@ class HermesBridge:
     جسر نحو Hermes Agent أو أي endpoint متوافق مع OpenAI.
 
     الأولوية:
-      1. HERMES_BASE_URL (endpoint خارجي — سحابة أو gateway محلي)
-      2. Ollama المحلي (JARVIS) كـ fallback تلقائي
+      1. العقول المحلية غير الخاضعة للرقابة (llama.cpp، 31416) — الأساس
+      2. HERMES_BASE_URL (gateway محلي أو سحابة) كـ fallback
+      3. Ollama المحلي (JARVIS) كـ fallback أخير
     """
 
     def __init__(self):
         # حمّل .env من جذر المشروع (حتى عند التشغيل من مسار مختلف)
         # override=True: يتيح تغيير الإعدادات بلا إعادة تشغيل البروسيس
-        load_dotenv(Path(__file__).parent.parent / ".env", override=True)
+        _load_config()
 
         self.base_url = os.getenv("HERMES_BASE_URL", "").rstrip("/")
-        self.api_key = os.getenv("HERMES_API_KEY", "unused")
+        self.api_key = _resolve_key()
         self.model = os.getenv("HERMES_MODEL", "gpt-oss:20b")
         self.timeout = int(os.getenv("HERMES_TIMEOUT", "120"))
+
+        # العقول المحلية (3 نماذج GGUF غير خاضعة للرقابة) — أولوية قبل السحابة
+        self.local_brain_url, self.local_brain_model, self.local_brain_fallbacks = _local_brain_config()
 
         # Fallback المحلي
         self.ollama_host = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
@@ -58,13 +93,17 @@ class HermesBridge:
     def ping(self) -> dict:
         """فحص الاتصال بالـ endpoint الخارجي"""
         # أعد قراءة .env عند كل فحص (يتيح تغيير الإعداد بلا إعادة تشغيل)
-        load_dotenv(Path(__file__).parent.parent / ".env", override=True)
+        _load_config()
         self.base_url = os.getenv("HERMES_BASE_URL", "").rstrip("/")
-        self.api_key = os.getenv("HERMES_API_KEY", "unused")
+        self.api_key = _resolve_key()
         self.model = os.getenv("HERMES_MODEL", "gpt-oss:20b")
+        self.local_brain_url, self.local_brain_model, self.local_brain_fallbacks = _local_brain_config()
 
         if not self.base_url:
             return {"status": "not_configured", "base_url": None}
+        gate = check_url(f"{self.base_url}/models")
+        if not gate.allowed:
+            return {"status": "blocked", "reason": gate.reason}
         # جرّب مرتين (الـ proxy المحلي قد يكون بطيئة في أول نداء)
         last_err = None
         for attempt in range(2):
@@ -97,20 +136,33 @@ class HermesBridge:
         except Exception:
             return False
 
+    def _local_brain_available(self) -> bool:
+        """هل routeur العقول المحلية شغال وكيعرض نموذج واحد على الأقل؟"""
+        try:
+            req = urllib.request.Request(f"{self.local_brain_url}/models")
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                if resp.status != 200:
+                    return False
+                return bool(json.loads(resp.read()).get("data"))
+        except Exception:
+            return False
+
     # ─── السؤال ───
 
     def ask(self, prompt: str, system: Optional[str] = None,
             use_history: bool = True) -> str:
         """
         اسأل Hermes. الترتيب:
-          1. HERMES_BASE_URL (LLM7 مجاني، أو أي endpoint)
-          2. Ollama المحلي (JARVIS) كـ fallback
+          1. العقول المحلية (3B uncensored عبر llama.cpp) — الأساس
+          2. HERMES_BASE_URL (gateway/سحابة) كـ fallback
+          3. Ollama المحلي (JARVIS) كـ fallback أخير
         """
         # أعد قراءة .env (config قد يتغير)
-        load_dotenv(Path(__file__).parent.parent / ".env", override=True)
+        _load_config()
         self.base_url = os.getenv("HERMES_BASE_URL", "").rstrip("/")
-        self.api_key = os.getenv("HERMES_API_KEY", "unused")
+        self.api_key = _resolve_key()
         self.model = os.getenv("HERMES_MODEL", "gpt-oss:20b")
+        self.local_brain_url, self.local_brain_model, self.local_brain_fallbacks = _local_brain_config()
 
         messages = [{
             "role": "system",
@@ -125,39 +177,66 @@ class HermesBridge:
             messages.extend(self.history[-self.max_history:])
         messages.append({"role": "user", "content": prompt})
 
-        # ── المسار 1: endpoint خارجي (LLM7 مجاني / gateway) ──
+        # ── المسار 0: العقول المحلية (أولوية في EsprieAether) ──
+        if self._local_brain_available():
+            candidates = dict.fromkeys([self.local_brain_model] + self.local_brain_fallbacks)
+            for model in candidates:
+                try:
+                    text = self._post_openai(
+                        self.local_brain_url, "unused", messages, model=model,
+                        timeout=180,
+                    )
+                    if text:
+                        self._remember(prompt, text)
+                        return text.strip()
+                except Exception as e:
+                    logger.warning("Local brain %s failed (%s)", model, e)
+
+        # ── المسار 1: endpoint خارجي (gateway محلي / LLM7) ──
+        # Le gateway peut mettre un modèle en cooldown (429) : on essaie
+        # alors les modèles de secours avant de parler d'Ollama.
         if self.base_url:
-            try:
-                text = self._ask_openai_compatible(messages)
-                if text:
-                    self._remember(prompt, text)
-                    return text.strip()
-            except Exception as e:
-                logger.warning("Hermes endpoint failed (%s) — falling back to Ollama", e)
+            fallbacks = os.getenv("HERMES_FALLBACK_MODELS", "")
+            candidates = [self.model] + [m.strip() for m in fallbacks.split(",") if m.strip()]
+            for model in dict.fromkeys(candidates):
+                try:
+                    text = self._ask_openai_compatible(messages, model=model)
+                    if text:
+                        self._remember(prompt, text)
+                        return text.strip()
+                except Exception as e:
+                    logger.warning("Hermes model %s failed (%s)", model, e)
 
         # ── المسار 2: Ollama المحلي ──
         return self._ask_ollama(prompt, system, use_history)
 
-    def _ask_openai_compatible(self, messages: list) -> str:
-        """ينادي endpoint OpenAI-compatible (LLM7 أو غيره)"""
+    def _post_openai(self, base_url: str, api_key: str, messages: list,
+                     model: str, timeout: Optional[int] = None) -> str:
+        """نداء OpenAI-compatible واحد، قابل لإعادة الاستعمال لل المحلي والسحابة."""
         payload = json.dumps({
-            "model": self.model,
+            "model": model,
             "messages": messages,
             "stream": False,
         }).encode("utf-8")
+        headers = {"Content-Type": "application/json"}
+        if api_key and api_key != "unused":
+            headers["Authorization"] = f"Bearer {api_key}"
         req = urllib.request.Request(
-            f"{self.base_url}/chat/completions",
+            f"{base_url}/chat/completions",
             data=payload,
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-            },
+            headers=headers,
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+        with urllib.request.urlopen(req, timeout=timeout or self.timeout) as resp:
             data = json.loads(resp.read())
         choice = data["choices"][0]["message"]
         return choice.get("content") or (choice.get("reasoning") or "").strip()
+
+    def _ask_openai_compatible(self, messages: list, model: Optional[str] = None) -> str:
+        """ينادي endpoint OpenAI-compatible (gateway محلي أو سحابة)"""
+        return self._post_openai(
+            self.base_url, self.api_key, messages, model=model or self.model
+        )
 
     def _ask_ollama(self, prompt: str, system: Optional[str],
                     use_history: bool) -> str:
@@ -223,12 +302,20 @@ class HermesBridge:
                 remote_status = "offline"
 
         ollama_ok = self._ollama_available()
-        active = "llm7" if remote_status == "online" else (
-            "ollama" if ollama_ok else "none"
+        local_ok = self._local_brain_available()
+        active = "local-brain" if local_ok else (
+            "llm7" if remote_status == "online" else (
+                "ollama" if ollama_ok else "none"
+            )
         )
 
         return {
             "remote": {"status": remote_status, "base_url": self.base_url},
+            "local_brain": {
+                "available": local_ok,
+                "base_url": self.local_brain_url,
+                "model": self.local_brain_model,
+            },
             "ollama_available": ollama_ok,
             "active_engine": active,
             "model": self.model,

@@ -28,12 +28,12 @@ PORT = int(os.environ.get("HOMEDOCK_PORT", "5104"))
 
 # service -> (port, path)
 SERVICES = {
-    "ollama": (11434, "/api/tags"),
+    "local-brain": (31416, "/health"),
+    "freellmapi": (31415, "/health"),
     "router": (11435, "/health"),
     "orchestrator": (11436, "/health"),
     "web": (5000, "/health"),
-    "cloud-desktop": (5001, "/health"),
-    "jarvis": (8000, "/api/health"),
+    "cloud-desktop": (5002, "/health"),
     "sunna-api": (5100, "/health"),
     "dsh-bridge": (5101, "/health"),
     "integrations": (5102, "/health"),
@@ -158,5 +158,5 @@ h1{{font-size:18px;margin:0}}h1 span{{color:#58a6ff}}
 
 
 if __name__ == "__main__":
-    print(f"🏠 HomeDock dashboard — port {PORT}")
-    app.run(host="0.0.0.0", port=PORT, threaded=True)
+    print(f"HomeDock dashboard - port {PORT}")
+    app.run(host=os.getenv("HOMEDOCK_HOST", "127.0.0.1"), port=PORT, threaded=True)

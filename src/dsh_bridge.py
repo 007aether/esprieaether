@@ -98,5 +98,5 @@ def type_text():
 
 
 if __name__ == "__main__":
-    print(f"🌉 DSH bridge — DSH CDP {CDP_URL} (running={_dsh_running()}) — port {PORT}")
+    print(f"DSH bridge - DSH CDP {CDP_URL} (running={_dsh_running()}) - port {PORT}")
     app.run(host="127.0.0.1", port=PORT, threaded=True)

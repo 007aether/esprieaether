@@ -31,6 +31,15 @@ app = Flask(__name__)
 PORT = int(os.getenv("INTEGRATIONS_PORT", "5102"))
 INT_DIR = Path(__file__).resolve().parent.parent / "integrations"
 
+
+@app.after_request
+def _local_control_cors(response):
+    origin = request.headers.get("Origin", "")
+    if origin in ("http://127.0.0.1:5000", "http://localhost:5000"):
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
+    return response
+
 # name -> (repo, role, priority, how we use it)
 CATALOG = {
     "checkmate":        ("bluewave-labs/Checkmate",        "uptime monitoring",        "high",   "watchdog + site uptime"),
@@ -176,7 +185,7 @@ def one(name):
 
 
 if __name__ == "__main__":
-    print(f"🧩 Integrations adapter — {len(CATALOG)} catalog — port {PORT}")
+    print(f"OK Integrations adapter - {len(CATALOG)} catalog - port {PORT}")
     linked = sum(1 for n in CATALOG if (INT_DIR / n).exists() and list((INT_DIR / n).iterdir()))
     print(f"   linked: {linked}/{len(CATALOG)}")
-    app.run(host="0.0.0.0", port=PORT, threaded=True)
+    app.run(host="127.0.0.1", port=PORT, threaded=True)
