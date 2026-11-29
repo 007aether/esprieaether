@@ -8,6 +8,7 @@ import { CONDITIONS, OWNERS, errorEnvelope, normalizeState, validateState } from
 import {
   readBoard, addBoardItem, moveBoardItem, withTtlCache,
   readGsmSnapshot, readIntegrationCatalog, readHomedockWidgets, readPandaSnapshot,
+  readAetherGsmSnapshot,
 } from './rest_services.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -82,7 +83,7 @@ function stampOf(obj, filePath) {
 }
 const PLACEHOLDER = '{ "__sunnavok_placeholder": true }';
 const MAX_BODY = 1024 * 1024;
-const STATIC_FILES = new Set(['index.html', 'app.js', 'styles.css']);
+const STATIC_FILES = new Set(['index.html', 'app.js', 'styles.css', 'aether_gsm.html']);
 const CONTENT_TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 
 function defaultLog(entry) {
@@ -1322,6 +1323,13 @@ export function createDashboardServer({
       if (pathname === '/api/rest/panda/status' && req.method === 'GET') {
         const panda = await readPandaSnapshot({ pandaLocalPath });
         send(res, 200, { ...panda, requestId });
+        return;
+      }
+
+      // D4 : AETHER-GSM remplace Panda ; lecture locale, aucune action device.
+      if (pathname === '/api/rest/aether-gsm/status' && req.method === 'GET') {
+        const aether = await readAetherGsmSnapshot({ gsmStatusPath });
+        send(res, 200, { ...aether, requestId });
         return;
       }
 

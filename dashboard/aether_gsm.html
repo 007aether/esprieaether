@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AETHER-GSM — قراءة فقط</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b0f14; --card:#141b24; --line:#25313f; --ok:#39d98a; --warn:#ffb454; --dim:#8b9aab; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:#e8eef5; font-family:system-ui,"Segoe UI",Tahoma,sans-serif; }
+    header { display:flex; align-items:center; gap:12px; padding:16px 22px; border-bottom:1px solid var(--line); }
+    header h1 { font-size:20px; margin:0; letter-spacing:.4px; }
+    .badge { border:1px solid var(--warn); color:var(--warn); border-radius:999px; padding:3px 10px; font-size:12px; }
+    .spacer { flex:1; }
+    a, button { color:#dce7f3; background:#1a2633; border:1px solid var(--line); border-radius:8px; padding:7px 12px; font:inherit; cursor:pointer; text-decoration:none; }
+    main { max-width:1100px; margin:0 auto; padding:22px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+    .card .label { color:var(--dim); font-size:12px; }
+    .card .value { font-size:22px; margin-top:6px; }
+    .warn { color:var(--warn); } .ok { color:var(--ok); }
+    h2 { font-size:16px; margin:0 0 12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+    .dev { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+    .dev .serial { font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--dim); direction:ltr; text-align:left; }
+    .dev .row { display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:13px; }
+    p.note { color:var(--dim); font-size:12px; line-height:1.7; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AETHER-GSM</h1>
+    <span class="badge" id="state-badge">كيتحمل…</span>
+    <span class="spacer"></span>
+    <button type="button" id="refresh">تحديث</button>
+    <a href="/index.html">اللوحة الرئيسية</a>
+  </header>
+  <main>
+    <section class="cards">
+      <div class="card"><div class="label">الحالة</div><div class="value" id="s-status">—</div></div>
+      <div class="card"><div class="label">أجهزة متصلة</div><div class="value" id="s-online">—</div></div>
+      <div class="card"><div class="label">SIM جاهزة</div><div class="value" id="s-sim">—</div></div>
+      <div class="card"><div class="label">نفّذ فعل</div><div class="value" id="s-action">لا</div></div>
+    </section>
+    <h2>الأجهزة من الدليل المحلي</h2>
+    <div class="grid" id="devices"></div>
+    <p class="note" id="note">كلشي كيجي من الملفات المحلية. ما كاين أي فعل على جهاز، ولا اتصال بالسحابة. أي تحكم حقيقي كيحتاج serial ومستلم ومحتوى وapproved_once جديد وSIM READY.</p>
+  </main>
+  <script>
+    var esc = function (v) { return String(v == null ? "-" : v).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    function set(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+    function load() {
+      fetch("/api/rest/aether-gsm/status", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("unavailable"); return r.json(); })
+        .then(function (d) {
+          set("state-badge", d.status || "needs_user_data");
+          set("s-status", d.status || "—");
+          set("s-online", String((d.fleet && d.fleet.online) || 0));
+          set("s-sim", String((d.fleet && d.fleet.simReady) || 0));
+          set("s-action", d.executed ? "نعم" : "لا");
+          var badge = document.getElementById("state-badge");
+          if (badge) badge.className = "badge " + (d.status === "implemented_unverified" ? "ok" : "warn");
+          var box = document.getElementById("devices");
+          var list = (d.fleet && d.fleet.devices) || [];
+          box.innerHTML = list.map(function (dev) {
+            return '<div class="dev"><div class="serial">' + esc(dev.serial || "-") + '</div>' +
+              '<div class="row"><span>الموديل</span><span>' + esc(dev.model || "-") + '</span></div>' +
+              '<div class="row"><span>SIM</span><span class="' +
+              (dev.simState === "READY" ? "ok" : "warn") + '">' + esc(dev.simState || "غير معروف") + '</span></div>' +
+              '<div class="row"><span>البطارية</span><span>' + esc(dev.batteryLevel == null ? "-" : dev.batteryLevel + "%") + '</span></div></div>';
+          }).join("") || '<p class="note">ما كاينش دليل محلي.</p>';
+        })
+        .catch(function () {
+          set("state-badge", "ما كاينش دليل محلي");
+          var box = document.getElementById("devices");
+          if (box) box.innerHTML = '<p class="note">تعذرت القراءة.</p>';
+        });
+    }
+    document.getElementById("refresh").addEventListener("click", load);
+    load();
+  </script>
+</body>
+</html>

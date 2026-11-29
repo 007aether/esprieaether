@@ -247,6 +247,56 @@ export async function readPandaSnapshot({ pandaLocalPath }) {
   };
 }
 
+/**
+ * D4/D5 : AETHER-GSM, programme local en lecture seule qui remplace Panda.
+ * Aucun exécuteur, aucun cloud, aucune action device. Le style d'interface est
+ * proche de Panda, mais les faits viennent uniquement du dossier local.
+ */
+export async function readAetherGsmSnapshot({ gsmStatusPath }) {
+  const gsm = await readJson(gsmStatusPath);
+  const fresh = Boolean(gsm && isFreshEvidence(gsm));
+  const rows = fresh && Array.isArray(gsm.devices) ? gsm.devices : [];
+  const devices = rows.filter((row) => row && typeof row === 'object').map((row) => ({
+    serial: String(row.serial || ''),
+    model: String(row.model || ''),
+    simState: String(row.sim_state || row.simState || ''),
+    batteryLevel: Number.isFinite(row.battery_level) ? row.battery_level : null,
+    root: Boolean(row.root),
+    termux: Boolean(row.termux),
+  }));
+  const readySerials = devices.filter((d) => d.simState === 'READY').map((d) => d.serial);
+  return {
+    program: 'AETHER-GSM',
+    status: fresh ? 'implemented_unverified' : 'needs_user_data',
+    ok: false,
+    executed: false,
+    checkedAt: fresh ? (gsm.checkedAt || null) : null,
+    reason: fresh ? 'lecture ADB locale, aucune action' : 'aucune preuve locale fraîche',
+    fleet: {
+      evidenceFresh: fresh,
+      checkedAt: fresh ? (gsm.checkedAt || null) : null,
+      total: devices.length,
+      online: fresh && Number.isFinite(gsm.online) ? gsm.online : 0,
+      simReady: readySerials.length,
+      readySerials,
+      devices,
+      source: 'gsm_status.json',
+    },
+    endpoint: {
+      transport: 'local_adb_loopback',
+      adbPort: String(gsm?.adbPort || '5038'),
+      readOnly: true,
+      cloudContacted: false,
+      deviceActionExecuted: false,
+    },
+    ui: {
+      style: 'panda-like',
+      actionsEnabled: false,
+      allowedStatuses: ['implemented_unverified', 'needs_user_data'],
+    },
+  };
+}
+
 /** Inventaire des projets importés : aucune commande n'est lancée. */
 export async function readIntegrationCatalog(integrationsDir) {
   let entries = [];
