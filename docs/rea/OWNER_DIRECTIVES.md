@@ -163,6 +163,14 @@
 - **كلام المالك حرفياً:** `DABA BRIT IWALI HOWA 3KAL TANAWI DYAL ATULYA FHAMTI LFIKRA BACH TWALI ATULYA KHEFIFA O ESPRRIEAETHER AKEWA ET KETARAH HADO 3LA AGENT TATAWIR ET CHOUACH RAYKOL LINA ODAKHAL GA3 LI AGENT ET L3KOLA I 3ANDNA BACH NLKAW AFDAL HAL`
 - **المعنى اللي فهمتو (تأويل، ماشي دليل):** Atulya ولا واجهة خفيفة، وEsprieAether كيبقى العقل/الإعدادات الأساسية؛ نكلّف وكيل التطوير بالتحليل، ونجمع آراء كل الوكلاء والأفكار المحلية باش نختار أحسن حل.
 - **القرار:** بحث محلي قراءة فقط، بلا فعل جهاز ولا تثبيت ولا مؤقت؛ النتيجة كتسجّل كـ`decision/spec` فالسجل والوثائق، والتطبيق كيجي غير بعد ما يبان الحل الأفضل بوضوح.
+- **النتيجة:** `docs/ATULYA_LIGHT_D19.md` — الخريطة، تناقض `:8080`/`:31416`، تعيين `aether-evolve` + `aether-yomkino`، والمواصفة (ما تطبّقاتش).
+
+## D20 — ربط ملاحظات Obsidian بـEsprieAether
+
+- **التوقيت:** 2026-11-29T03:12:00Z
+- **كلام المالك حرفياً:** `99_FREELLM _D14 ET 99_D17_G0DM0D3 REBATHOM MZYAN M3A ESPRIEAETHER F OBSIDYAN DIR LIHOM RABT MOBACHIR OK ET KAMAL`
+- **المعنى اللي فهمتو (تأويل، ماشي دليل):** نربط الملاحظتين `99_FREELLM_D14` و`99_D17_G0DM0D3` بـEsprieAether بروابط مباشرة داخل Vault، ونكمّل.
+- **القرار:** روابط `[[...]]` مباشرة، ملاحظة محور جديدة create-only، وإضافة قسم روابط فآخر الملاحظتين الموجودتين من غير مسح محتواهم. بلا مفتاح ولا فعل خارجي.
 
 ## حدود السجل
 
