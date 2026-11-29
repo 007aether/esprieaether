@@ -93,6 +93,9 @@ test('J108: le superviseur n envoie pas d ArgumentList vide et isole les pannes 
   assert.match(keeper, /ContainsKey\('SkipStart'\)/);
   // J150 : le propriétaire a choisi FreeLLMAPI d'abord ; :31415 est supervisé.
   assert.match(keeper, /ATULYA_FREELLM_PRIMARY='1'/);
+  // D23 : le routeur EsprieAether est le premier à décider, sans clé.
+  assert.match(keeper, /ATULYA_AETHER_ROUTER='1'/);
+  assert.match(keeper, /ATULYA_AETHER_ROUTER_MODEL='aether-auto'/);
   assert.doesNotMatch(keeper, /Name='freellmapi'[^\n]*SkipStart=\$true/);
   assert.doesNotMatch(keeper, /Start-Process -FilePath \$svc\.Exe -ArgumentList @\(\$svc\.Args\)/);
 });

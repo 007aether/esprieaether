@@ -510,8 +510,20 @@ def _freellm_key() -> str:
 def _make_brain(settings: Settings) -> Brain | None:
     provider = settings.model_provider
     if os.environ.get("ATULYA_FREELLM_PRIMARY", "") == "1":
-        # FreeLLMAPI d'abord ; le GGUF local prend le relais sans réseau.
+        # D23 : le routeur EsprieAether décide d'abord, FreeLLMAPI reste la
+        # passerelle de modèles, le GGUF local prend le relais sans réseau.
+        # Aucune clé n'est lue ou transmise pour le routeur (loopback only).
         http_client = _provider_http_client()
+        primaries = []
+        if os.environ.get("ATULYA_AETHER_ROUTER", "") == "1":
+            primaries.append(OpenAICompatibleProvider(
+                name="Aether router",
+                model=os.environ.get("ATULYA_AETHER_ROUTER_MODEL", "aether-auto"),
+                base_url=os.environ.get("ATULYA_AETHER_ROUTER_BASE_URL", "http://127.0.0.1:11435/v1"),
+                api_key="",
+                client=http_client,
+                send_tools=False,
+            ))
         primary = OpenAICompatibleProvider(
             name="FreeLLMAPI",
             model=os.environ.get("ATULYA_FREELLM_MODEL", "auto"),
@@ -520,6 +532,7 @@ def _make_brain(settings: Settings) -> Brain | None:
             client=http_client,
             send_tools=False,
         )
+        primaries.append(primary)
         local_base = os.environ.get("ATULYA_LOCAL_BASE_URL", "http://127.0.0.1:31416/v1")
         fallback = OpenAICompatibleProvider(
             name="Local brain",
@@ -530,7 +543,7 @@ def _make_brain(settings: Settings) -> Brain | None:
             max_tokens=_local_max_tokens(local_base),
         )
         return Brain(AutomaticProvider(
-            [primary],
+            primaries,
             local_provider=fallback,
             hedge_delay_seconds=0.5,
             attempt_timeout_seconds=6.0,

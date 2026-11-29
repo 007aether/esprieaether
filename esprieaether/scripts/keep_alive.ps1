@@ -154,7 +154,10 @@ $services = @(
         ATULYA_TURN_TIMEOUT="$turnTimeout";
         ATULYA_ATTEMPT_TIMEOUT="$attemptTimeout";
         ATULYA_LOCAL_MAX_TOKENS='24';
-        # FreeLLMAPI en premier ; le GGUF local prend le relais sans réseau.
+        # D23 : routeur EsprieAether (décision) puis FreeLLMAPI (modèles), GGUF local en repli.
+        ATULYA_AETHER_ROUTER='1';
+        ATULYA_AETHER_ROUTER_MODEL='aether-auto';
+        ATULYA_AETHER_ROUTER_BASE_URL='http://127.0.0.1:11435/v1';
         ATULYA_FREELLM_PRIMARY='1';
         ATULYA_FREELLM_BASE_URL='http://127.0.0.1:31415/v1';
         ATULYA_FREELLM_MODEL='auto';
