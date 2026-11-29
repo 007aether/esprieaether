@@ -1,15 +1,5 @@
 [
   {
-    "id": "task-1792614943065",
-    "agent": "test_agent",
-    "title": "Test task",
-    "description": "Test description",
-    "status": "done",
-    "ts": "2026-10-21T20:35:43.065731+00:00",
-    "executed_ts": "2026-10-21T20:40:54.722223+00:00",
-    "result": "acknowledged"
-  },
-  {
     "id": "task-1792614997982",
     "agent": "test_agent",
     "title": "Test task",
@@ -482,5 +472,13 @@
     "description": "Test description",
     "status": "proposed",
     "ts": "2026-11-29T02:37:47.647736+00:00"
+  },
+  {
+    "id": "task-1795920398774",
+    "agent": "test_agent",
+    "title": "Test task",
+    "description": "Test description",
+    "status": "proposed",
+    "ts": "2026-11-29T02:46:38.774567+00:00"
   }
 ]

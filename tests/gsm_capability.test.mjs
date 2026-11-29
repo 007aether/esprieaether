@@ -23,6 +23,7 @@ async function fixture() {
     gsmPath: join(state, 'gsm_status.json'),
     workerProbePath: join(state, 'gsm_workers.json'),
     modelTrialPath: join(state, 'gsm_model_trial.json'),
+    freellmPath: join(state, 'freellm_thinking.json'),
   };
   return { dir, paths };
 }
@@ -53,7 +54,7 @@ test('J144: une capacité GSM annulée est not_available, jamais verte', async (
       checkedAt: stamp,
     }));
     const caps = await buildCapabilities(fx.dir, fx.paths);
-    assert.equal(caps.capabilities.length, 15);
+    assert.equal(caps.capabilities.length, 16);
     const row = find(caps);
     const model = findModel(caps);
     assert.ok(row, 'capacité gsm-fleet absente');
@@ -97,9 +98,32 @@ test('J144: aucune preuve annulée ne fait monter une capacité inventée', asyn
   const fx = await fixture();
   try {
     const caps = await buildCapabilities(fx.dir, fx.paths);
-    assert.equal(caps.capabilities.length, 15);
+    assert.equal(caps.capabilities.length, 16);
     assert.equal(find(caps).status, 'not_available');
     assert.equal(findModel(caps).status, 'not_available');
+  } finally {
+    await rm(fx.dir, { recursive: true, force: true });
+  }
+});
+
+test('D17: pensée FreeLLMAPI lue en local, sans secret ni droit d execution', async () => {
+  const fx = await fixture();
+  try {
+    await writeFile(fx.paths.freellmPath, JSON.stringify({
+      ok: true, status: 'live_verified', checkedAt: new Date().toISOString(),
+      source: 'GET http://127.0.0.1:31415/v1/usage + /v1/models',
+      modelsAvailable: 94, modelsTotal: 337, usageRequests: 2440,
+      usageUnits: 38512210, capAdvertised: false,
+      remainingStatus: 'unknown_no_cap_advertised', secretExposed: false,
+    }));
+    const caps = await buildCapabilities(fx.dir, fx.paths);
+    const row = caps.capabilities.find((item) => item.id === 'freellm-thinking');
+    assert.ok(row, 'capacité freellm-thinking absente');
+    assert.equal(row.status, 'live_verified');
+    assert.deepEqual(row.evidence.map((item) => item.field),
+      ['modelsAvailable', 'modelsTotal', 'usageRequests', 'usageUnits']);
+    assert.match(row.next, /:31415/);
+    assert.ok(!JSON.stringify(row).includes('sk-'));
   } finally {
     await rm(fx.dir, { recursive: true, force: true });
   }

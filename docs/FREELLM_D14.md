@@ -30,6 +30,13 @@ trust: unreviewed — قراءة محلية فقط، بلا موافقة على 
 - `esprieaether/G0DM0D3/out/jarvis.html`: سطر `FreeLLM: 94/337 موديل · 2440 طلب` داخل بطاقة العقل الجماعي، بـEventSource بلا `POST`. أرقام التوكن كتبقاو فـ`/health` و`/events` والوثائق؛ الحاجز `jarvis_hud.test.mjs` كيمنع كلمة `token` فـHTML.
 - الحالة `live_verified` هنا كتعني «قراءة محلية حديثة»، ماشي تحقق من حساب FreeLLMAPI خارجي.
 
+## D17/D18 — ضمن الحارس وقدرات التفكير
+
+- بطاقة «الحارس · نشاط محلي (SSE 1 ثانية)» كتضيف رابط `http://localhost:3860/` (G0DM0D3، GET بسيط) وسطر `FreeLLM: 94/337 موديل · 2440 طلب`.
+- `GET /api/jarvis/capabilities` كيعرض قدرة `freellm-thinking` من ملف محلي `state/freellm_thinking.json` (gitignored، بلا مفتاح):
+  - `live_verified` مع قراءة حديثة، و`implemented_unverified` من بعد انتهاء صلاحية الدليل.
+  - ما كيضيف لا `POST` ولا صلاحية تنفيذ.
+
 ## الاختبارات
 
 `esprieaether/tests/test_freellm_quota.py` (5 اختبارات) + `tests/jarvis_sentinel.test.mjs` (6 اختبارات): منع تسريب المفتاح، منع `POST`، عدّ الموديلات، وعدم ادّعاء سقف وهمي.

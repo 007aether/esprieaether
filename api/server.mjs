@@ -40,6 +40,7 @@ const DEFAULT_REA_EVIDENCE = join(ROOT, 'esprieaether', 'state', 'rea_selfcheck.
 const DEFAULT_GSM_EVIDENCE = join(ROOT, 'esprieaether', 'state', 'gsm_status.json');
 const DEFAULT_WORKER_PROBE_EVIDENCE = join(ROOT, 'esprieaether', 'state', 'gsm_workers.json');
 const DEFAULT_MODEL_TRIAL_EVIDENCE = join(ROOT, 'esprieaether', 'state', 'gsm_model_trial.json');
+const DEFAULT_FRELLM_EVIDENCE = join(ROOT, 'esprieaether', 'state', 'freellm_thinking.json');
 const DEFAULT_GSM_COMPUTE = join(ROOT, 'esprieaether', 'state', 'gsm_compute.json');
 const DEFAULT_PANDA_LOCAL = join(ROOT, 'esprieaether', 'state', 'panda_local_connector.json');
 const DEFAULT_INTEGRATIONS_DIR = join(ROOT, 'esprieaether', 'integrations');
@@ -643,6 +644,7 @@ export async function buildCapabilities(
     gsmPath = DEFAULT_GSM_EVIDENCE,
     workerProbePath = DEFAULT_WORKER_PROBE_EVIDENCE,
     modelTrialPath = DEFAULT_MODEL_TRIAL_EVIDENCE,
+    freellmPath = DEFAULT_FRELLM_EVIDENCE,
   } = {}
 ) {
   if (actionRequestsPath === DEFAULT_ACTION_REQUESTS) await ensureActionRequests(actionRequestsPath);
@@ -662,6 +664,7 @@ export async function buildCapabilities(
   const gsm = await readJsonFile(gsmPath);
   const workerProbe = await readJsonFile(workerProbePath);
   const modelTrial = await readJsonFile(modelTrialPath);
+  const freellm = await readJsonFile(freellmPath);
   const invalidBarge = new Set(
     (Array.isArray(bargeReview?.invalidTimestamps) ? bargeReview.invalidTimestamps : [])
       .map((value) => Date.parse(value)).filter(Number.isFinite)
@@ -844,6 +847,27 @@ export async function buildCapabilities(
   } else {
     add('chat-auth', 'not_available', chatAuthEvidence,
       'Enregistrer un passkey puis prouver une conversation complète avec /api/chat');
+  }
+
+  // D17 — « capacités de pensée » : lecture locale FreeLLMAPI via le HUD :3860.
+  // Aucune clé dans la preuve, aucun appel réseau ici, aucun droit d'exécution.
+  const freellmEvidence = freellm ? [
+    { source: 'freellm_thinking.json', field: 'modelsAvailable', value: Number(freellm.modelsAvailable) || 0 },
+    { source: 'freellm_thinking.json', field: 'modelsTotal', value: Number(freellm.modelsTotal) || 0 },
+    { source: 'freellm_thinking.json', field: 'usageRequests', value: Number(freellm.usageRequests) || 0 },
+    { source: 'freellm_thinking.json', field: 'usageUnits', value: Number(freellm.usageUnits) || 0 },
+  ] : [{ source: 'freellm_thinking.json', field: 'selfcheck', value: 'no_data_source' }];
+  if (freellm && freellm.ok === true && freellm.status === 'live_verified'
+      && isFreshLine(freellm)) {
+    add('freellm-thinking', 'live_verified', freellmEvidence,
+      'Relire :31415 puis renouveler la preuve locale avant expiration',
+      lineStamp(freellm));
+  } else if (freellm) {
+    add('freellm-thinking', 'implemented_unverified', freellmEvidence,
+      'Relire :31415 puis renouveler la preuve locale', lineStamp(freellm));
+  } else {
+    add('freellm-thinking', 'not_available', freellmEvidence,
+      'Produire une preuve locale lisible depuis http://localhost:3860/');
   }
 
   const agentProof = (id, report, source, fields, next) => {
@@ -1179,6 +1203,7 @@ export function createDashboardServer({
   gsmStatusPath = DEFAULT_GSM_EVIDENCE,
   gsmWorkersPath = DEFAULT_WORKER_PROBE_EVIDENCE,
   gsmModelTrialPath = DEFAULT_MODEL_TRIAL_EVIDENCE,
+  freellmPath = DEFAULT_FRELLM_EVIDENCE,
   gsmComputePath = DEFAULT_GSM_COMPUTE,
   pandaLocalPath = DEFAULT_PANDA_LOCAL,
   integrationsDir = DEFAULT_INTEGRATIONS_DIR,
@@ -1239,6 +1264,7 @@ export function createDashboardServer({
             bargeReviewPath,
             learningPath,
             chatAuthPath,
+            freellmPath,
           })), requestId,
         });
         return;
