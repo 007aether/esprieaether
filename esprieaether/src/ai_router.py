@@ -66,6 +66,14 @@ _OPENAI_KEY = os.getenv("OPENAI_API_KEY", "").strip() or _read_openai_key()
 
 # ── Brains ──
 BRAINS = {
+    # J204/D23 — moteur openset-llm déjà vérifié en local sur :8080.
+    "openset-local": {
+        "url": "http://127.0.0.1:8080/v1/chat/completions",
+        "key": None,
+        "model": "openset-llm",
+        "min_interval": 0.0,
+        "label": "openset-llm local (WSL loopback)",
+    },
     "ollama-local": {
         "url": "http://127.0.0.1:11434/v1/chat/completions",
         "key": None,
@@ -155,8 +163,8 @@ BRAINS = {
 }
 
 CHAINS = {
-    "aether-auto": ["colibri-local", "cherry-studio", "ollama-local", "ollama-heavy", "llm7-fast", "llm7-big", "groq", "minimax"],
-    "aether-local": ["colibri-local", "cherry-studio", "ollama-local", "ollama-heavy"],
+    "aether-auto": ["openset-local", "colibri-local", "cherry-studio", "ollama-local", "ollama-heavy", "llm7-fast", "llm7-big", "groq", "minimax"],
+    "aether-local": ["openset-local", "colibri-local", "cherry-studio", "ollama-local", "ollama-heavy"],
     "aether-cloud": ["llm7-fast", "llm7-big", "groq", "minimax"],
     "aether-groq": ["groq", "llm7-big", "minimax"],
     # D6 : route dédiée, sans déplacer les circuits existants.
