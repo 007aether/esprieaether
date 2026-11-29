@@ -43,7 +43,7 @@ if errorlevel 1 (
   timeout /t 2 /nobreak >nul
 )
 start "" http://127.0.0.1:3860/jarvis.html
-echo [ESPRIEATHER] Atulya-Tantra loopback on http://127.0.0.1:8501 (local brain 127.0.0.1:31416)
+echo [ESPRIEATHER] Atulya-Tantra loopback on http://127.0.0.1:8501 (model openset-llm on 127.0.0.1:8080; router decisions on 127.0.0.1:11435)
 echo [ESPRIEATHER] Startup page: http://127.0.0.1:3860/jarvis.html
 "%PY%" -m atulya.cli serve
 exit /b !errorlevel!

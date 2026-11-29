@@ -19,11 +19,12 @@ Atulya كيولي واجهة/قشرة خفيفة، وEsprieAether (router :11435
 - النواة المستوردة: `GITHUB_IMPORT/Atulya-Tantra/atulya/{server.py,settings.py,persona.py}` و`tools/plugins/brain/{engine.py,providers.py}`.
 - الواجهة: `esprieaether/G0DM0D3/out/jarvis.html` (بطاقة أتوليا داخل الحارس، رابط `http://localhost:3860/` من D17).
 
-### تناقض لازم يتصحّح قبل أي تطبيق
-- `START_ATULYA_TANTRA.cmd:18-23` كيضبط `ATULYA_MODEL_BASE_URL=http://127.0.0.1:8080/v1` و`ATULYA_MODEL_NAME=openset-llm`.
-- نفس الملف `:46` كيقول «local brain 127.0.0.1:31416»؛ و`keep_alive.ps1:147-164` كيضبط FreeLLM `:31415` كأولي ودolphin3 `:31416` كبديل.
-- وثيقة J79 كتحكي على `dolphin3` عبر `:31416/v1`.
-→ الهوية ديال «العقل» عند Atulya غير محددة فالملفات. ما كنبدّلش غير بقرار جديد.
+### تصحيح بعد الفحص الحي (D22) — ما كاين تناقض فالإعداد
+- `START_ATULYA_TANTRA.cmd:18-23` كيضبط `ATULYA_MODEL_BASE_URL=http://127.0.0.1:8080/v1` و`ATULYA_MODEL_NAME=openset-llm`؛ والفحص الحي كيأكد `:8080/health=ok` و`/v1/models=openset-llm`.
+- `:8501/api/health` كيرجّع `brain_configured=true` (وvoice/speech/vision جاهزين). الدليل فـ`esprieaether/state/openset_llm_install.json` وJ204 كيقول إن التثبيت تحقق بـSHA و`CHAT=PONG`.
+- الاختبارات `esprieaether/tests/test_atulya_local_brain_launcher.py:16-17` و`tests/jarvis_atulya.test.mjs:95` كتفرض `:8080` و`openset-llm` و`ATULYA_FREELLM_PRIMARY='1'`. تبديل الموديل لـ`:11435` كيكسّر خدمة شغّالة وكيطلب تضعيف اختبارات → **مرفوض**.
+- اللي كان متأكل غير التعليق فالسطر 46 والوثيقة القديمة J79 (كيقولو `:31416`)؛ التعليق تصحّح، وما مسّنا أي إعداد.
+→ Atulya واجهة خفيفة على `openset-llm` المحلي، و`:11435` طبقة قرار/توجيه فوقها.
 
 ### أين العقل الأساسي
 - `src/ai_router.py`: `:54-130` الأدمغة، `:132-149` سلاسل النماذج، `:153-196` وكلاء `aether-*`, `:274-294` التوجيه، `:390-449` `/v1/chat/completions`، `:459-492` `/decide`، المنفذ `:11435`.
@@ -37,10 +38,10 @@ Atulya كيولي واجهة/قشرة خفيفة، وEsprieAether (router :11435
 
 ## القرار/المواصفة (ماشي تنفيذ)
 
-1. Atulya كيبقى `:8501` كواجهة+Darija+صوت/أدوات، بلا قرار نموذج مستقل: كل `chat` كيمرّ عبر `ai_router :11435`، والـorchestrator `:11436` كيختار الوكيل.
+1. Atulya كيبقى `:8501` كواجهة+Darija+صوت/أدوات، والموديل ديالو `openset-llm` على `:8080` (حالة حيّة). `ai_router :11435` و`orchestrator :11436` كيديرو قرار/توجيه الوكلاء فالSTACK؛ ربط `chat` ديال Atulya بالـrouter مباشرة كيبقى اقتراح **غير مطبّق**.
 2. المدخل الوحيد للموديلات/الاستهلاك هو `freellm` المحلي (D14) و`freellm-thinking` (D17/D18)؛ ما كاين مفتاح فالواجهة ولا `POST` جديد.
 3. وكيل التطوير المعيّن: `aether-evolve` للتنفيذ الذاتي، `aether-yomkino` للتوجيه، بمشاركة `research-monitor`، `guardian`، `planner`، `vault`، `rea`، `self-heal`. الرأي كيتسجّل كـ`decision/spec` فالسجل.
-4. أول خطوة عملية (محتاجة موافقة صريحة قبل التنفيذ): توحيد `ATULYA_MODEL_*` على `http://127.0.0.1:11435/v1` بدل `:8080`، مع `dolphin3` كـfallback محلي عبر `:31416`، وتحديث `START_ATULYA_TANTRA.cmd` و`keep_alive.ps1` ووثيقة J79.
+4. خطوة D21 (توحيد على `:11435`) **توقّفت** فـD22: `:8080` شغّال والاختبارات كتفرضو، فما تبدّل أي إعداد. اللي تدار غير تصحيح التعليق فـ`START_ATULYA_TANTRA.cmd:46`. أي تغيير للـmodel endpoint كيتطلب موافقة صريحة جديدة ومراجعة الاختبارات بلا تضعيف.
 5. حدود باقية: لا فعل جهاز، لا تثبيت حزم، لا مؤقت، لا مفتاح فـ`.env`/logs/`/stats`؛ `live_verified` كيتطلب دليل حديث ≤7 أيام.
 
 ## ملاحظات Vault المرتبطة
