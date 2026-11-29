@@ -23,8 +23,11 @@ test('J84: sentinelle locale loopback, SSE, sans dependance externe', async () =
   assert.ok(src.includes('model_share.jsonl'));
   assert.ok(src.includes('shareLabel'));
   assert.ok(src.includes('collective_mind'));
+  assert.ok(src.includes('freellm_quota'));
   assert.ok(src.includes('STATE["mind"]'));
+  assert.ok(src.includes('STATE["freellm"]'));
   assert.ok(src.includes('"mind": payload.get("mind"'));
+  assert.ok(src.includes('"freellm": payload.get("freellm"'));
   assert.ok(!/urllib\.request|requests|httpx|webbrowser|Open-Meteo/.test(src));
 });
 
@@ -88,6 +91,8 @@ test('J84: HUD lit le flux en lecture seule, sans POST ni ressource externe', as
   assert.ok(html.includes('t.shareLabel'));
   assert.ok(html.includes('renderCollectiveMind(frame)'));
   assert.ok(html.includes('frame.mind'));
+  assert.ok(html.includes('frame.freellm'));
+  assert.ok(html.includes('FreeLLM:'));
   assert.ok(html.includes('guardian.openaiWiredIntoAllAgents'));
   assert.ok(html.includes('box.title = (agents.names'));
   assert.ok(!html.includes('https://'));

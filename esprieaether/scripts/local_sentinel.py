@@ -40,10 +40,19 @@ try:
     from collective_mind import snapshot as _collective_snapshot
 except Exception:  # pragma: no cover - la sentinelle reste autonome
     _collective_snapshot = None
+try:
+    # D14 : لقطة FreeLLMAPI محلية، قراءة فقط، مخزّنة 60 ثانية داخل الوحدة.
+    from freellm_quota import snapshot as _freellm_snapshot
+except Exception:  # pragma: no cover - la sentinelle reste autonome
+    _freellm_snapshot = None
 
 MIND_UNAVAILABLE = {
     "program": "ESPRIEAETHER", "name": "العقل الجماعي",
     "status": "needs_user_data", "source": "unavailable", "executed": False,
+}
+FRELLM_UNAVAILABLE = {
+    "program": "FreeLLMAPI", "status": "not_available",
+    "source": "unavailable", "executed": False,
 }
 
 # Un agent = (1) un processus reconnaissance, (2) une empreinte de fichiers locaux.
@@ -149,6 +158,7 @@ STATE = {
     "summary": {},
     "share": {},
     "mind": dict(MIND_UNAVAILABLE),
+    "freellm": dict(FRELLM_UNAVAILABLE),
 }
 
 
@@ -327,12 +337,17 @@ def collector(interval: float = 1.0) -> None:
             mind = _collective_snapshot() if _collective_snapshot else dict(MIND_UNAVAILABLE)
         except Exception:
             mind = dict(MIND_UNAVAILABLE)
+        try:
+            freellm = _freellm_snapshot() if _freellm_snapshot else dict(FRELLM_UNAVAILABLE)
+        except Exception:
+            freellm = dict(FRELLM_UNAVAILABLE)
         with LOCK:
             STATE["ts"] = now
             STATE["tools"] = tools
             STATE["summary"] = summary
             STATE["share"] = share
             STATE["mind"] = mind
+            STATE["freellm"] = freellm
         time.sleep(interval)
 
 
@@ -355,7 +370,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, {"status": "ok", "source": payload["source"],
                              "ts": payload["ts"], "summary": payload["summary"],
                              "share": payload.get("share", {}),
-                             "mind": payload.get("mind", MIND_UNAVAILABLE)})
+                             "mind": payload.get("mind", MIND_UNAVAILABLE),
+                             "freellm": payload.get("freellm", FRELLM_UNAVAILABLE)})
             return
         if self.path.startswith("/events"):
             self.send_response(200)

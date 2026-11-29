@@ -116,6 +116,25 @@
 - **القرار:** Claude Code كيبقى عميلاً على FreeLLMAPI عبر `:3860/freellm`، والنموذج الافتراضي ولا `gemini-flash-lite` (قابل للتبديل بالوسيط). OpenCode رجّعناه لـ`esprieather/dolphin3` المحلي غير المرقّب، وهذا كيصلّح اختبار الحارس.
 - **التحقق:** القياس كامل فالسجل؛ ما عبدّلناش الاختبارات ولا كشفنا المفتاح.
 
+## D14 — فحص FreeLLMAPI والدمج المحلي
+
+- **التوقيت:** 2026-11-29T02:30:00Z
+- **كلام المالك حرفياً:** `DABA DKHOL L FREELLMAPI ET CHOUF CHEHAL DYAL LES TOKEN 3ANDENA ET CHEAL MEN ACCES L MODELE DISPONIBLE ET HAWAL TEDEMAJ HAD CHI FLI KADINA OK`
+- **المعنى اللي فهمتو (تأويل، ماشي دليل):** ندخل لـFreeLLMAPI، نشوف رصيد التوكن وعدد/قائمة الموديلات المتاحة، ونحاول ندمج هاد المعلومات فاللي كنديرو محلياً.
+- **القيود باقية:** المفتاح كيبقى فـ`esprieaether/state/freellmapi.key` (gitignored)، ما كيتكتبش فـ`.env` ولا logs ولا `/stats`؛ الفحص قراءة فقط بلا تثبيت حزم ولا فعل جهاز ولا مؤقت جديد.
+
+## D15 — تنفيذ D14 (فحص ودمج FreeLLMAPI)
+
+- **التوقيت:** 2026-11-29T02:38:00Z
+- **الفحص الحي (GET محلي `:31415` بمفتاح من `state/freellmapi.key`):**
+  - `/v1/usage` → `month=2026-11`، `requests=2440`، `tokens=38512210`، `resetsAt=2026-12-01T00:00:00Z`.
+  - `byPlatform`: kilo 37,382,520 / nvidia 570,775 / google 434,977 / groq 110,926 / ovh 13,012.
+  - `byKey[*].tokenCap=null` و`requestCap=null` → **ما كاينش سقف مُعلن، و«المتبقّي» غير معروف**؛ ما كنقولش رصيد متبقّي.
+  - `/v1/models` → 337 موديل، 94 `available=true`، 243 `unavailable_reason=no_key`؛ `gemini-flash-lite` داخل الـ94.
+- **الدمج:** وحدة جديدة `src/freellm_quota.py` قراءة فقط، GET محلي، تخزين 60s فالذاكرة، بلا كتابة ولا مفتاح فالإخراج؛ لقطة `freellm` فـ`STATE` ديال الحارس داخل نفس SSE والـ`/health`؛ سطر FreeLLM فـ`renderCollectiveMind()` فاللوحة.
+- **الحالة:** `live_verified` كتعني قراءة محلية حديثة، ماشي تحقق من رصيد حساب خارجي؛ `secretExposed=false`.
+- **التحقق:** 19 اختبار Python و6 Node targeted pass؛ التفاصيل فـ`docs/FREELLM_D14.md`.
+
 ## حدود السجل
 
 - هاد السجل ما كيمنحش صلاحية فعل جهاز، ولا تجاوز حاجز العضوية `10001`، ولا اتصال بالسحابة.
