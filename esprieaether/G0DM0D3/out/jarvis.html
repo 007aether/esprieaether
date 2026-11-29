@@ -207,6 +207,7 @@
         <canvas id="sentinelCanvas" width="300" height="230" aria-label="هولوغرام محلي للوكلاء"></canvas>
         <div>
           <div id="sentinelAgents" class="dim">كيتحمل…</div>
+          <div id="sentinelMind" class="dim">العقل الجماعي: كيتحمل…</div>
           <canvas id="sentinelWave" width="600" height="54" aria-label="نشاط أخير"></canvas>
           <div class="row"><span>التدفق</span><span id="sentinelState" class="dim">no_data_source</span></div>
         </div>
@@ -724,7 +725,7 @@
     var tools = frame && frame.tools || {};
     var keys = Object.keys(tools);
     if (!keys.length) { box.innerHTML = '<div class="dim">ما كاينش مصدر بيانات</div>'; return; }
-    var order = ["opencode", "codex", "claude", "freellmapi", "atulya"];
+    var order = ["opencode", "codex", "claude", "freellmapi", "atulya", "openai"];
     keys.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
     box.innerHTML = keys.map(function (k) {
       var t = tools[k] || {};
@@ -738,6 +739,28 @@
              '</span><span class="dim">' + esc(tr(st)) + '</span><span class="' + (pct ? "ok" : "dim") +
              '">' + pct + '%</span>' + share + '</div>';
     }).join("");
+  }
+
+  /* D6 : العقل الجماعي من نفس التدفق المحلي، قراءة فقط، بلا مفتاح ولا أمر. */
+  function renderCollectiveMind(frame) {
+    var box = $("sentinelMind");
+    if (!box) return;
+    var mind = frame && frame.mind;
+    if (!mind || !mind.brains) {
+      box.textContent = "العقل الجماعي: ما كاينش مصدر بيانات";
+      box.className = "dim";
+      return;
+    }
+    var openai = mind.brains.openai || {};
+    var agents = mind.agents || {};
+    var robots = mind.robots || {};
+    var obsidian = mind.obsidian || {};
+    box.textContent = "العقل الجماعي · OpenAI: " +
+      (openai.configured ? "مُهيّأ، قيد التحقق" : "بلا مفتاح") +
+      " · وكلاء: " + (agents.count || 0) +
+      " · روبوتات: " + (robots.count || 0) +
+      " · Obsidian: " + (obsidian.noteCount || 0) + " ملاحظة";
+    box.className = mind.status === "implemented_unverified" ? "ok" : "dim";
   }
 
   function connectSentinel() {
@@ -757,6 +780,7 @@
       if (!frame || !frame.tools) return;
       sentinel = frame;
       renderSentinelAgents(frame);
+      renderCollectiveMind(frame);
       var keys = Object.keys(frame.tools);
       var sum = 0;
       keys.forEach(function (k) {

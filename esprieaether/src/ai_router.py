@@ -50,6 +50,20 @@ def _cors(resp):
     resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     return resp
 
+# ── D6 : clé OpenAI depuis un fichier gitignoré, jamais .env ni journal ──
+_STATE_DIR = Path(__file__).resolve().parent.parent / "state"
+_OPENAI_KEY_FILE = _STATE_DIR / "openai.key"
+
+
+def _read_openai_key() -> str:
+    try:
+        return _OPENAI_KEY_FILE.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
+_OPENAI_KEY = os.getenv("OPENAI_API_KEY", "").strip() or _read_openai_key()
+
 # ── Brains ──
 BRAINS = {
     "ollama-local": {
@@ -127,6 +141,17 @@ BRAINS = {
         "min_interval": 0.0,
         "label": "JEV System One (typed decisions)",
     },
+    # D6 — OpenAI comme cerveau supplémentaire. Sans clé, il est ignoré par
+    # le routeur et annoncé needs_user_data dans le panneau du sentinel.
+    "openai": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "key": _OPENAI_KEY,
+        "model": os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        "min_interval": 1.0,
+        "label": "OpenAI (cerveau supplémentaire, clé requise)",
+        "optional": True,
+        "requires_key": True,
+    },
 }
 
 CHAINS = {
@@ -134,6 +159,8 @@ CHAINS = {
     "aether-local": ["colibri-local", "cherry-studio", "ollama-local", "ollama-heavy"],
     "aether-cloud": ["llm7-fast", "llm7-big", "groq", "minimax"],
     "aether-groq": ["groq", "llm7-big", "minimax"],
+    # D6 : route dédiée, sans déplacer les circuits existants.
+    "aether-openai": ["openai", "llm7-big", "ollama-local"],
     # aliases so DSH's own default (qwen2.5:3b) also routes through the chain
     "qwen2.5:3b": ["ollama-local", "ollama-heavy", "llm7-fast"],
 }
@@ -282,7 +309,7 @@ AGENT_ROUTES = {
     "aether-yomkino": ["يوم", "كينو", "تنظيم", "تطوير", "توجيه", "استراتيجية", "yomkino", "supervision", "coordination", "إشراف", "رئيسي"],
 }
 
-VIRTUAL_MODELS = ["aether-auto", "aether-local", "aether-cloud", "aether-groq", "qwen2.5:3b", "aether-decide"] + list(AGENT_MODELS.keys())
+VIRTUAL_MODELS = ["aether-auto", "aether-local", "aether-cloud", "aether-groq", "aether-openai", "qwen2.5:3b", "aether-decide"] + list(AGENT_MODELS.keys())
 
 
 def pick_agent(text: str) -> str:
@@ -305,6 +332,9 @@ class BrainError(Exception):
 
 
 def brain_available(name: str) -> bool:
+    brain = BRAINS[name]
+    if brain.get("requires_key") and not brain.get("key"):
+        return False
     with _lock:
         st = _state[name]
         if time.time() < st["unhealthy_until"]:
@@ -323,6 +353,19 @@ def mark_result(name: str, ok: bool, error: str = None):
             st["fail"] += 1
             st["last_error"] = error
             st["unhealthy_until"] = time.time() + 60  # auto-recover after 60s
+
+
+def _brain_public_status(name, st) -> dict:
+    """Statut public d'un cerveau : aucune clé, aucune valeur secrète."""
+    brain = BRAINS[name]
+    info = {k: v for k, v in st.items() if k != "unhealthy_until"}
+    info["healthy"] = time.time() >= st["unhealthy_until"]
+    info["label"] = brain["label"]
+    if brain.get("requires_key"):
+        configured = bool(brain.get("key"))
+        info["configured"] = configured
+        info["status"] = "implemented_unverified" if configured else "needs_user_data"
+    return info
 
 
 def _headers(brain) -> dict:
@@ -373,9 +416,7 @@ def stats():
         return jsonify({
             "brains": {
                 name: {
-                    **{k: v for k, v in st.items() if k != "unhealthy_until"},
-                    "healthy": time.time() >= st["unhealthy_until"],
-                    "label": BRAINS[name]["label"],
+                    **_brain_public_status(name, st),
                 }
                 for name, st in _state.items()
             }

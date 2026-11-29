@@ -31,6 +31,21 @@ CLAUDE_SESSIONS = LOCALAPPDATA / "Claude-3p" / "claude-code-sessions"
 SHARE_LEDGER = ROOT / "state" / "model_share.jsonl"
 SHARE_CONSUMERS = ("atulya", "claude_code")
 
+# D6 : le panneau « الحارس · نشاط محلي » lit aussi l'état du collectif.
+# Import stdlib local uniquement ; aucune clé ni valeur secrète dans la trame.
+SRC_DIR = ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+try:
+    from collective_mind import snapshot as _collective_snapshot
+except Exception:  # pragma: no cover - la sentinelle reste autonome
+    _collective_snapshot = None
+
+MIND_UNAVAILABLE = {
+    "program": "ESPRIEAETHER", "name": "العقل الجماعي",
+    "status": "needs_user_data", "source": "unavailable", "executed": False,
+}
+
 # Un agent = (1) un processus reconnaissance, (2) une empreinte de fichiers locaux.
 # Les motifs évitent les simples chemins (ex. "Documents\Codex") pour ne pas
 # compter un shell comme une activité d'agent.
@@ -133,6 +148,7 @@ STATE = {
     "tools": {},
     "summary": {},
     "share": {},
+    "mind": dict(MIND_UNAVAILABLE),
 }
 
 
@@ -307,11 +323,16 @@ def collector(interval: float = 1.0) -> None:
             "absent": sum(1 for t in tools.values() if t["state"] == "absent"),
             "level": round(sum(t["level"] for t in tools.values()) / max(1, len(tools)), 3),
         }
+        try:
+            mind = _collective_snapshot() if _collective_snapshot else dict(MIND_UNAVAILABLE)
+        except Exception:
+            mind = dict(MIND_UNAVAILABLE)
         with LOCK:
             STATE["ts"] = now
             STATE["tools"] = tools
             STATE["summary"] = summary
             STATE["share"] = share
+            STATE["mind"] = mind
         time.sleep(interval)
 
 
@@ -333,7 +354,8 @@ class Handler(BaseHTTPRequestHandler):
                 payload = dict(STATE)
             self._send(200, {"status": "ok", "source": payload["source"],
                              "ts": payload["ts"], "summary": payload["summary"],
-                             "share": payload.get("share", {})})
+                             "share": payload.get("share", {}),
+                             "mind": payload.get("mind", MIND_UNAVAILABLE)})
             return
         if self.path.startswith("/events"):
             self.send_response(200)

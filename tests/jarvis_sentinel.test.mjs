@@ -22,6 +22,9 @@ test('J84: sentinelle locale loopback, SSE, sans dependance externe', async () =
   assert.ok(src.includes('--restarted-by-app'));
   assert.ok(src.includes('model_share.jsonl'));
   assert.ok(src.includes('shareLabel'));
+  assert.ok(src.includes('collective_mind'));
+  assert.ok(src.includes('STATE["mind"]'));
+  assert.ok(src.includes('"mind": payload.get("mind"'));
   assert.ok(!/urllib\.request|requests|httpx|webbrowser|Open-Meteo/.test(src));
 });
 
@@ -75,12 +78,15 @@ test('J84: superviseur redemarre la sentinelle et verifie /health', async () => 
 
 test('J84: HUD lit le flux en lecture seule, sans POST ni ressource externe', async () => {
   const html = await readFile(HUD, 'utf8');
-  for (const id of ['sentinelCanvas', 'sentinelAgents', 'sentinelWave', 'sentinelState']) {
+  for (const id of ['sentinelCanvas', 'sentinelAgents', 'sentinelMind', 'sentinelWave', 'sentinelState']) {
     assert.ok(html.includes(`id="${id}"`), `panneau ${id} manquant`);
   }
   assert.ok(html.includes('new EventSource(SEN)'));
   assert.ok(html.includes('"freellmapi"'));
+  assert.ok(html.includes('"openai"'));
   assert.ok(html.includes('t.shareLabel'));
+  assert.ok(html.includes('renderCollectiveMind(frame)'));
+  assert.ok(html.includes('frame.mind'));
   assert.ok(!html.includes('https://'));
   assert.ok(!/<script[^>]+src=/.test(html));
   assert.ok(!/onclick|\bPOST\b/.test(html));

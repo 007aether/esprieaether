@@ -54,6 +54,14 @@
 - **القيود الملزمة:** ما كاين مفتاح OpenAI إلا من مصدر آمن يوفره المالك؛ ما كنكتبش مفتاح فـ`.env` ولا فسجل؛ ما كاين installing من repo مجهول؛ ما كاين فعل جهاز ولا SMS/call ولا تجاوز عضوية؛ ما كاين مؤقت/automation بلا موافقة جديدة. أي `'عقل شغال'` كيحتاج دليل حديث، وإلا كيبقى `implemented_unverified`/`needs_user_data`.
 - **التنفيذ:** كيجري فالجلسة دابا؛ كل نقطة كتسجّل فالسجل هذا بـID جديد.
 
+## D7 — تنفيذ D6 (تسجيل ما وقع فالجلسة)
+
+- **التوقيت:** 2026-11-29T01:52:00Z
+- **التنفيذ:** `BRAINS["openai"]` و`aether-openai` فـ`ai_router.py`؛ المفتاح من `state/openai.key` (gitignored) أو `OPENAI_API_KEY`، ما كاين فـ`.env` ولا فـ`/stats`؛ `STATE["mind"]` فـ`local_sentinel.py` داخل نفس الـSSE؛ `sentinelMind` فـ`jarvis.html`؛ وحدة `collective_mind.py` تقرأ 7 وكلاء و60 روبوت و226 ملاحظة Obsidian محلياً.
+- **الحالة:** `needs_user_data` لأن ما كاينش مفتاح؛ إلى وُجد المفتاح كتولي `implemented_unverified`، و`live_verified` ممنوعة من هاد المسار.
+- **التحقق:** 20 اختبار Python و10 اختبارات Node targeted pass؛ التفاصيل فـ`docs/COLLECTIVE_MIND_D6.md`.
+- **ملاحظة:** ملاحظة create-only فـ`~/ObsidianVault/EsprieAether` كتوثّق القرار، بلا سرّ ولا قيمة مفتاح.
+
 ## حدود السجل
 
 - هاد السجل ما كيمنحش صلاحية فعل جهاز، ولا تجاوز حاجز العضوية `10001`، ولا اتصال بالسحابة.
