@@ -157,6 +157,13 @@
 - **الحالة:** القدرة `live_verified` لأن الدليل محلي وحديث (`checkedAt=2026-11-29T02:43:43Z`)؛ كيتولي `implemented_unverified` من بعد أسبوع إلا تجددت القراءة. ما كاين ادّعاء رصيد متبقّي، ولا فعل جهاز، ولا مؤقت.
 - **التحقق:** اختبار جديد للقدرة، تحديث عدد القدرات 15→16 فـ`gsm_capability.test.mjs` (تحديث توقع ماشي تضعيف)، وتأكيد الرابط فـ`jarvis_sentinel.test.mjs`.
 
+## D19 — Atulya خفيف، EsprieAether عقل أساسي
+
+- **التوقيت:** 2026-11-29T03:05:00Z
+- **كلام المالك حرفياً:** `DABA BRIT IWALI HOWA 3KAL TANAWI DYAL ATULYA FHAMTI LFIKRA BACH TWALI ATULYA KHEFIFA O ESPRRIEAETHER AKEWA ET KETARAH HADO 3LA AGENT TATAWIR ET CHOUACH RAYKOL LINA ODAKHAL GA3 LI AGENT ET L3KOLA I 3ANDNA BACH NLKAW AFDAL HAL`
+- **المعنى اللي فهمتو (تأويل، ماشي دليل):** Atulya ولا واجهة خفيفة، وEsprieAether كيبقى العقل/الإعدادات الأساسية؛ نكلّف وكيل التطوير بالتحليل، ونجمع آراء كل الوكلاء والأفكار المحلية باش نختار أحسن حل.
+- **القرار:** بحث محلي قراءة فقط، بلا فعل جهاز ولا تثبيت ولا مؤقت؛ النتيجة كتسجّل كـ`decision/spec` فالسجل والوثائق، والتطبيق كيجي غير بعد ما يبان الحل الأفضل بوضوح.
+
 ## حدود السجل
 
 - هاد السجل ما كيمنحش صلاحية فعل جهاز، ولا تجاوز حاجز العضوية `10001`، ولا اتصال بالسحابة.
