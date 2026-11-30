@@ -2,12 +2,28 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-11-30T04:38:24.629210+00:00",
+  "cloud_last_run": "2026-11-30T17:31:09.323369+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "HYPE Franklin Templeton: The ETF Buy, the Unlock and Why I Keep Stacking",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "WLFI Liquidity: The Wallet That Pulled Out a Week Before the Crash",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Unlock Protocol Hack Warning: Revoke Your Base Approvals Before the Timelock Opens",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Can AI Break Bitcoin? What the Cryptography Rumor Really Says",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -32,22 +48,6 @@
     },
     {
       "title": "Binance Referral Code: Fee Kickback, Welcome Rewards, and Why I Would Look Elsewhere First",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is DCinvestor? The Collector With the Best NFT Portfolio on Ethereum",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "WLFI ETH Sale: Did World Liberty Dump Ethereum? Why I&#8217;m Long From $1,670",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Why Does a Stablecoin Depeg? A Beginner&#8217;s Guide With Real Examples",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "USD1 Depeg: Trump&#8217;s Stablecoin Slipped, and the Dolomite Loan Is Why I&#8217;m Not Surprised",
       "source": "https://airdropalert.com/feed"
     },
     {
