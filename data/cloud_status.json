@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-11-29T23:23:39.219562+00:00",
+  "cloud_last_run": "2026-11-30T04:38:24.629210+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Best Crypto Exchange Ukraine: Where Hryvnia Still Works Before the 2027 Licences",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy Litecoin for the First Time",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "USD1 Depeg: Trump&#8217;s Stablecoin Slipped, and the Dolomite Loan Is Why I&#8217;m Not Surprised",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Trading Fundamentals Part 39: Crypto Hedging Explained",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy ONDO for the First Time",
       "source": "https://airdropalert.com/feed"
     },
     {
