@@ -2,12 +2,36 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-01T07:57:31.005791+00:00",
+  "cloud_last_run": "2026-12-02T09:33:35.903047+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Midnight Thaw Deadline: Your Last NIGHT Tranche Unlocks December 4",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Warren Buffett Dies at 96: Bitcoin Outlived Its Loudest Critic",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Kraken Referral Code: How Our Link Works",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "23-Hour Trading Starts December 6, but Weekends Still Belong to Crypto",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "WLFI Dolomite Repayment: The Elephant Left the Room, the Excuse Stayed",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Zcash Back Above $800: The Vote Passed, the AI Scare Faded, My DCA Keeps Going",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -24,30 +48,6 @@
     },
     {
       "title": "Trump Media Bitcoin Loan Clears $883.5M Debt, but the Coins Stayed Put",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "HYPE Franklin Templeton: The ETF Buy, the Unlock and Why I Keep Stacking",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "WLFI Liquidity: The Wallet That Pulled Out a Week Before the Crash",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Unlock Protocol Hack Warning: Revoke Your Base Approvals Before the Timelock Opens",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Can AI Break Bitcoin? What the Cryptography Rumor Really Says",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Best Crypto Exchange Ukraine: Where Hryvnia Still Works Before the 2027 Licences",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy Litecoin for the First Time",
       "source": "https://airdropalert.com/feed"
     },
     {
