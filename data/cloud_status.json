@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-04T09:19:50.682550+00:00",
+  "cloud_last_run": "2026-12-04T19:56:52.766176+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "ApeCoin Post Mortem: One Reverted Call, 28 Doublings and a Treasury Bill",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Hyperliquid Post-Quantum Plan: HYPE Held While Bitcoin Broke, and the Setup I&#8217;m Watching",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "WLFI Investigation: A $50 Billion Headline, a One-Cent Token and Congress Knocking",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Bron Wallet Review: Inheritance, Recovery and Self-Custody Without a Seed Phrase",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitcoin Quantum Crash: Crypto Sold a Briefing Nobody Has Read",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Testnet vs Mainnet: Which Is Better for Airdrop Farming?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Cented? The 7-Second Memecoin Trader Explained",
       "source": "https://airdropalert.com/feed"
     },
     {
