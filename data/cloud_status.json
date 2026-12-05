@@ -2,12 +2,28 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-05T04:49:58.401985+00:00",
+  "cloud_last_run": "2026-12-05T14:46:04.528111+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "NFTStrategy Exploit: The Listing Nobody Signed Drained 418 NFTs",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Trump Media Margin Call: $25M Paid, but the Loan Is Back at the Line",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Did Satoshi Move Bitcoin? The 50 BTC Arkham Scare That Shook the Market",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Should We Freeze Satoshi&#8217;s Bitcoin? The Case For, Against, and My Take",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -32,22 +48,6 @@
     },
     {
       "title": "Hyperliquid Post-Quantum Plan: HYPE Held While Bitcoin Broke, and the Setup I&#8217;m Watching",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "WLFI Investigation: A $50 Billion Headline, a One-Cent Token and Congress Knocking",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitcoin Quantum Upgrade: What the 2027 Proposal Means",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Into the Drift: Otherside Finally Has a Game, and GTA 6 Still Beat It",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "What Is EVAA? The TON Lending Token Behind the 5x Pump",
       "source": "https://airdropalert.com/feed"
     },
     {
