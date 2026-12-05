@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-05T14:46:04.528111+00:00",
+  "cloud_last_run": "2026-12-05T23:30:36.642722+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Binance Cold Wallet Move: Do You Need to Do Anything?",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "ApeCoin Post Mortem: One Reverted Call, 28 Doublings and a Treasury Bill",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Hyperliquid Post-Quantum Plan: HYPE Held While Bitcoin Broke, and the Setup I&#8217;m Watching",
       "source": "https://airdropalert.com/feed"
     },
     {
