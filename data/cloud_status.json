@@ -2,12 +2,28 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-04T19:56:52.766176+00:00",
+  "cloud_last_run": "2026-12-05T04:49:58.401985+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy AAVE for the First Time",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Didi Taihuttu? The Bitcoin Family Dad Who Sold His House for BTC",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bitcoin 41K Flash Crash: Is This the Bottom?",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Did Trump Get Liquidated? Bitcoin Fell Below the Range on Trump Media&#8217;s $200M Loan",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -32,22 +48,6 @@
     },
     {
       "title": "What Is EVAA? The TON Lending Token Behind the 5x Pump",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "NFT Floor Price Explained: What It Tells You and How to Value an NFT",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Quantum Resistant Crypto: Which Coins Are Actually Ready?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Zcash Bonsai: Quantum-Safe Signatures Arrive on Crypto&#8217;s Worst Day",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bron Wallet Review: Inheritance, Recovery and Self-Custody Without a Seed Phrase",
       "source": "https://airdropalert.com/feed"
     },
     {
