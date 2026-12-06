@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-05T23:30:36.642722+00:00",
+  "cloud_last_run": "2026-12-06T04:25:10.324047+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Best Crypto Exchange Netherlands: Licensed Picks From a Dutch Crypto OG",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Alon? The Pump.fun Founder Blamed for Killing Altseason",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Bitcoin 41K Flash Crash: Is This the Bottom?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Did Trump Get Liquidated? Bitcoin Fell Below the Range on Trump Media&#8217;s $200M Loan",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "ApeCoin Post Mortem: One Reverted Call, 28 Doublings and a Treasury Bill",
       "source": "https://airdropalert.com/feed"
     },
     {
