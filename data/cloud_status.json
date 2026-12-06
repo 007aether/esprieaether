@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-06T04:25:10.324047+00:00",
+  "cloud_last_run": "2026-12-06T14:45:19.155483+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bitcoin 47K Bounce: Is the Quantum Fear Overblown?",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Dormant Bitcoin Wallets Are Moving: Did AI Hack Bitcoin?",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Sign-or-Lose Airdrops: Is Airdrop Registration a Tax on Loyal Farmers?",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Should We Freeze Satoshi&#8217;s Bitcoin? The Case For, Against, and My Take",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy AAVE for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Didi Taihuttu? The Bitcoin Family Dad Who Sold His House for BTC",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitcoin 41K Flash Crash: Is This the Bottom?",
       "source": "https://airdropalert.com/feed"
     },
     {
