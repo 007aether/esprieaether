@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-07T04:46:16.334893+00:00",
+  "cloud_last_run": "2026-12-07T17:39:06.966636+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Polymarket Satoshi Market: A $20M Bet, a Wrong Label and What the Quantum Odds Say",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "ALT5 Sigma Reverse Split: 40 Shares Become 1 as the WLFI Bet Hits Bottom",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Is Strategy in Trouble? MSTR at $64, Bitcoin at $48K and Saylor&#8217;s Quantum Plan",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Who Is Alon? The Pump.fun Founder Blamed for Killing Altseason",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Binance Cold Wallet Move: Do You Need to Do Anything?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "NFTStrategy Exploit: The Listing Nobody Signed Drained 418 NFTs",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Trump Media Margin Call: $25M Paid, but the Loan Is Back at the Line",
       "source": "https://airdropalert.com/feed"
     },
     {
