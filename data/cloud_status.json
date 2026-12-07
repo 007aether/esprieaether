@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-06T23:40:42.827345+00:00",
+  "cloud_last_run": "2026-12-07T04:46:16.334893+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy EVAA for the First Time",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is rasmr? The Meme Coin Streamer From FOMO and the LA Vape Cabal",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Trump Media Margin Call: $25M Paid, but the Loan Is Back at the Line",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Did Satoshi Move Bitcoin? The 50 BTC Arkham Scare That Shook the Market",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Should We Freeze Satoshi&#8217;s Bitcoin? The Case For, Against, and My Take",
       "source": "https://airdropalert.com/feed"
     },
     {
