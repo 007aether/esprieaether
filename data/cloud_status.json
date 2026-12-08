@@ -2,12 +2,32 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-08T05:49:47.011769+00:00",
+  "cloud_last_run": "2026-12-08T17:17:04.158809+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "AAVE Fed Hike Setup: The Strongest Large Cap Into Wednesday",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "AI Elliptic Curve Attack: What Anthropic and OpenAI Found, and Is Bitcoin Safe?",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Clavicular? The Looksmaxxer Who Called Bitcoin Broken, Then the One True Crypto",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Will Elon Musk Buy Strategy? The MSTR Rumor, Fact-Checked",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "What Is the Bitcoin Security Consortium? Members, Money and Who Really Decides",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -28,26 +48,6 @@
     },
     {
       "title": "ALT5 Sigma Reverse Split: 40 Shares Become 1 as the WLFI Bet Hits Bottom",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Is Strategy in Trouble? MSTR at $64, Bitcoin at $48K and Saylor&#8217;s Quantum Plan",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy EVAA for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is rasmr? The Meme Coin Streamer From FOMO and the LA Vape Cabal",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitcoin 47K Bounce: Is the Quantum Fear Overblown?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Dormant Bitcoin Wallets Are Moving: Did AI Hack Bitcoin?",
       "source": "https://airdropalert.com/feed"
     },
     {
