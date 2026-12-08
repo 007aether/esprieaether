@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-07T17:39:06.966636+00:00",
+  "cloud_last_run": "2026-12-08T05:49:47.011769+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bybit Restricted Countries: Where You Can and Can&#8217;t Use Bybit",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Fake Crypto Job Interview Scams: How a Dream Job Empties Your Wallet",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "ETH 1500: Relief Bounce or Real Reversal? The Two Setups I&#8217;m Waiting For",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Dormant Bitcoin Wallets Are Moving: Did AI Hack Bitcoin?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Sign-or-Lose Airdrops: Is Airdrop Registration a Tax on Loyal Farmers?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Best Crypto Exchange Netherlands: Licensed Picks From a Dutch Crypto OG",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Alon? The Pump.fun Founder Blamed for Killing Altseason",
       "source": "https://airdropalert.com/feed"
     },
     {
