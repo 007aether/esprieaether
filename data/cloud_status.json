@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-08T17:17:04.158809+00:00",
+  "cloud_last_run": "2026-12-09T02:56:33.821339+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Ryoshi? The Anonymous Shiba Inu Founder Who Once Emailed Me",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "Polymarket Satoshi Market: A $20M Bet, a Wrong Label and What the Quantum Odds Say",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "ALT5 Sigma Reverse Split: 40 Shares Become 1 as the WLFI Bet Hits Bottom",
       "source": "https://airdropalert.com/feed"
     },
     {
