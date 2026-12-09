@@ -2,12 +2,32 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-09T02:56:33.821339+00:00",
+  "cloud_last_run": "2026-12-09T19:30:09.688524+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Tether Ethena Deal: Why ENA Pumped 20% and What Tether Gets",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "13 Quantum Computers to Crack One Bitcoin Key: What Google&#8217;s New Paper Really Says",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "GameStop Bitcoin Exit: The Meme Stock King Sold Every Coin Near $85K",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Crypto 401(k) Rule Is Final: What the Labor Department Actually Changed",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "What Is a Cabal in Crypto? How Insider Groups Run Meme Coins",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -28,26 +48,6 @@
     },
     {
       "title": "Will Elon Musk Buy Strategy? The MSTR Rumor, Fact-Checked",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "What Is the Bitcoin Security Consortium? Members, Money and Who Really Decides",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bybit Restricted Countries: Where You Can and Can&#8217;t Use Bybit",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Fake Crypto Job Interview Scams: How a Dream Job Empties Your Wallet",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "ETH 1500: Relief Bounce or Real Reversal? The Two Setups I&#8217;m Waiting For",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Polymarket Satoshi Market: A $20M Bet, a Wrong Label and What the Quantum Odds Say",
       "source": "https://airdropalert.com/feed"
     },
     {
