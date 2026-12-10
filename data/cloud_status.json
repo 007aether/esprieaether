@@ -2,12 +2,28 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-09T19:30:09.688524+00:00",
+  "cloud_last_run": "2026-12-10T11:40:54.425365+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Zcash Quantum Vote: 99.95% Say Yes, and Bonsai Already Runs on Testnet",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy JUP for the First Time",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Cupsey? The Fortnite Kid Who Became Solana&#8217;s Most Copied Trader",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Fed Hike 4.25%: Why Warsh Was Hawkish and What Bitcoin Did Next",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -32,22 +48,6 @@
     },
     {
       "title": "Who Is Ryoshi? The Anonymous Shiba Inu Founder Who Once Emailed Me",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "AAVE Fed Hike Setup: The Strongest Large Cap Into Wednesday",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "AI Elliptic Curve Attack: What Anthropic and OpenAI Found, and Is Bitcoin Safe?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Clavicular? The Looksmaxxer Who Called Bitcoin Broken, Then the One True Crypto",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Will Elon Musk Buy Strategy? The MSTR Rumor, Fact-Checked",
       "source": "https://airdropalert.com/feed"
     },
     {
