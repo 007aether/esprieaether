@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-11T04:51:02.491814+00:00",
+  "cloud_last_run": "2026-12-11T22:30:51.409987+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Zcash NU8 Hits Testnet and ZEC Drops 10%: Why I&#8217;m Not Trading It Yet",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Ledger Taproot Flaw: Check Your Bitcoin App Before You Send Again",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bitcoin Bottom at 40K? Three Scenarios and Where I Stand",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Zcash Quantum Vote: 99.95% Say Yes, and Bonsai Already Runs on Testnet",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy JUP for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Cupsey? The Fortnite Kid Who Became Solana&#8217;s Most Copied Trader",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Fed Hike 4.25%: Why Warsh Was Hawkish and What Bitcoin Did Next",
       "source": "https://airdropalert.com/feed"
     },
     {
