@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-11T22:30:51.409987+00:00",
+  "cloud_last_run": "2026-12-12T12:34:37.445495+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Ledger Ordinals Drains: The 1 BTC Loss Figure Counts Sats, Not Collectibles",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Best Crypto Exchange Mexico: Picks From Someone Who Actually Lives Here",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy Avalanche (AVAX) for the First Time",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Ethereum War Mode: Hegotá Gets Fast-Tracked, and Why I&#8217;m Long ETH",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Was Cloudflare Hacked? No, but Its CEO Walked Right Into This Rumor",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Clavicular Satoshi Claim, Airdrop Deadlines and Cloudflare&#8217;s Rough Week",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Zcash Quantum Vote: 99.95% Say Yes, and Bonsai Already Runs on Testnet",
       "source": "https://airdropalert.com/feed"
     },
     {
