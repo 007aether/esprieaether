@@ -1,0 +1,362 @@
+# ESPRIAEETHER Local-Only Stack (No API Keys Required)
+# Run: docker compose -f docker-compose.local.yml up -d
+
+services:
+  # ============================================================
+  # LOCAL LLM ONLY (esprieather - GGUF models)
+  # ============================================================
+
+  esprieather:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: esprieaether-esprieather
+    ports:
+      - "31416:31416"
+    environment:
+      - PORT=31416
+      - MODEL_PATH=/models
+      - N_GPU_LAYERS=-1
+      - CTX_SIZE=8192
+      - BATCH_SIZE=512
+      - THREADS=8
+    volumes:
+      - ./models:/models:ro
+      - ./config/llama.cpp:/config:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:31416/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 32G
+        reservations:
+          memory: 16G
+    networks:
+      - esprieaether-local
+
+  # ============================================================
+  # DATA LAYER
+  # ============================================================
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: esprieaether-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=esprieaether
+      - POSTGRES_USER=esprieaether
+      - POSTGRES_PASSWORD=localdev
+      - POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U esprieaether -d esprieaether"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  redis:
+    image: redis:7-alpine
+    container_name: esprieaether-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: esprieaether-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  nats:
+    image: nats:latest
+    container_name: esprieaether-nats
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+      - "6222:6222"
+    command: ["-js", "-m", "8222"]
+    volumes:
+      - nats_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8222/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  # ============================================================
+  # OBSERVABILITY
+  # ============================================================
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: esprieaether-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=30d'
+      - '--web.enable-lifecycle'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: esprieaether-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel
+    volumes:
+      - ./config/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./config/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  loki:
+    image: grafana/loki:latest
+    container_name: esprieaether-loki
+    ports:
+      - "3101:3100"
+    volumes:
+      - ./config/loki.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3101/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  promtail:
+    image: grafana/promtail:latest
+    container_name: esprieaether-promtail
+    volumes:
+      - ./logs:/var/log/esprieaether:ro
+      - ./config/promtail.yml:/etc/promtail/config.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      - loki
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  traefik:
+    image: traefik:latest
+    container_name: esprieaether-traefik
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./config/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./config/traefik_dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - traefik_certs:/certificates
+    command:
+      - '--api.dashboard=true'
+      - '--api.insecure=true'
+      - '--providers.docker=true'
+      - '--providers.docker.exposedbydefault=false'
+      - '--entrypoints.web.address=:80'
+      - '--entrypoints.websecure.address=:443'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/overview"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  # ============================================================
+  # ESPRIAEther Evolution Agent (Self-Improving System)
+  # Based on EvoAgentX, RSIAgent, ACE framework
+  # ============================================================
+
+  esprieaather-evolution:
+    build:
+      context: .
+      dockerfile: Dockerfile.evolution
+    container_name: esprieaether-evolution
+    ports:
+      - "8081:8080"
+    environment:
+      - EVOLUTION_MODE=full
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=esprieaether
+      - POSTGRES_USER=esprieaether
+      - POSTGRES_PASSWORD=localdev
+      - REDIS_URL=redis://redis:6379
+      - QDRANT_URL=http://qdrant:6333
+    volumes:
+      - ./evoagentx:/app/evoagentx:ro
+      - ./rsi_workflow.py:/app/rsi_workflow.py:ro
+      - ./evoagentx_config.json:/app/evoagentx_config.json:ro
+      - ./models:/app/models:ro
+      - ./improvements:/app/improvements
+      - ./memory:/app/memory
+      - ./logs:/app/logs
+    depends_on:
+      - postgres
+      - redis
+      - qdrant
+      - prometheus
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8081/health || pgrep -f python || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  # ============================================================
+  # JARVIS ESPRIAEHER - Autonomous AI Agent
+  # Integrated self-improving system with ESPRIAEHER
+  # ============================================================
+
+  jarvis-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.jarvis
+    container_name: esprieaether-jarvis
+    ports:
+      - "8082:8080"
+    environment:
+      - EVOLUTION_MODE=full
+      - AUTO_IMPROVE=true
+      - SAFETY_GATES=true
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=esprieaether
+      - POSTGRES_USER=esprieaether
+      - POSTGRES_PASSWORD=localdev
+      - REDIS_URL=redis://redis:6379
+      - QDRANT_URL=http://qdrant:6333
+      - AETHER_ROUTER_URL=http://host.docker.internal:11435
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./jarvis_esprieaether.py:/app/jarvis_esprieaether.py:ro
+      - ./rsi_workflow.py:/app/rsi_workflow.py:ro
+      - ./evoagentx:/app/evoagentx:ro
+      - ./improvements:/app/improvements
+      - ./memory:/app/memory
+      - ./logs:/app/logs
+    depends_on:
+      - postgres
+      - redis
+      - qdrant
+      - prometheus
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8082/health || pgrep -f python || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+  # ============================================================
+  # PAPERCLIP - Agent Organization & Company Management
+  # ============================================================
+
+  paperclip:
+    image: ghcr.io/paperclipai/paperclip:latest
+    container_name: esprieaether-paperclip
+    ports:
+      - "3100:3100"
+    environment:
+      - PORT=3100
+      - DATABASE_URL=postgresql://esprieaether:localdev@postgres:5432/esprieaether
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+    networks:
+      - esprieaether-local
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  nats_data:
+  prometheus_data:
+  grafana_data:
+  loki_data:
+  traefik_certs:
+
+networks:
+  esprieaether-local:
+    driver: bridge
+    name: esprieaether-local
