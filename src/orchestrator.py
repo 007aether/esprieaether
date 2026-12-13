@@ -221,7 +221,7 @@ def group():
 
 if __name__ == "__main__":
     port = int(os.getenv("AETHER_ORCH_PORT", "11436"))
-    print(f"🎯 Aether Orchestrator — {len(AGENTS)} agents, 5 brains — port {port}")
+    print(f"Aether Orchestrator - {len(AGENTS)} agents, 5 brains - port {port}")
     for name, a in AGENTS.items():
         print(f"   aether-{name}: {a['skill']}")
     app.run(host="127.0.0.1", port=port, threaded=True)

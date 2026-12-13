@@ -72,7 +72,6 @@
     <h2>📋 Sunna Kanban</h2>
     <div id="kanban"><div class="row"><span class="name">جارٍ الفحص...</span></div></div>
     <div class="links">
-      <a href="http://localhost:5103/board" target="_blank">Board ↗</a>
       <a href="https://github.com/BradGroux/veritas-kanban" target="_blank">Veritas ↗</a>
     </div>
     <div style="margin-top:6px">
@@ -83,7 +82,7 @@
     <h2>📈 Sunna Prices</h2>
     <div id="sunnaprix"><div class="row"><span class="name">جارٍ الفحص...</span></div></div>
     <div class="links">
-      <a href="http://localhost:5100/status" target="_blank">Sunna API ↗</a>
+      <a href="http://127.0.0.1:5100/health" target="_blank">Sunna API ↗</a>
       <a href="https://github.com/clucraft/PriceGhost" target="_blank">PriceGhost ↗</a>
     </div>
     <div style="margin-top:6px">
@@ -95,8 +94,8 @@
     <div id="sunna"><div class="row"><span class="name">جارٍ الفحص...</span></div></div>
     <div id="sunnaweb" style="margin-top:8px"></div>
     <div class="links">
-      <a href="http://localhost:5100/status" target="_blank">Sunna API ↗</a>
-      <a href="http://localhost:5100/bots" target="_blank">Bots ↗</a>
+      <a href="http://127.0.0.1:5100/health" target="_blank">Sunna API ↗</a>
+      <a href="http://127.0.0.1:5100/" target="_blank">Dashboard ↗</a>
       <a href="https://hilarious-panda-dea573.netlify.app" target="_blank">Live Site ↗</a>
     </div>
     <div style="margin-top:6px">
@@ -120,9 +119,7 @@
     <h2>🧩 Integrations</h2>
     <div id="integrations"><div class="row"><span class="name">جارٍ الفحص...</span></div></div>
     <div class="links">
-      <a href="http://localhost:5102/list" target="_blank">List ↗</a>
-      <a href="http://localhost:5102/scan" target="_blank">Port Scan ↗</a>
-      <a href="http://localhost:5104/" target="_blank">HomeDock ↗</a>
+      <a href="http://127.0.0.1:5104/" target="_blank">HomeDock ↗</a>
     </div>
     <div style="margin-top:6px">
       <span class="tag pur">15 catalog</span><span class="tag grn">checkmate</span><span class="tag cya">portracker</span>
@@ -133,7 +130,7 @@
     <div id="jarvis"><div class="row"><span class="name">جارٍ الفحص...</span></div></div>
     <div class="links">
       <a href="https://github.com/affaan-m/JARVIS" target="_blank">JARVIS Repo ↗</a>
-      <a href="http://localhost:8000/docs" target="_blank">API Docs ↗</a>
+      <a href="http://127.0.0.1:5001/docs" target="_blank">API Docs ↗</a>
     </div>
     <div style="margin-top:6px">
       <span class="tag pur">16 agents</span><span class="tag cyan">OSINT</span><span class="tag">Face ID</span>
@@ -221,7 +218,7 @@
 
 <script>
 window.__TOKEN = window.__TOKEN || '';
-const CD = 'http://127.0.0.1:5001';
+const CD = 'http://127.0.0.1:5002'; // Cloud Desktop écoute sur 5002 (5001 = gateway)
 
 async function j(u, opt) { const r = await fetch(u, opt); return r.json(); }
 function row(name, val, cls) { return `<div class="row"><span class="name">${name}</span><span class="val ${cls||''}">${val}</span></div>`; }
@@ -230,15 +227,25 @@ function dot(on) { return `<span class="dot" style="background:${on?'var(--ok)':
 async function refresh() {
   document.getElementById('clock').textContent = new Date().toLocaleString('ar');
 
-  // Services (direct health checks)
+  // Services — cerveaux via proxy même origine (pas de CORS sur :31416/:31415)
+  let svcHtml = '';
+  try {
+    const b = await j('/api/brain/status');
+    for (const s of b.services) {
+      const label = s.name === 'local-brain' ? 'Local Brain' : 'FreeLLMAPI';
+      svcHtml += row(dot(s.up) + label, s.up ? '✅ 200' : '❌ down', s.up ? 'ok' : 'err');
+    }
+  } catch (e) {
+    svcHtml += row(dot(false) + 'Local Brain', '❌ down', 'err');
+    svcHtml += row(dot(false) + 'FreeLLMAPI', '❌ down', 'err');
+  }
   const svcs = [
-    ['Ollama', 'http://127.0.0.1:11434/api/tags'],
     ['Router', 'http://127.0.0.1:11435/health'],
     ['Orchestrator', 'http://127.0.0.1:11436/health'],
-    ['Web', 'http://127.0.0.1:5000/health'],
-    ['Cloud Desktop', 'http://127.0.0.1:5001/health'],
+    ['Web', 'http://127.0.0.1:5000/api/health'],
+    ['Cloud Desktop', 'http://127.0.0.1:5002/health'],
+    ['Dashboard', 'http://127.0.0.1:5100/health'],
   ];
-  let svcHtml = '';
   for (const [n, u] of svcs) {
     let ok = false;
     try { const r = await fetch(u, {signal: AbortSignal.timeout(4000)}); ok = r.status < 500; } catch (e) {}
@@ -275,67 +282,36 @@ async function refresh() {
     document.getElementById('robots').innerHTML = row('60 robots', 'via /robots page', '');
   }
 
-  // Kanban
+  // Kanban — board réel lu sur :5103
   try {
     const kb = await j('http://127.0.0.1:5103/board');
-    if (kb) {
-      const t = (kb.todo || []).length, d = (kb.doing || []).length, dn = (kb.done || []).length;
-      let kRow = row('todo', t + ' items', t > 0 ? 'org' : '') +
-                 row('doing', d + ' items', d > 0 ? 'cya' : '') +
-                 row('done', dn + ' items', 'grn');
-      // show top 2 todo titles
-      for (const it of (kb.todo || []).slice(0, 2)) kRow += row('•', it.title.slice(0, 40), '');
-      document.getElementById('kanban').innerHTML = kRow;
-    } else {
-      document.getElementById('kanban').innerHTML = row(dot(false) + 'board', 'offline', 'err');
-    }
-  } catch (e) {}
+    const t = (kb.todo || []).length, d = (kb.doing || []).length, dn = (kb.done || []).length;
+    let kRow = row(dot(true) + 'board', 'online', 'ok') +
+               row('todo', t + ' items', t > 0 ? 'org' : '') +
+               row('doing', d + ' items', d > 0 ? 'cya' : '') +
+               row('done', dn + ' items', 'grn');
+    for (const it of (kb.todo || []).slice(0, 2)) kRow += row('•', String(it.title).slice(0, 40), '');
+    document.getElementById('kanban').innerHTML = kRow;
+  } catch (e) {
+    document.getElementById('kanban').innerHTML = row(dot(false) + 'board', 'offline', 'err');
+  }
 
-  // SUNNA
+  // SUNNA — seulement les routes réellement exposées par la API (:5100)
   try {
-    let sOk = false;
-    try { const r = await fetch('http://127.0.0.1:5100/health', {signal: AbortSignal.timeout(3000)}); sOk = r.status < 500; } catch (e) {}
-    let sRow = row(dot(sOk) + 'Bridge', sOk ? 'online' : 'offline', sOk ? 'ok' : 'err');
-    if (sOk) {
-      try {
-        const b = await j('http://127.0.0.1:5100/bots');
-        const n = (b && b.bots ? b.bots.length : 0);
-        sRow += row('Bots', n + ' scheduled', 'grn') +
-                row('Agents', '7 research', 'pur') +
-                row('Bilan', 'daily 07:30', '');
-      } catch (e) {}
-    }
-    document.getElementById('sunna').innerHTML = sRow;
-    try {
-      const nf = await j('http://127.0.0.1:5100/netlify');
-      if (nf && nf.deployed) {
-        const c = nf.claimed ? 'دائم' : 'مؤقت (claim)';
-        document.getElementById('sunnaweb').innerHTML =
-          row(dot(nf.claimed) + 'Site', c, nf.claimed ? 'ok' : 'warn') +
-          row('URL', nf.url.replace('https://', ''), 'cya');
-      } else {
-        document.getElementById('sunnaweb').innerHTML = row(dot(false) + 'Site', 'not deployed', 'err');
-      }
-    } catch (e) {}
-    try {
-      const pr = await j('http://127.0.0.1:5100/prices');
-      if (pr && pr.tracked && pr.prices) {
-        let pRow = '';
-        for (const [k, v] of Object.entries(pr.prices)) {
-          if (v.price == null) continue;
-          const ch = (typeof v.change_pct === 'number') ? ' (' + (v.change_pct > 0 ? '+' : '') + v.change_pct + '%)' : '';
-          pRow += row(k, v.price + ' ' + (v.unit || '') + ch, 'cya');
-        }
-        document.getElementById('sunnaprix').innerHTML = pRow || row('Prices', 'collecting...', 'warn');
-      } else {
-        document.getElementById('sunnaprix').innerHTML = row(dot(false) + 'Tracker', 'starting', 'warn');
-      }
-    } catch (e) {}
-  } catch (e) {}
+    const r = await fetch('http://127.0.0.1:5100/health', {signal: AbortSignal.timeout(3000)});
+    const sOk = r.status < 500;
+    document.getElementById('sunna').innerHTML = row(dot(sOk) + 'Bridge', sOk ? 'online' : 'offline', sOk ? 'ok' : 'err') +
+      row('État', 'voir /api/local/status sur :5000', 'cya');
+  } catch (e) {
+    document.getElementById('sunna').innerHTML = row(dot(false) + 'Bridge', 'offline', 'err') +
+      row('État', 'voir /api/local/status sur :5000', 'cya');
+  }
+  document.getElementById('sunnaweb').innerHTML = row(dot(false) + 'Site', 'not deployed locally', 'err');
+  document.getElementById('sunnaprix').innerHTML = row(dot(false) + 'Tracker', 'source indisponible', 'warn');
 
   // OKX
   try {
-    const o = await j(CD + '/api/okx');
+    const o = await j('/api/okx'); // route servie par Flask :5000, pas par Cloud Desktop
     if (o && o.connected) {
       document.getElementById('okx').innerHTML =
         row(dot(true) + 'API', 'connected', 'ok') +
@@ -347,26 +323,23 @@ async function refresh() {
     }
   } catch (e) {}
 
-  // Integrations
+  // Integrations — catalogue réel lu sur :5102
   try {
     const ig = await j('http://127.0.0.1:5102/list');
-    const sc = await j('http://127.0.0.1:5102/scan');
-    let iRow = '';
-    if (ig && ig.integrations) {
-      iRow = row(dot(ig.linked > 0) + 'Linked', ig.linked + '/' + ig.total, ig.linked > 0 ? 'ok' : 'warn');
-      const hp = (ig.integrations || []).filter(o => o.priority === 'high');
-      for (const o of hp) iRow += row((o.linked ? dot(true) : dot(false)) + o.name, o.use, o.linked ? 'ok' : 'warn');
-      if (sc && sc.ports) iRow += row('Ports up', sc.up_count + '/' + Object.keys(sc.ports).length, 'pur');
-    } else {
-      iRow = row(dot(false) + 'adapter', 'offline', 'err');
+    let iRow = row(dot(true) + 'adapter', 'online', 'ok') +
+               row('Linked', ig.linked + '/' + ig.total, ig.linked > 0 ? 'ok' : 'warn');
+    for (const o of (ig.integrations || []).filter(x => x.priority === 'high').slice(0, 4)) {
+      iRow += row((o.linked ? dot(true) : dot(false)) + o.name, o.use, o.linked ? 'ok' : 'warn');
     }
     document.getElementById('integrations').innerHTML = iRow;
-  } catch (e) {}
+  } catch (e) {
+    document.getElementById('integrations').innerHTML = row(dot(false) + 'adapter', 'offline', 'err');
+  }
 
   // JARVIS
   try {
     let jvOk = false;
-    try { const r = await fetch('http://127.0.0.1:8000/api/health', {signal: AbortSignal.timeout(3000)}); jvOk = r.status < 500; } catch (e) {}
+    try { const r = await fetch('http://127.0.0.1:5000/api/health', {signal: AbortSignal.timeout(3000)}); jvOk = r.status < 500; } catch (e) {}
     document.getElementById('jarvis').innerHTML =
       row(dot(jvOk) + 'Backend', jvOk ? 'online' : 'offline', jvOk ? 'ok' : 'warn') +
       row('Agents', '16 (LinkedIn, X, Instagram, Exa, Darkweb...)', 'pur') +
@@ -390,12 +363,12 @@ async function refresh() {
       `<span class="tag">${m.name} · ${m.role}</span>`).join('');
   } catch (e) {}
 
-  // Tunnel
+  // Tunnel — état seul, jamais l'hôte/l'utilisateur/l'empreinte
   try {
     const t = await j(CD + '/tunnel/status');
     document.getElementById('tunnel').innerHTML = t.pid
-      ? row(dot(true) + 'active', `${t.remote_host}:${t.remote_port}`, 'ok')
-      : row(dot(false) + 'inactive', 'configure TUNNEL_HOST/USER', 'warn');
+      ? row(dot(true) + 'active', 'session locale', 'ok')
+      : row(dot(false) + 'inactive', t.configured ? 'identifiants présents — pas de session' : 'non configuré (TUNNEL_HOST/USER absents)', 'warn');
   } catch (e) {}
 
   // Metrics (disk)

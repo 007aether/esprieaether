@@ -16,12 +16,13 @@
     <div class="kv"><span>Uptime</span><b>{{ metrics.system.uptime_seconds }}s</b></div>
   </section>
 
-  <!-- JARVIS / Ollama -->
+  <!-- JARVIS / Local Brain -->
   <section class="card">
     <h2>🧠 JARVIS</h2>
     <div class="kv"><span>Status</span><b>{{ ollama.status }}</b></div>
     <div class="kv"><span>Host</span><b>{{ ollama.host }}</b></div>
-    <div class="kv"><span>Model</span><b>{{ ollama.current_model }}</b></div>
+    <div class="kv"><span>Provider</span><b>{{ ollama.provider or '—' }}</b></div>
+    <div class="kv"><span>Model</span><b>{{ ollama.current_model or '—' }}</b></div>
     <div class="kv"><span>Ready</span><b>{{ '✅' if ollama.model_ready else '❌' }}</b></div>
     {% if ollama.models %}
     <div class="kv"><span>Models</span><b>{{ ollama.models | join(', ') }}</b></div>

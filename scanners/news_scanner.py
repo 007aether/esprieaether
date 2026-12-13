@@ -5,8 +5,12 @@ import requests
 import sqlite3
 import os
 import re
+import sys
 from datetime import datetime
 from xml.etree import ElementTree as ET
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from policy_gate import check_url
 
 DB = os.path.expanduser("~/ESPRIEAETHER/data/esprieaether.db")
 
@@ -18,6 +22,15 @@ FEEDS = {
 }
 
 NS = {"atom": "http://www.w3.org/2005/Atom"}
+
+
+def _say(message: str) -> None:
+    """Console sûre sous Windows/cp1252 (le daemon n'impose pas PYTHONIOENCODING)."""
+    encoding = getattr(sys.stdout, "encoding", None) or "cp1252"
+    try:
+        print(message.encode(encoding, errors="replace").decode(encoding))
+    except (LookupError, UnicodeError):
+        print(message.encode("ascii", errors="replace").decode("ascii"))
 
 
 class NewsScanner:
@@ -56,11 +69,15 @@ class NewsScanner:
         return ""
     
     def fetch_feed(self, name, url, limit=5):
-        print(f"📰 Fetching: {name}")
+        _say(f"NEWS Fetching: {name}")
+        gate = check_url(url)
+        if not gate.allowed:
+            _say(f"  BLOCKED {gate.reason}")
+            return []
         try:
             response = requests.get(url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
             if response.status_code != 200:
-                print(f"  ❌ HTTP {response.status_code}")
+                _say(f"  ERROR HTTP {response.status_code}")
                 return []
             
             root = ET.fromstring(response.content)
@@ -94,18 +111,18 @@ class NewsScanner:
             conn.close()
             return news
         except Exception as e:
-            print(f"  ❌ Error: {e}")
+            _say(f"  ERROR: {e}")
             return []
     
     def scan_all(self):
-        print("\n" + "="*70)
-        print("  📰 NEWS SCANNER")
-        print("="*70 + "\n")
+        _say("\n" + "="*70)
+        _say("  NEWS SCANNER")
+        _say("="*70 + "\n")
         total = 0
         for name, url in FEEDS.items():
             news = self.fetch_feed(name, url, limit=3)
             total += len(news)
-            print(f"  ✅ {len(news)} items from {name}\n")
+            _say(f"  OK {len(news)} items from {name}\n")
         return total
     
     def show_recent(self, limit=15):
@@ -115,12 +132,12 @@ class NewsScanner:
         ''', (limit,))
         news = cursor.fetchall()
         conn.close()
-        print(f"\n📊 Recent news ({len(news)}):")
+        _say(f"\nRecent news ({len(news)}):")
         for n in news:
-            print(f"  📰 [{n[0]}] {n[1][:80]}")
+            _say(f"  NEWS [{n[0]}] {n[1][:80]}")
             if n[2]:
-                print(f"     {n[2]}")
-            print()
+                _say(f"     {n[2]}")
+            _say()
 
 
 if __name__ == "__main__":

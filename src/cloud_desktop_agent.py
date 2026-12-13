@@ -44,7 +44,8 @@ def _cors(resp):
     resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     return resp
 
-PORT = int(os.getenv("CLOUD_DESKTOP_PORT", "5001"))
+PORT = int(os.getenv("CLOUD_DESKTOP_PORT", "5002"))
+HOST = os.getenv("CLOUD_DESKTOP_HOST", "127.0.0.1")
 TOKEN = os.getenv("CLOUD_DESKTOP_TOKEN", "")
 PROJECT = Path(__file__).parent.parent
 LOG = Path(os.path.expanduser("~")) / "ESPRIEAETHER" / "data" / "cloud_desktop.log"
@@ -62,6 +63,18 @@ DEFAULT_GROUP = {
 
 # ── SSH tunnel state ──
 TUNNEL = {"pid": None, "started_at": None, "remote_host": None, "remote_port": None}
+# Présence des identifiants uniquement — valeurs et empreintes jamais exposées.
+TUNNEL_CONFIGURED = bool(os.getenv("TUNNEL_HOST") and os.getenv("TUNNEL_USER"))
+
+
+def tunnel_payload() -> dict:
+    """État sûr pour les panneaux : ni hôte, ni utilisateur, ni clé."""
+    return {
+        "active": bool(TUNNEL.get("pid")),
+        "pid": TUNNEL.get("pid"),
+        "configured": TUNNEL_CONFIGURED,
+        "started_at": TUNNEL.get("started_at"),
+    }
 
 
 def log(msg: str):
@@ -114,7 +127,8 @@ def status():
     """Full system status."""
     services = {}
     for name, url in [
-        ("ollama", "http://127.0.0.1:11434/api/tags"),
+        ("local-brain", "http://127.0.0.1:31416/health"),
+        ("freellmapi", "http://127.0.0.1:31415/health"),
         ("router", "http://127.0.0.1:11435/health"),
         ("orchestrator", "http://127.0.0.1:11436/health"),
         ("web", "http://127.0.0.1:5000/health"),
@@ -144,7 +158,7 @@ def status():
             "watchdog": proc_count("watchdog"),
             "dsh": proc_count("DeepSeek"),
         },
-        "tunnel": TUNNEL,
+        "tunnel": tunnel_payload(),
         "group": load_group(),
         "timestamp": datetime.now().isoformat(),
     })
@@ -220,8 +234,8 @@ def tunnel_start():
         proc = subprocess.Popen(cmd, **kwargs)
         TUNNEL.update({"pid": proc.pid, "started_at": datetime.now().isoformat(),
                        "remote_host": host, "remote_port": rport})
-        log(f"tunnel start → {user}@{host}:{rport}")
-        return jsonify({"ok": True, "pid": proc.pid, "tunnel": TUNNEL})
+        log(f"tunnel start (session {proc.pid})")
+        return jsonify({"ok": True, "pid": proc.pid, "tunnel": tunnel_payload()})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
@@ -238,12 +252,12 @@ def tunnel_stop():
             pass
         log(f"tunnel stop (pid {TUNNEL['pid']})")
         TUNNEL.update({"pid": None, "started_at": None, "remote_host": None, "remote_port": None})
-    return jsonify({"ok": True, "tunnel": TUNNEL})
+    return jsonify({"ok": True, "tunnel": tunnel_payload()})
 
 
 @app.route("/tunnel/status")
 def tunnel_status():
-    return jsonify(TUNNEL)
+    return jsonify(tunnel_payload())
 
 
 @app.route("/tor")
@@ -335,6 +349,6 @@ def tm_status():
 
 if __name__ == "__main__":
     if not TOKEN:
-        log("⚠️  CLOUD_DESKTOP_TOKEN not set — exec/tunnel endpoints will deny all requests")
-    log(f"🚀 Cloud Desktop Agent → http://0.0.0.0:{PORT}")
-    app.run(host="0.0.0.0", port=PORT, debug=False, threaded=True)
+        log("WARNING: CLOUD_DESKTOP_TOKEN not set - exec/tunnel endpoints will deny all requests")
+    log(f"Cloud Desktop Agent -> http://{HOST}:{PORT}")
+    app.run(host=HOST, port=PORT, debug=False, threaded=True)

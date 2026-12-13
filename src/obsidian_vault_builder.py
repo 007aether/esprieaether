@@ -19,9 +19,46 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HOME = Path(os.path.expanduser("~"))
-VAULT = HOME / "ObsidianVault" / "EsprieAether"
-ESPRIE = HOME / "Desktop" / "esprieaether"
-SUNNA = HOME / "Desktop" / "Sunna-Equipe-Industrial"
+# Le projet réel est le parent de src/ ; l'ancien chemin ~/Desktop/esprieaether
+# n'existe pas sur cette machine et produisait des notes "_not found_".
+ROOT = Path(__file__).resolve().parents[1]
+ESPRIE = Path(os.getenv("ESPRIE_DIR", str(ROOT)))
+SUNNAVOK_ROOT = Path(os.getenv("SUNNAVOK_DIR", str(ROOT.parent)))
+VAULT = Path(os.getenv("OBSIDIAN_VAULT_DIR", str(HOME / "ObsidianVault" / "EsprieAether")))
+
+# Catalogue réel des cerveaux GGUF (même source que le routeur :31416).
+try:
+    from local_brain import CATALOG as LOCAL_BRAIN_CATALOG, available_models as _local_models
+except Exception:  # pragma: no cover - le routeur reste optionnel pour les tests
+    LOCAL_BRAIN_CATALOG = []
+    def _local_models():
+        return []
+
+
+def local_brain_status() -> str:
+    """État honnête du routeur local : complet seulement si les GGUF sont vérifiés."""
+    ready = [m["id"] for m in _local_models()]
+    if ready:
+        return ("✅ Vérifié : routeur :31416 actif, modèles complets : "
+                + ", ".join(ready) + ". JARVIS/Hermes les utilisent en priorité.")
+    return ("⏳ Routeur :31416 actif (`/health` 200) mais **0 modèle complet** : "
+            "les GGUF se téléchargent avec vérification taille + SHA256. "
+            "JARVIS/Hermes utilisent le repli :31415 jusqu'à la fin du téléchargement.")
+
+
+def local_brain_entries() -> dict:
+    """Une note par GGUF réel du catalogue, jamais un modèle imaginé."""
+    entries = {}
+    for model in LOCAL_BRAIN_CATALOG:
+        ready = any(m["id"] == model["id"] for m in _local_models())
+        state = ("✅ Complet et disponible sur :31416" if ready
+                 else "⏳ Téléchargement en cours — non annoncé tant que la taille HF n'est pas atteinte")
+        entries[model["id"]] = (
+            f"{model['label']} — GGUF Q4_K_M local (CPU, loopback). {state}. "
+            f"Fichier : `{model['file']}`.",
+            ["local-brain", "jarvis", "router", "director"],
+        )
+    return entries
 
 # services: name -> (port, links)
 SERVICES = {
@@ -35,9 +72,25 @@ SERVICES = {
     "integrations": (5102, ["all-integrations"]),
     "kanban": (5103, ["Sunna", "Veritas-Kanban"]),
     "homedock": (5104, ["all-integrations", "control-center"]),
-    "jarvis": (8000, ["OSINT", "Exa", "Anthropic", "Gemini"]),
+    "jarvis": (5000, ["local-brain", "router", "freellmapi", "OSINT", "Exa", "Anthropic", "Gemini"]),
     "jarvis-frontend": (3000, ["jarvis", "OSINT"]),
+    "freellmapi": (31415, ["web", "cloud-desktop", "local-brain"]),
+    "local-brain": (31416, ["jarvis", "router", "freellmapi", "director"]),
 }
+
+# État vérifié le 22/11/2026. Les services non confirmés restent dans le graphe
+# mais sont marqués comme déclarations historiques, pas comme services réels.
+SERVICE_STATUS = {
+    "web": "✅ Vérifié : Flask/JARVIS, `/api/health` 200.",
+    "jarvis": ("✅ Vérifié : JARVIS est le service Flask sur **:5000** (`/api/health` 200). "
+               "Ses routes `/api/hermes` et `/api/hermes/status` passent par `HermesBridge`, "
+               "qui interroge d'abord le routeur local **:31416**, puis :31415 en repli."),
+    "cloud-desktop": "✅ Vérifié : passerelle EspriaAether :5001 (auth JWT, KPI SQLite, LLM).",
+    "sunna-api": "✅ Vérifié : API dashboard Node, 3/3 tests verts, persistance confirmée.",
+    "freellmapi": "✅ Vérifié : API OpenAI-compatible, chat `PONG` via `gemini-flash-lite`. Repli du chat local.",
+    "ollama": "⏸ Arrêté volontairement : modèle non téléchargé (CDN fournisseur en échec) ; dernier fallback uniquement.",
+}
+UNVERIFIED = "⚠️ Non vérifié dans cet environnement — déclaration historique, pas un service confirmé."
 
 BOTS = {
     "netlify-keepalive": ["Netlify", "Sunna"],
@@ -45,6 +98,12 @@ BOTS = {
     "price-tracker": ["PriceGhost", "Sunna", "devis"],
     "sunna-web-bot": ["Netlify", "GMB", "Sunna"],
     "watchdog": ["all-services"],
+    "espria-report": ["cloud-desktop", "sunna-api", "director"],
+}
+
+BOT_STATUS = {
+    "espria-report": "✅ Vérifié : `espria_bot.py` génère un rapport réel depuis :5001 et l'écrit dans `data/logs/bot_test.log`. Mode **dry-run** par défaut : aucun appel Telegram sans `TELEGRAM_LIVE=1` explicite. Les tokens bot1/bot2 sont refusés par Telegram (401).",
+    "bot-heartbeat": "⚠️ Historique : les tokens Telegram des deux bots sont refusés (401) ; aucun envoi réel possible actuellement.",
 }
 
 INTEGRATIONS = ["Checkmate", "Portracker", "Ask4Me", "PriceGhost", "Cronpulse",
@@ -77,6 +136,25 @@ AGENTS = {
     "skill-harvester": ["mesh", "research"],
     "work-organizer": ["productivity"],
     "self-heal": ["guardian", "infra"],
+    # Rôles déclarés dans le vault obsidian legacy, exposés par espria_system.
+    "A1": ["sunna-api", "f-a"],
+    "A2": ["sunna-api", "prices", "g-rate"],
+    "A3": ["sunna-api", "_Index"],
+    "A4": [],
+    "M1": ["sunna-api", "products"],
+    "L1": [],
+    "L2": [],
+    "director": ["cloud-desktop", "A1", "A2", "A3"],
+}
+
+REAL_AGENTS = {"A1", "A2", "A3", "A4", "M1", "L1", "L2", "director"}
+NO_DATA_AGENTS = {"A4", "L1", "L2"}
+AGENT_STATUS = {
+    "A1": "Source réelle : `f-a` depuis la dashboard :5100.",
+    "A2": "Source réelle : `g-rate`, `g-cons`, `g-margin` depuis la dashboard :5100.",
+    "A3": "Source réelle : liste des tâches (`todo`) depuis la dashboard :5100.",
+    "M1": "Source réelle : produits et inventaire depuis la dashboard :5100.",
+    "director": "Synthèse des 8 agents + KPI SQLite + état du LLM.",
 }
 
 # sunna topics: name -> (body, links)
@@ -107,7 +185,8 @@ BRAINS = {
     "OKX": ("Connector + trading bot (DRY-RUN). withdrawal refused by code", ["router"]),
     "DeepSeek-Harness": ("DSH — browser-capable agent", ["dsh-bridge"]),
     "colibri": ("Qwen3-Coder-30B-A3B MoE (19.4GB, D:) — `coli serve` :8000 — strongest local brain, wired to router", ["router", "ai_router", "colibri_launcher"]),
-    "ollama-local": ("qwen2.5:3b (1.9GB, C:) — fast local brain + fallback", ["router"]),
+    "ollama-local": ("⏸ qwen2.5:3b — arrêté, conservé comme **dernier** fallback. "
+                     "Remplacé dans l'usage courant par les 3 GGUF uncensored du routeur :31416.", ["router", "local-brain"]),
     "mesh": ("7-agent mesh — evolve/security/research/market/quality/redteam/general — shared board :11437", ["router", "agent_mesh", "evolve", "security", "research"]),
     "REA": ("Reverse Engineer Anything (morluto/rea 226K) — Ghidra 12.1.4 + JDK 25 — native PE + JS/Electron analysis", ["rea_agent", "Ghidra"]),
     "JARVIS-intel": ("Real-time person intelligence — Next.js :3000 + FastAPI :8000 — capture/identify/research", ["jarvis", "IntelBoard"]),
@@ -152,6 +231,48 @@ def note(name, tags, body, links):
     return fm + f"# {name}\n\n{body}\n\n## Liens\n{linklines}\n"
 
 
+def _import_note(src: Path, target: Path, category: str, links: list[str]) -> None:
+    """Copie une note historique telle quelle, avec frontmatter et liens ajoutés."""
+    text = src.read_text(encoding="utf-8", errors="ignore")
+    if not text.startswith("---"):
+        text = (f"---\ntags: [{category}, imported]\n"
+                f"source: {src.relative_to(SUNNAVOK_ROOT).as_posix()}\n---\n\n") + text
+    if "## Liens" not in text:
+        text = text.rstrip() + "\n\n## Liens\n" + "\n".join(f"- [[{l}]]" for l in links) + "\n"
+    w(target, text)
+
+
+def import_archives() -> int:
+    """Importe TOUTES les notes anciennes : vault legacy + notes du vault racine."""
+    if not SUNNAVOK_ROOT.exists():
+        return 0
+    count = 0
+    legacy = SUNNAVOK_ROOT / "07_Obsidian_Legacy" / "Sunna-Equipe-Industrial"
+    if legacy.exists():
+        for src in sorted(legacy.glob("*.md")):
+            _import_note(src, VAULT / "Legacy" / src.name, "legacy",
+                         ["_Index", "Sunna", "knowledge-graph"])
+            count += 1
+    for src in sorted(SUNNAVOK_ROOT.glob("*.md")):
+        if src.name.startswith("_"):
+            continue
+        _import_note(src, VAULT / "SUNNAVOK" / f"ROOT__{src.stem}.md", "sunnavok",
+                     ["_Index", "Sunna"])
+        count += 1
+    for folder in ("01_Company", "02_Branches", "03_Projects",
+                   "04_Commercial", "05_Operations", "06_Templates"):
+        directory = SUNNAVOK_ROOT / folder
+        if not directory.exists():
+            continue
+        for src in sorted(directory.rglob("*.md")):
+            rel = src.relative_to(directory).with_suffix("")
+            stem = "__".join(rel.parts)
+            _import_note(src, VAULT / "SUNNAVOK" / f"{folder}__{stem}.md", "sunnavok",
+                         ["_Index", "Sunna"])
+            count += 1
+    return count
+
+
 def main():
     VAULT.mkdir(parents=True, exist_ok=True)
     (VAULT / ".obsidian").mkdir(exist_ok=True)
@@ -163,7 +284,7 @@ def main():
     idx += ["", "## 🧩 Agents", ""] + [f"- [[{n}]]" for n in AGENTS]
     idx += ["", "## 🔌 Integrations", ""] + [f"- [[{n}]]" for n in INTEGRATIONS]
     idx += ["", "## ☀️ Sunna", ""] + [f"- [[{n}]]" for n in SUNNA]
-    idx += ["", "## 🧠 Brains", ""] + [f"- [[{n}]]" for n in BRAINS]
+    idx += ["", "## 🧠 Brains", ""] + [f"- [[{n}]]" for n in {**BRAINS, **local_brain_entries()}]
     idx += ["", "## 🔴 Infra", ""] + [f"- [[{n}]]" for n in INFRA]
     idx += ["", "## 📚 Docs", "", "- [[SOP_WIKI]]", "- [[GAP_ANALYSIS]]"]
     idx += ["", "## 🔗 Meta", ""] + [f"- [[{n}]]" for n in META]
@@ -171,12 +292,15 @@ def main():
 
     # ── services ──
     for name, (port, links) in SERVICES.items():
+        status = (local_brain_status() if name == "local-brain"
+                  else SERVICE_STATUS.get(name, UNVERIFIED))
         w(VAULT / "Services" / f"{name}.md",
-          note(name, ["service", "core"], f"Port **{port}** — http://localhost:{port}/", links))
+          note(name, ["service", "core"], f"Port **{port}** — http://localhost:{port}/\n\n{status}", links))
 
     # ── bots ──
     for name, links in BOTS.items():
-        w(VAULT / "Bots" / f"{name}.md", note(name, ["bot", "core"], "24/7 bot.", links))
+        body = BOT_STATUS.get(name, "⚠️ Non vérifié dans cet environnement — bot déclaré historiquement.")
+        w(VAULT / "Bots" / f"{name}.md", note(name, ["bot", "core"], body, links))
 
     # ── agents ──
     for name, links in AGENTS.items():
@@ -184,9 +308,17 @@ def main():
             # note: bots/self_heal.py not yet present -> planned, not implemented
             body = "Planned — self-heal agent (`bots/self_heal.py`). Not yet implemented."
             tags = ["agent", "core", "planned"]
+        elif name in REAL_AGENTS:
+            endpoint = f"`GET /agents/{name}/run` sur la passerelle :5001."
+            if name in NO_DATA_AGENTS:
+                body = f"{endpoint} État : `no_data_source` — aucune source vérifiée, aucune affirmation inventée."
+                tags = ["agent", "core", "no_data_source"]
+            else:
+                body = f"{endpoint} {AGENT_STATUS.get(name, '')}"
+                tags = ["agent", "core", "verified"]
         else:
-            body = f"Agent `src/{name.replace('-', '_')}_agent.py`"
-            tags = ["agent", "core"]
+            body = f"Agent `src/{name.replace('-', '_')}_agent.py` — ⚠️ non vérifié dans cet environnement."
+            tags = ["agent", "core", "unverified"]
         w(VAULT / "Agents" / f"{name}.md",
           note(name, tags, body, links))
 
@@ -199,8 +331,10 @@ def main():
     for name, (body, links) in SUNNA.items():
         w(VAULT / "Sunna" / f"{name}.md", note(name, ["sunna", "company"], body, links))
 
-    # ── brains ──
-    for name, (body, links) in BRAINS.items():
+    # ── brains ── (les 3 GGUF locaux viennent du catalogue réel du routeur)
+    all_brains = dict(BRAINS)
+    all_brains.update(local_brain_entries())
+    for name, (body, links) in all_brains.items():
         w(VAULT / "Brains" / f"{name}.md", note(name, ["brain", "core"], body, links))
 
     # ── infra ──
@@ -210,6 +344,38 @@ def main():
     # ── meta ──
     for name, (body, links) in META.items():
         w(VAULT / "Meta" / f"{name}.md", note(name, ["meta"], body, links))
+
+    # ── synthèse auditable : sépare le vérifié du simplement déclaré ──
+    status = ["# État vérifié — 22/11/2026", "", "## ✅ Confirmé (HTTP / tests)", ""]
+    status += [f"- {name} : :{port} — {SERVICE_STATUS[name]}"
+               for name, (port, _) in SERVICES.items() if name in SERVICE_STATUS]
+    status += [f"- local-brain : :31416 — {local_brain_status()}"]
+    status += ["", "## 🧠 Cerveaux locaux (Hugging Face, non censurés)", ""]
+    status += [f"- {model['id']} : `{model['file']}` — "
+               + ("✅ complet" if any(m["id"] == model["id"] for m in _local_models())
+                  else "⏳ téléchargement en cours, non annoncé par le routeur")
+               for model in LOCAL_BRAIN_CATALOG]
+    status += ["- Priorité dans `HermesBridge` et `/chat/completions` : local :31416 → :31415 → Ollama (dernier recours)."]
+    status += ["", "## ⚠️ Déclarations historiques non vérifiées", ""]
+    status += [f"- {name} : :{port}" for name, (port, _) in SERVICES.items()
+               if name not in SERVICE_STATUS]
+    status += ["", "## 🤖 Bots", "",
+               "- `espria-report` : dry-run vérifié (3/3 tests). Aucun appel Telegram sans `TELEGRAM_LIVE=1` explicite.",
+               "- `bot1` / `bot2` : tokens refusés par Telegram (401) — envoi réel impossible.",
+               "", "## 🧠 Agents", ""]
+    status += [f"- {a} : " + ("`no_data_source` — aucune source vérifiée"
+                              if a in NO_DATA_AGENTS else "source réelle : dashboard :5100 + KPI SQLite")
+               for a in sorted(REAL_AGENTS)]
+    archives = import_archives()
+    status += ["", "## 🗄️ Archives importées (contenu conservé, non vérifié)", "",
+               f"- {archives} notes anciennes copiées dans `Legacy/` et `SUNNAVOK/` sans suppression.",
+               "- Leur présence dans le graphe ne signifie pas que les services décrits sont actifs.",
+               "", "## ❓ Sources encore manquantes", "",
+               "- `A4` (Legal) : aucun texte légal vérifié → `no_data_source`.",
+               "- `L1` (Fiscalité) : aucun barème vérifié → `no_data_source`.",
+               "- `L2` (Travail) : aucun texte social vérifié → `no_data_source`.",
+               "- Déposer les documents dans `esprieaether/data/sources/{legal,fiscal,travail}/` : les agents les lisent alors tels quels."]
+    w(VAULT / "Meta" / "ETAT_VERIFIE.md", "\n".join(status) + "\n")
 
     # ── docs (SOP + GAP — filed under Docs/, tagged) ──
     # WHY links injected here: graph_fixer adds links to the VAULT copy, but this
@@ -243,7 +409,7 @@ def main():
             p.unlink()
 
     n_notes = len(list(VAULT.rglob("*.md")))
-    print(f"✅ Obsidian vault: {VAULT}")
+    print(f"OK Obsidian vault: {VAULT}")
     print(f"   {n_notes} notes")
     for d in ["Services", "Bots", "Agents", "Integrations", "Sunna", "Brains", "Infra", "Docs", "Meta"]:
         cnt = len(list((VAULT / d).glob("*.md")))

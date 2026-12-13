@@ -578,32 +578,24 @@ def task_research_monitor() -> dict:
 
 
 def task_semantic_memory() -> dict:
-    try:
-        from semantic_memory_v2 import SemanticMemory
-        from datetime import datetime, timezone
-        sm = SemanticMemory()
-        sm.remember(f"دورة {datetime.now().isoformat()}", category="conversation", tags=["auto"], importance=0.3)
-        return {"status": "ok", "total": sm.stats()["total"]}
-    except Exception as e:
-        return {"status": "error", "error": str(e)}
+    """المصدر الحقيقي: vector_memory_agent (بدل وحدة semantic_memory_v2 الغائبة)."""
+    from local_task_sources import semantic_memory_snapshot
+
+    return semantic_memory_snapshot(remember_cycle=True)
 
 
 def task_analytics_report() -> dict:
-    try:
-        from analytics import Analytics
-        a = Analytics()
-        return {"status": "ok", "total_events": a.report(days=1)["total_events"]}
-    except Exception as e:
-        return {"status": "error", "error": str(e)}
+    """بدون وحدة analytics: unavailable صريح بدل صفر مزيف."""
+    from local_task_sources import analytics_snapshot
+
+    return analytics_snapshot()
 
 
 def task_guardian_check() -> dict:
-    try:
-        from guardian_v2 import Guardian
-        g = Guardian()
-        return {"status": "ok", "stats": g.stats()}
-    except Exception as e:
-        return {"status": "error", "error": str(e)}
+    """بدون وحدة guardian_v2: unavailable صريح بدل stats مزيفة."""
+    from local_task_sources import guardian_snapshot
+
+    return guardian_snapshot()
 
 
 def task_inference_test() -> dict:

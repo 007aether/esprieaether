@@ -91,7 +91,7 @@ def start():
         cmd += ["-i", TUNNEL_KEY]
     cmd += [f"{TUNNEL_USER}@{TUNNEL_HOST}"]
 
-    print(f"🔗 starting tunnel → {TUNNEL_USER}@{TUNNEL_HOST}:{TUNNEL_PORT}")
+    print(f"🔗 starting tunnel (session distante, port {TUNNEL_PORT})")
     print(f"   local port {LOCAL_PORT} exposed remotely")
     try:
         if os.name == "nt":
@@ -132,17 +132,17 @@ def status():
     alive = tunnel_alive(pid)
     print(f"   pid:      {pid}")
     print(f"   alive:    {'✅' if alive else '❌'}")
-    print(f"   host:     {state.get('user')}@{state.get('host')}")
-    print(f"   port:     {state.get('port')} → localhost:{LOCAL_PORT}")
+    print("   host:     (masqué)")
+    print(f"   port:     {state.get('port')} (distant) → local {LOCAL_PORT}")
     print(f"   started:  {state.get('started_at')}")
     return 0
 
 
 def config():
     print("Tunnel config:")
-    print(f"  TUNNEL_HOST:      {TUNNEL_HOST or '(not set)'}")
-    print(f"  TUNNEL_USER:      {TUNNEL_USER or '(not set)'}")
-    print(f"  TUNNEL_KEY:       {TUNNEL_KEY or '(not set)'}")
+    print(f"  TUNNEL_HOST:      {'set' if TUNNEL_HOST else '(not set)'}")
+    print(f"  TUNNEL_USER:      {'set' if TUNNEL_USER else '(not set)'}")
+    print(f"  TUNNEL_KEY:       {'set' if TUNNEL_KEY else '(not set)'}")
     print(f"  TUNNEL_PORT:      {TUNNEL_PORT}")
     print(f"  LOCAL_PORT:       {LOCAL_PORT} (cloud desktop)")
     return 0

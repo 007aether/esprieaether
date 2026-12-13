@@ -369,10 +369,11 @@ def agents_get():
 
 if __name__ == "__main__":
     port = int(os.getenv("AETHER_MESH_PORT", "11437"))
-    print(f"🕸️  Aether Agent Mesh — {len(AGENTS)} agents — port {port}")
+    print(f"Aether Agent Mesh - {len(AGENTS)} agents - port {port}")
     for name, a in AGENTS.items():
-        print(f"   {name}: {a['role']}")
-    app.run(host="0.0.0.0", port=port, threaded=True)
+        role = str(a["role"]).encode("ascii", errors="replace").decode("ascii")
+        print(f"   {name}: {role}")
+    app.run(host=os.getenv("AETHER_MESH_HOST", "127.0.0.1"), port=port, threaded=True)
 
     # ── agenticSeek agent ──
     if "agenticSeek" not in AGENTS:
@@ -390,4 +391,4 @@ if __name__ == "__main__":
         pass  # already there
     else:
         mesh_cycle.insert(-1, "agenticSeek")
-        print("✅ agenticSeek added to mesh_cycle")
+        print("OK agenticSeek added to mesh_cycle")

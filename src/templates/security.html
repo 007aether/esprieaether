@@ -3,8 +3,9 @@
 {% block page_title %}🔐 الأمن والحماية{% endblock %}
 {% block content %}
 <div class="card"><h2>فحص الأمن</h2>
-<div class="kv"><span>Security Scanner</span><b>جاهز</b></div>
-<div class="kv"><span>Guardian</span><b>نشط</b></div>
+<div class="kv"><span>Security Scanner</span><b>{{ guardian_status or 'غير متاح' }}</b></div>
+<div class="kv"><span>Guardian blocked</span><b>{{ guardian_stats.blocked if guardian_stats else 'غير متاح' }}</b></div>
+<div class="kv"><span>Guardian checks</span><b>{{ guardian_stats.total_checks if guardian_stats else 'غير متاح' }}</b></div>
 <div class="kv"><span>آخر فحص</span><b>—</b></div>
 </div>
 {% endblock %}

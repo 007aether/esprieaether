@@ -26,9 +26,19 @@ from pathlib import Path
 from flask import Flask, request, jsonify
 
 PORT = int(os.environ.get("KANBAN_PORT", "5103"))
-KANBAN = Path(os.environ.get("SUNNA_DIR", str(Path.home() / "Desktop" / "Sunna-Equipe-Industrial"))) / "Coordination" / "kanban.md"
+ROOT = Path(__file__).resolve().parents[1]
+KANBAN = Path(os.environ.get("SUNNA_DIR", str(ROOT / "state" / "sunna-kanban"))) / "Coordination" / "kanban.md"
 
 app = Flask(__name__)
+
+
+@app.after_request
+def _local_control_cors(response):
+    origin = request.headers.get("Origin", "")
+    if origin in ("http://127.0.0.1:5000", "http://localhost:5000"):
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
+    return response
 
 COLS = ["todo", "doing", "done"]
 
@@ -57,7 +67,7 @@ SEED = """# 📋 Sunna Kanban
 
 def _read() -> str:
     if not KANBAN.exists():
-        KANBAN.parent.mkdir(exist_ok=True)
+        KANBAN.parent.mkdir(parents=True, exist_ok=True)
         KANBAN.write_text(SEED, encoding="utf-8")
     return KANBAN.read_text(encoding="utf-8")
 
@@ -86,7 +96,7 @@ def write_board(board: dict) -> None:
             mark = "x" if it["done"] else " "
             lines.append(f"- [{mark}] {it['title']}")
         lines.append("")
-    KANBAN.parent.mkdir(exist_ok=True)
+    KANBAN.parent.mkdir(parents=True, exist_ok=True)
     KANBAN.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -146,9 +156,9 @@ def move():
 
 if __name__ == "__main__":
     if "--seed" in sys.argv:
-        KANBAN.parent.mkdir(exist_ok=True)
+        KANBAN.parent.mkdir(parents=True, exist_ok=True)
         KANBAN.write_text(SEED, encoding="utf-8")
         print(f"seeded: {KANBAN}")
     else:
-        print(f"📋 Veritas-style kanban — {KANBAN} — port {PORT}")
-        app.run(host="0.0.0.0", port=PORT, threaded=True)
+        print(f"OK Veritas-style kanban - {KANBAN} - port {PORT}")
+        app.run(host="127.0.0.1", port=PORT, threaded=True)

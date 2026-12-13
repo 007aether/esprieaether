@@ -5,7 +5,10 @@
 import sys, os, json, time
 from datetime import datetime
 
-BASE_DIR = "C:/Users/ESPRIEAETHER/Desktop/esprieaether"
+BASE_DIR = os.environ.get(
+    "ESPRIEAETHER_BASE_DIR",
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+)
 
 def validate_action(action_type, action_data):
     """Policy-based validation of agent actions (Agent OS kernel feature)"""
@@ -45,7 +48,8 @@ def log_action(action_type, result, message=""):
         "result": result,
         "message": message,
     }
-    with open(log_path, "a") as f:
+    os.makedirs(os.path.dirname(log_path), exist_ok=True)
+    with open(log_path, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry) + "\n")
 
 def main():
