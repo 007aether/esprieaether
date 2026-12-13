@@ -2,12 +2,36 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-12T12:34:37.445495+00:00",
+  "cloud_last_run": "2026-12-13T07:06:21.949632+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Sells After an Airdrop? How to Read Wallet Flows and Tell Real Buyers From Farmers",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "What Are Wrapped Tokens? WETH, WBTC and How Wrapping Works",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is PoorGoat? The FOMO Trader Who Turned a Cat Coin Into a Movement",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "PEPE Relative Strength: Down 10% in a Year That Wrecked Everything Else",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Hylo Exploit: 11 Flash Loans, 12 Seconds, and the Pool Built to Take the Hit",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Ledger SDK Flaw: Seven More Apps Hit, and Who Has to Move Funds",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -24,30 +48,6 @@
     },
     {
       "title": "Zcash NU8 Hits Testnet and ZEC Drops 10%: Why I&#8217;m Not Trading It Yet",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Ledger Taproot Flaw: Check Your Bitcoin App Before You Send Again",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitcoin Bottom at 40K? Three Scenarios and Where I Stand",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "What Is a Sandwich Attack in Crypto? MEV Explained for Beginners",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Garrett Jin? The Whale Who Called the Crash, Then Gave It All Back",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "PONS Robinhood Listing: Why the Price Dumped on Day One",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Ethereum War Mode: Hegotá Gets Fast-Tracked, and Why I&#8217;m Long ETH",
       "source": "https://airdropalert.com/feed"
     },
     {
