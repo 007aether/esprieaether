@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-13T07:06:21.949632+00:00",
+  "cloud_last_run": "2026-12-14T02:43:13.566922+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Shayne Coplan? The Founder Who Turned Polymarket Into a $21 Billion Company",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bitcoin Losing Streak: Nine Red Weeks and Why I&#8217;m Still Short",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Best Crypto Exchange Mexico: Picks From Someone Who Actually Lives Here",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy Avalanche (AVAX) for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Zcash NU8 Hits Testnet and ZEC Drops 10%: Why I&#8217;m Not Trading It Yet",
       "source": "https://airdropalert.com/feed"
     },
     {
