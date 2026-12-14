@@ -2,12 +2,32 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-14T02:43:13.566922+00:00",
+  "cloud_last_run": "2026-12-14T23:38:06.278612+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Strategy STRC Buyback: Saylor Bought 500 BTC and Spent 13 Times More Elsewhere",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Etherscan Hack: Servers Breached, and Why Your Wallet Is Still Safe",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Withdraw From Abstract Today: The Chain Shuts Down Tonight",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Hotd0g iPhone Flaw: Why Updating iOS Won&#8217;t Save You Yet",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Do CME Gaps Still Fill? What Happened to Bitcoin&#8217;s Most Famous Chart Pattern",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -28,26 +48,6 @@
     },
     {
       "title": "Who Is PoorGoat? The FOMO Trader Who Turned a Cat Coin Into a Movement",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "PEPE Relative Strength: Down 10% in a Year That Wrecked Everything Else",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Hylo Exploit: 11 Flash Loans, 12 Seconds, and the Pool Built to Take the Hit",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Ledger SDK Flaw: Seven More Apps Hit, and Who Has to Move Funds",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Ledger Ordinals Drains: The 1 BTC Loss Figure Counts Sats, Not Collectibles",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Best Crypto Exchange Mexico: Picks From Someone Who Actually Lives Here",
       "source": "https://airdropalert.com/feed"
     },
     {
