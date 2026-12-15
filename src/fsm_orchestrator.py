@@ -13,6 +13,12 @@ from enum import Enum
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+try:
+    from policy_gate import decide as policy_decide, AuthorityMode
+except Exception:  # pragma: no cover - policy gate optional at import time
+    policy_decide = None
+    AuthorityMode = None
+
 logger = logging.getLogger("fsm_orchestrator")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(name)s | %(message)s")
 
