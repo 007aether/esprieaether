@@ -131,6 +131,28 @@ CREATE TABLE IF NOT EXISTS memories (
 CREATE INDEX IF NOT EXISTS idx_memories_kind ON memories(kind);
 CREATE INDEX IF NOT EXISTS idx_memories_ts ON memories(ts);
 CREATE VIRTUAL TABLE IF NOT EXISTS memories_fts USING fts5(text, content='memories', content_rowid='id');
+
+CREATE TABLE IF NOT EXISTS entities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    type TEXT NOT NULL,
+    description TEXT,
+    created_ts TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_entities_name_type ON entities(name, type);
+
+CREATE TABLE IF NOT EXISTS edges (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    src_entity_id INTEGER NOT NULL,
+    dst_entity_id INTEGER NOT NULL,
+    relation TEXT NOT NULL,
+    weight REAL DEFAULT 1.0,
+    created_ts TEXT NOT NULL,
+    FOREIGN KEY (src_entity_id) REFERENCES entities(id),
+    FOREIGN KEY (dst_entity_id) REFERENCES entities(id)
+);
+CREATE INDEX IF NOT EXISTS idx_edges_src ON edges(src_entity_id);
+CREATE INDEX IF NOT EXISTS idx_edges_dst ON edges(dst_entity_id);
 """
 
 
@@ -167,7 +189,6 @@ class VectorMemory:
             params,
         ).fetchall()
 
-        # FTS keyword hits get a small boost
         fts_ids = set()
         try:
             fts = self.conn.execute(
@@ -192,6 +213,71 @@ class VectorMemory:
                 })
         scored.sort(key=lambda x: -x["score"])
         return scored[:limit]
+
+    # ── Graph Memory Layer (Entities & Edges) ──
+    def add_entity(self, name, etype, description=""):
+        ts = datetime.now(timezone.utc).isoformat()
+        cur = self.conn.execute(
+            "INSERT OR IGNORE INTO entities (name, type, description, created_ts) VALUES (?,?,?,?)",
+            (name, etype, description, ts),
+        )
+        self.conn.commit()
+        if cur.rowcount == 1:
+            return cur.lastrowid
+        row = self.conn.execute("SELECT id FROM entities WHERE name=? AND type=?", (name, etype)).fetchone()
+        return row[0] if row else None
+
+    def add_edge(self, src_name, src_type, dst_name, dst_type, relation, weight=1.0):
+        sid = self.add_entity(src_name, src_type)
+        did = self.add_entity(dst_name, dst_type)
+        ts = datetime.now(timezone.utc).isoformat()
+        self.conn.execute(
+            "INSERT INTO edges (src_entity_id, dst_entity_id, relation, weight, created_ts) VALUES (?,?,?,?,?)",
+            (sid, did, relation, weight, ts),
+        )
+        self.conn.commit()
+        return sid, did
+
+    def graph_neighbors(self, entity_name, entity_type, max_hops=2, limit=20):
+        start = self.conn.execute(
+            "SELECT id FROM entities WHERE name=? AND type=? LIMIT 1",
+            (entity_name, entity_type),
+        ).fetchone()
+        if not start:
+            return []
+        start_id = start[0]
+        visited = {start_id}
+        frontier = [start_id]
+        results = []
+        for hop in range(1, max_hops + 1):
+            next_frontier = []
+            for fid in frontier:
+                for direction in ("src", "dst"):
+                    if direction == "src":
+                        rows = self.conn.execute(
+                            "SELECT e.id, e.name, e.type, e.description, r.relation, r.weight "
+                            "FROM edges r JOIN entities e ON e.id=r.dst_entity_id WHERE r.src_entity_id=?",
+                            (fid,),
+                        ).fetchall()
+                    else:
+                        rows = self.conn.execute(
+                            "SELECT e.id, e.name, e.type, e.description, r.relation, r.weight "
+                            "FROM edges r JOIN entities e ON e.id=r.src_entity_id WHERE r.dst_entity_id=?",
+                            (fid,),
+                        ).fetchall()
+                    for eid, name, etype, desc, relation, weight in rows:
+                        if eid not in visited:
+                            visited.add(eid)
+                            next_frontier.append(eid)
+                            results.append({
+                                "id": eid, "name": name, "type": etype,
+                                "description": desc, "relation": relation,
+                                "weight": weight, "hop": hop,
+                            })
+            frontier = next_frontier
+            if not frontier:
+                break
+        return results[:limit]
 
     def stats(self):
         total = self.conn.execute("SELECT COUNT(*) FROM memories").fetchone()[0]
