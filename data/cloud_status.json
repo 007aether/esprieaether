@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-17T03:37:33.403874+00:00",
+  "cloud_last_run": "2026-12-17T11:58:24.300676+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "KYC for Airdrops: Should You Verify or Walk Away?",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "Liquidity Locked vs Burned: Which One Actually Protects You?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "OpenAI IPO Crypto Warning: The Third Mega Listing Could Stall the Next Pump",
       "source": "https://airdropalert.com/feed"
     },
     {
