@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-17T17:32:48.071937+00:00",
+  "cloud_last_run": "2026-12-17T21:33:18.727088+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "TRUMP Super Bowl Contest: I Did the Math and I Am Still Out",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "BIP 363 Explained: Bitcoin&#8217;s Quantum Fix Finally Has a Number",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Trump Media Binance Transfers: 900 BTC Moved, and the Denial Changes Little",
       "source": "https://airdropalert.com/feed"
     },
     {
