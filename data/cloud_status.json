@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-17T11:58:24.300676+00:00",
+  "cloud_last_run": "2026-12-17T17:32:48.071937+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "ENA Lock Goes Live: Why Ethena Pumped and Why I&#8217;m Not Chasing It",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Initia Hack: The Attacker Posed as Governance and Switched Off the Safety Net",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Ethereum Foundation Attack Warning: Who Needs to Move Funds, and Who Doesn&#8217;t",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Trump Media Binance Transfers: 900 BTC Moved, and the Denial Changes Little",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "NiftyConnect Exploit: Kreatorhood Hit Too, and Old Approvals Did the Work",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Polymarket Copy Trading: How to Copy Top Wallets (and Why Most Copies Lose)",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Liquidity Locked vs Burned: Which One Actually Protects You?",
       "source": "https://airdropalert.com/feed"
     },
     {
