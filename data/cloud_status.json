@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-18T02:51:32.812135+00:00",
+  "cloud_last_run": "2026-12-18T11:40:23.438294+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Coinbase Pokemon Packs: How Collect Works and What the 94% Buyback Hides",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Coldcard vs Trezor: Which Hardware Wallet Should You Buy?",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Who Is PlanB? The Anonymous Quant Behind Bitcoin&#8217;s Stock-to-Flow Model",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Netherlands Unrealized Gains Tax: Crypto Pays Every Year From 2029",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Nvidia Down 50%: The Jensen Comeback Rally Is Gone",
       "source": "https://airdropalert.com/feed"
     },
     {
