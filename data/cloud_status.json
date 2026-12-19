@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-19T16:06:23.591014+00:00",
+  "cloud_last_run": "2026-12-19T20:37:55.951340+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bitcoin Santa Rally: Crypto Stopped Hoping, So I Went Long",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "Velocity Shutdown: Drift&#8217;s Comeback Lasted 76 Days",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Coinbase Pokemon Packs: How Collect Works and What the 94% Buyback Hides",
       "source": "https://airdropalert.com/feed"
     },
     {
