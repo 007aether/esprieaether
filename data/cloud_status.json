@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-20T16:23:09.180750+00:00",
+  "cloud_last_run": "2026-12-20T20:49:17.630493+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "IOTA EVM Shutdown: How a 2017 Top 5 Coin Got Here",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "Grayscale Post-Quantum List: 7 Chains Made It, Bitcoin and XRP Did Not",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy FLOKI for the First Time",
       "source": "https://airdropalert.com/feed"
     },
     {
