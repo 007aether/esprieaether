@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-19T20:37:55.951340+00:00",
+  "cloud_last_run": "2026-12-20T02:30:02.941131+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Best Crypto Exchange Vietnam: My Picks Before the Licence Clock Starts",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "Justin Sun USD1 Warning: The Freeze Button Is Real, and Every Stablecoin Has One",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Velocity Shutdown: Drift&#8217;s Comeback Lasted 76 Days",
       "source": "https://airdropalert.com/feed"
     },
     {
