@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-20T02:30:02.941131+00:00",
+  "cloud_last_run": "2026-12-20T11:15:51.580672+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Crypto Christmas Promotions: 7 Bonuses Worth Claiming",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "KuCoin EU Ban: Why Binance and Bybit Now Reject KuCoin Transfers",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Fair Launch vs Stealth Launch vs Presale: How Crypto Tokens Really Start",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "How to Buy FLOKI for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Billy Markus? The Dogecoin Co-Founder Known as Shibetoshi Nakamoto",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Zcash Death Cross Is $9 Away, One Day After NU8 Went Live",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Justin Sun USD1 Warning: The Freeze Button Is Real, and Every Stablecoin Has One",
       "source": "https://airdropalert.com/feed"
     },
     {
