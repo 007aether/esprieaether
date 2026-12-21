@@ -2,12 +2,32 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-21T13:38:26.215514+00:00",
+  "cloud_last_run": "2026-12-21T23:51:59.746656+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "HYPE BTC Record: Hyperliquid Keeps Winning While I Short Bitcoin",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "SynFutures Exploit: A $116M Flash Loan for a $610K Payday",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Ondo CEO Ruling: Who Runs Ondo Now, and Why ONDO Dumped",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "TAC Exploit: One Voter Guarded the Bridge, and $4.97 Million Left",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "CoinEx Shutdown: Withdraw Before December 22 or Pay 5% a Month",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -28,26 +48,6 @@
     },
     {
       "title": "KuCoin EU Ban: Why Binance and Bybit Now Reject KuCoin Transfers",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Fair Launch vs Stealth Launch vs Presale: How Crypto Tokens Really Start",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Best Crypto Exchange Vietnam: My Picks Before the Licence Clock Starts",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitcoin Santa Rally: Crypto Stopped Hoping, So I Went Long",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Gala Games Hack: 188 Billion GALA Is More Than the Whole Supply",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "CITA Lab: The Fake Startup That Hired Real Recruiters to Hack Binance",
       "source": "https://airdropalert.com/feed"
     },
     {
