@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-21T02:48:32.109653+00:00",
+  "cloud_last_run": "2026-12-21T13:38:26.215514+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "What Is Oracle Manipulation? How Fake Prices Drain DeFi Protocols",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "CITA Lab: The Fake Startup That Hired Real Recruiters to Hack Binance",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "EVAA Exploit: $90 of Collateral Drained $1.2 Million From TON&#8217;s Lending App",
       "source": "https://airdropalert.com/feed"
     },
     {
