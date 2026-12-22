@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-21T23:51:59.746656+00:00",
+  "cloud_last_run": "2026-12-22T04:29:40.246508+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "PvP vs PvE in Crypto: Who Are You Really Trading Against?",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Euris? The Solana Meme Coin Trader With a $13 Million Wallet",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "IOTA EVM Shutdown: How a 2017 Top 5 Coin Got Here",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Crypto Christmas Promotions: 7 Bonuses Worth Claiming",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "KuCoin EU Ban: Why Binance and Bybit Now Reject KuCoin Transfers",
       "source": "https://airdropalert.com/feed"
     },
     {
