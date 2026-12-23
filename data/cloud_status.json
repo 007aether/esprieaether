@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-23T03:44:48.359983+00:00",
+  "cloud_last_run": "2026-12-23T12:45:49.932616+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Coinbase Quantum Migration Hits 92% While Saylor Says Don&#8217;t Rush: Who Is Right?",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "Who Is Euris? The Solana Meme Coin Trader With a $13 Million Wallet",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "HYPE BTC Record: Hyperliquid Keeps Winning While I Short Bitcoin",
       "source": "https://airdropalert.com/feed"
     },
     {
