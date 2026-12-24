@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-24T03:48:32.258537+00:00",
+  "cloud_last_run": "2026-12-24T12:51:32.999753+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "State of Airdrops: What Worked, What Did Not, and What Comes Next",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Post-Quantum Cryptography Letter: Congress Says &#8220;Immediately&#8221;, but Sets No Deadline",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "How to Buy SPX6900 for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Gake? The Selective Solana Trader Behind the &#8220;Gake Candle&#8221;",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Quantum Pump: Bitcoin and Zcash Rip Higher on Anthropic&#8217;s Notes",
       "source": "https://airdropalert.com/feed"
     },
     {
