@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-24T12:51:32.999753+00:00",
+  "cloud_last_run": "2026-12-24T22:15:10.277273+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bitcoin 50K Is One Push Away, and My Christmas Long Is Risk Free",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Dogecoin Bridge Hack, Evernode Shuts Down and the Last Airdrop Deadlines of the Year",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Paribu Hack: $13.6M Left in 12 Minutes, and the Exchange Picks Up the Bill",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Coinbase Quantum Migration Hits 92% While Saylor Says Don&#8217;t Rush: Who Is Right?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy SPX6900 for the First Time",
       "source": "https://airdropalert.com/feed"
     },
     {
