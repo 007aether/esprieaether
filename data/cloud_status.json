@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-24T22:15:10.277273+00:00",
+  "cloud_last_run": "2026-12-25T03:32:17.185066+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Trading Fundamentals Part 40: Capital Preservation and Why I Trade Smaller Right Now",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "WLFI UAE Stake: The 49% Goes to Charity, and This Locked Bag Holder Is Relieved",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Paribu Hack: $13.6M Left in 12 Minutes, and the Exchange Picks Up the Bill",
       "source": "https://airdropalert.com/feed"
     },
     {
