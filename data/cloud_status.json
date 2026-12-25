@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-25T03:32:17.185066+00:00",
+  "cloud_last_run": "2026-12-25T12:42:55.780866+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Crypto Shutdowns: Every Major Closure We Covered, and How to Get Your Funds Out",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy Bitcoin Cash (BCH) for the First Time",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Alex Wice? The Poker Pro Who Topped FTX, Then Lost It All There",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "What Is a Vampire Attack in Crypto? How Protocols Steal Each Other&#8217;s Users",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Trump Media Bybit Transfer: 500 BTC Goes Out While ProPublica Tracks $366M Coming In",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "ZEC Quantum Retrace: Zcash Hands Back 63% of the Pump, and I&#8217;m Long Bitcoin Again",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "WLFI UAE Stake: The 49% Goes to Charity, and This Locked Bag Holder Is Relieved",
       "source": "https://airdropalert.com/feed"
     },
     {
