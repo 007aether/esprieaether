@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-27T12:16:06.313492+00:00",
+  "cloud_last_run": "2026-12-27T21:37:02.576567+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Zcash FROST Warning: ZEC Holds $800 While One Wallet Type Has to Move Out",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "FaceStealer: How North Korea Used ChatGPT, Claude, Gemini and Grok to Steal $400 Million",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Onyx Exploit: 6 Billion XCN Hit, $29K Lost. Then Curve&#8217;s Hacker Paid $63K to Fail",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Coinbase Hack: $86 Million Gone in 34 Minutes. Was December 23 the Test Run?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitunix Restricted Countries: The Full List and What to Do If You&#8217;re Blocked",
       "source": "https://airdropalert.com/feed"
     },
     {
