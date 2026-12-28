@@ -2,12 +2,16 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-28T03:31:23.562837+00:00",
+  "cloud_last_run": "2026-12-28T14:55:15.868734+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy OpenAI Stock With Crypto: Three Platforms, Step by Step",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -44,10 +48,6 @@
     },
     {
       "title": "EscrowBurn: The Plan to Burn 30.8 Billion of Ripple&#8217;s XRP Was Written by an AI",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Binance Spain Closes on December 31: Five Days Left in Spain, France, Italy and Poland",
       "source": "https://airdropalert.com/feed"
     },
     {
