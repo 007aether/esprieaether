@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-29T01:18:35.220996+00:00",
+  "cloud_last_run": "2026-12-29T14:03:08.149998+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Polymarket Insider Trading: An Israeli Major, a US Soldier, and Now the Cuba Bets",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy Kaspa (KAS) for the First Time",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Jack Duval? The Meme Coin Streamer Who Says Day Trading Is Dead",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Zcash FROST Warning: ZEC Holds $800 While One Wallet Type Has to Move Out",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "FaceStealer: How North Korea Used ChatGPT, Claude, Gemini and Grok to Steal $400 Million",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "SOL Strategies Selling: 35% of Its Solana Is Gone, and $44 Is the Line to Watch",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Rent a Gamer: When My Brother Got Paid in ETH to Play Video Games",
       "source": "https://airdropalert.com/feed"
     },
     {
