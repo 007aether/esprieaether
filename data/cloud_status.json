@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-28T14:55:15.868734+00:00",
+  "cloud_last_run": "2026-12-29T01:18:35.220996+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bitcoin Cuba Strike Dip: BTC Loses $50K Again, and I Am Back in a Long",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Velo Exploit: 220 Million VELO Drained From 733 Wallets, Ten Days After the Bridge Hit",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Mt. Gox Wallets Just Emptied: Where Did 34,358 Bitcoin Go?",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -31,23 +43,11 @@
       "source": "https://airdropalert.com/feed"
     },
     {
+      "title": "SOL Strategies Selling: 35% of Its Solana Is Gone, and $44 Is the Line to Watch",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
       "title": "Rent a Gamer: When My Brother Got Paid in ETH to Play Video Games",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "DAC8 Deadline: Why Your Exchange Wants Your Tax Number Before January 1",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy Brett (BRETT) for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Hsaka? The Anonymous Perps Trader Behind @HsakaTrades",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "EscrowBurn: The Plan to Burn 30.8 Billion of Ripple&#8217;s XRP Was Written by an AI",
       "source": "https://airdropalert.com/feed"
     },
     {
