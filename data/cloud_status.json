@@ -2,12 +2,28 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-29T14:03:08.149998+00:00",
+  "cloud_last_run": "2026-12-29T22:53:38.470143+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Izar Upgrade: Lido Sets a Quantum Vote, and I&#8217;m Holding Three Longs Into Year End",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Polymarket Cuba Bets: 61 Fresh Accounts Put In $17K and Walked Away With $143K",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "The Coinbase Hacker Was a Customer: 57 Accounts, 340 Tests and One Solana Bug",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Brasil Bitcoin Hack: $6.7M Leaves the Hot Wallets While the Owners Fight in Court",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -32,22 +48,6 @@
     },
     {
       "title": "Mt. Gox Wallets Just Emptied: Where Did 34,358 Bitcoin Go?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy OpenAI Stock With Crypto: Three Platforms, Step by Step",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Koinly Review: Is It the Right Tax Tool for Airdrop Farmers?",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "What Is Wash Trading? How Fake Volume Fools Crypto Traders",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Zcash FROST Warning: ZEC Holds $800 While One Wallet Type Has to Move Out",
       "source": "https://airdropalert.com/feed"
     },
     {
