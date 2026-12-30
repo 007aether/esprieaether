@@ -2,12 +2,32 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-30T13:15:03.651537+00:00",
+  "cloud_last_run": "2026-12-30T23:00:16.268281+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Hinoki Sends Zcash Toward $1,000, and My Bitcoin Trades Are Hedged",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Initia Shutdown: The Chain Is Gone, INIT Moves to Ethereum, and Save Closes Too",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "DEATH BETS Act Signed: Trump Bans War Bets, but Not Where the Cuba Bets Happened",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bittensor Hack: A Quantum Upgrade Opened the Door to $37M",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy SpaceX Stock With Crypto: Tokenized Shares or Perps",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -28,26 +48,6 @@
     },
     {
       "title": "The Coinbase Hacker Was a Customer: 57 Accounts, 340 Tests and One Solana Bug",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Brasil Bitcoin Hack: $6.7M Leaves the Hot Wallets While the Owners Fight in Court",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Polymarket Insider Trading: An Israeli Major, a US Soldier, and Now the Cuba Bets",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy Kaspa (KAS) for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Jack Duval? The Meme Coin Streamer Who Says Day Trading Is Dead",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bitcoin Cuba Strike Dip: BTC Loses $50K Again, and I Am Back in a Long",
       "source": "https://airdropalert.com/feed"
     },
     {
