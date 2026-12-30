@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-29T22:53:38.470143+00:00",
+  "cloud_last_run": "2026-12-30T03:51:22.070337+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "What Is Perpl? The On-Chain Perp DEX on Monad Explained",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Pentoshi? The Penguin Trader Famous for the 2021 Top Call",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Bitcoin Cuba Strike Dip: BTC Loses $50K Again, and I Am Back in a Long",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Velo Exploit: 220 Million VELO Drained From 733 Wallets, Ten Days After the Bridge Hit",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Mt. Gox Wallets Just Emptied: Where Did 34,358 Bitcoin Go?",
       "source": "https://airdropalert.com/feed"
     },
     {
