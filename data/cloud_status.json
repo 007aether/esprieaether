@@ -2,12 +2,28 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-31T13:32:40.519077+00:00",
+  "cloud_last_run": "2026-12-31T22:53:09.803167+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Bitcoin Yearly Close: Two Red Years in a Row, and How My Hedge Played Out",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Ripio Hack, the Final Airdrop Claims of 2026 and a Year We Won&#8217;t Forget",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "BN254 Warning: Justin Drake Tells Tornado Cash and RAILGUN Users to Exit Now",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Crypto.com Data Breach: Your Trades May Be Exposed, Your Funds Are Not",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -32,22 +48,6 @@
     },
     {
       "title": "DEATH BETS Act Signed: Trump Bans War Bets, but Not Where the Cuba Bets Happened",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Bittensor Hack: A Quantum Upgrade Opened the Door to $37M",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy SpaceX Stock With Crypto: Tokenized Shares or Perps",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "What Is Perpl? The On-Chain Perp DEX on Monad Explained",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Pentoshi? The Penguin Trader Famous for the 2021 Top Call",
       "source": "https://airdropalert.com/feed"
     },
     {
