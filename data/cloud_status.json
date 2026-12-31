@@ -2,12 +2,20 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2026-12-30T23:00:16.268281+00:00",
+  "cloud_last_run": "2026-12-31T03:57:47.725320+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "How to Buy Worldcoin (WLD) for the First Time",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Who Is Gainzy? The Pump.fun Streamer Who Crashed His Own Coin",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -40,14 +48,6 @@
     },
     {
       "title": "Izar Upgrade: Lido Sets a Quantum Vote, and I&#8217;m Holding Three Longs Into Year End",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Polymarket Cuba Bets: 61 Fresh Accounts Put In $17K and Walked Away With $143K",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "The Coinbase Hacker Was a Customer: 57 Accounts, 340 Tests and One Solana Bug",
       "source": "https://airdropalert.com/feed"
     },
     {
