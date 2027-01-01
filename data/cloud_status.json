@@ -2,12 +2,24 @@
   "pc_last_seen": "2026-10-29T01:30:58.872049+00:00",
   "pc_ok": true,
   "cloud_ok": true,
-  "cloud_last_run": "2027-01-01T04:13:00.919896+00:00",
+  "cloud_last_run": "2027-01-01T14:00:21.628641+00:00",
   "note": "cloud node alive — PC reads this via git pull",
   "last_scan_count": 22,
   "last_scan": [
     {
       "title": "AirdropAlert",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Crypto 2027 Outlook: Where I Think Bitcoin, Altcoins, Memes and Airdrops Go",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Blumenthal Polymarket Letter: Five Questions Coplan Must Answer by January 15",
+      "source": "https://airdropalert.com/feed"
+    },
+    {
+      "title": "Ink Airdrop Strategy: How I Would Farm Kraken&#8217;s Layer 2 Before the INK Launch",
       "source": "https://airdropalert.com/feed"
     },
     {
@@ -36,18 +48,6 @@
     },
     {
       "title": "Crypto.com Data Breach: Your Trades May Be Exposed, Your Funds Are Not",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Christmas Crypto Hacks: 13 Projects Hit in Three Days, and Old Approvals Did It Again",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "How to Buy Worldcoin (WLD) for the First Time",
-      "source": "https://airdropalert.com/feed"
-    },
-    {
-      "title": "Who Is Gainzy? The Pump.fun Streamer Who Crashed His Own Coin",
       "source": "https://airdropalert.com/feed"
     },
     {
